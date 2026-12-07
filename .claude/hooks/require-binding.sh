@@ -42,8 +42,11 @@ session_id="$(json_str_field session_id || true)"
 
 # Only file-mutating tools are gated. Anything else (Bash, Read, Grep, …) passes,
 # so the maintainer can still create the marker via Bash once bound.
+# Grok Build runs this hook from .claude/settings.json and maps the matcher to
+# its own tools, but sends its native names in tool_name (write, search_replace,
+# hashline_edit), so those are gated too (task-grok-build-interop).
 case "$tool_name" in
-  Write|Edit|MultiEdit|NotebookEdit) ;;
+  Write|Edit|MultiEdit|NotebookEdit|write|search_replace|hashline_edit) ;;
   *) exit 0 ;;
 esac
 
@@ -87,6 +90,8 @@ if [[ -s "$marker" ]]; then
   # edit, for the same reason it allows one when session_id is missing.
   file_path="$(json_str_field file_path || true)"
   [[ -z "$file_path" ]] && file_path="$(json_str_field notebook_path || true)"
+  [[ -z "$file_path" ]] && file_path="$(json_str_field target_file || true)"
+  [[ -z "$file_path" ]] && file_path="$(json_str_field path || true)"
   if [[ -z "$file_path" ]]; then
     printf 'require-binding: no file path in hook input; allowing (fail-open).\n' >&2
     exit 0
