@@ -6,15 +6,15 @@ status: open
 summary:
   origin: machine
   pinned: false
-  updatedAt: 2026-12-07T16:56:00Z
+  updatedAt: 2026-12-07T16:53:00Z
 review: accepted
 provenance:
   sourceRef: ni:///sha-256;bbwvwyq51T62kxP3EnCrSCYfGb_YN-Ln4oFYBFCn6q8
   conversationId: grok-build-interop
-  timestamp: 2026-12-07T16:56:00Z
+  timestamp: 2026-12-07T16:53:00Z
   confidence: 0.85
-createdAt: 2026-12-07T16:56:00Z
-updatedAt: 2026-12-07T16:56:00Z
+createdAt: 2026-12-07T16:53:00Z
+updatedAt: 2026-12-07T16:53:00Z
 ```
 # Task: Make konspekt adopter repos operate under Grok Build
 

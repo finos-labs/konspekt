@@ -628,4 +628,4 @@ proposal.
 | e-men-konspektor-gap | mentions | node:task-konspektor-extension | concept:concept-second-implementer-gap |  | accepted |
 | e-mark-second-firstindependent | marks | waypoint:wp-first-independent-implementer | node:task-second-implementer |  | accepted |
 | e-dec-observability-konspektormarketplace | decomposes | node:goal-observability | node:task-konspektor-marketplace-janrock |  | proposed |
-| e-dec-port-grokinterop | decomposes | node:goal-portability | node:task-grok-build-interop |  | proposed |
+| e-dec-port-grokinterop | decomposes | node:goal-portability | node:task-grok-build-interop |  | accepted |
