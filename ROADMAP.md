@@ -3,7 +3,7 @@
      Check freshness with: node tools/roadmap.mjs --check
      This file is a pure function of .konspekt/instance/ (no timestamps baked in).
      Goals and tasks are graph nodes; the horizon is derived from node status/review.
-     contentHash: sha256:2d7c433d75c9435a -->
+     contentHash: sha256:aee6e720dab09cfa -->
 
 # konspekt roadmap
 
@@ -160,6 +160,7 @@ Keep a project's working context — its instructions, accumulated decisions, an
 
 - init.mjs does not scaffold instance/authority/ tables
 - A durable store other than git
+- Make konspekt adopter repos operate under Grok Build
 - Decide whether instance/ directory layout should be regularized
 - Consider an "outcome" node type for testable controls
 - Make notifications portable
@@ -253,4 +254,4 @@ Let several participants — people and agents — propose into and review one s
 
 ---
 
-Generated from 9 goal(s) and 120 task-listing(s) over the instance graph.
+Generated from 9 goal(s) and 121 task-listing(s) over the instance graph.
