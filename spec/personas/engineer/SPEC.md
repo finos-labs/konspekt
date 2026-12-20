@@ -30,7 +30,7 @@ Commands the maintainer runs while building are captured as content-addressed pr
 
 ### Scope of capture
 
-Capture is **all bash commands** the maintainer executes in service of building, with one exemption: **konspekt-maintenance commands** — the `git`/hash operations and pushes that persist konspekt's own atoms and edges — are not captured, so "all" does not regress infinitely onto the act of recording. The target is the engineering/app-building work, and MCP tool calls are out of scope for this channel.
+Capture is **all bash commands** the maintainer executes in service of building, with one exemption: **konspekt-maintenance commands** — the `git`/hash operations and pushes that persist konspekt's own atoms and edges — are not captured, so "all" does not regress infinitely onto the act of recording. Conformance and verification runs over the instance itself (the conformance checker, the binding audit, and regeneration of the review-unit log) are konspekt-maintenance commands and are not captured either. Runs that exercise the repository's own code, such as its test suite, are engineering work and are captured. The target is the engineering/app-building work, and MCP tool calls are out of scope for this channel.
 
 ### The executed log — binding commands to entities
 

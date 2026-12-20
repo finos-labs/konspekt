@@ -23,7 +23,7 @@ that layer's operating brief `spec/personas/<layer>/AGENTS.md` is also mandatory
 at session start; the `load-mandatory-skills` hook injects it alongside the
 skills above. For the active `engineer` layer this adds the ASR and ADR
 constructs and the executed-command provenance obligation (`commands/` files plus
-`executed` edges). The core forcing function stays persona-agnostic by design, so
+rows in the `commands/executed.md` log). The core forcing function stays persona-agnostic by design, so
 these layer duties are surfaced here rather than inside `konspekt-atom-readiness`.
 
 The canonical skill directory is:

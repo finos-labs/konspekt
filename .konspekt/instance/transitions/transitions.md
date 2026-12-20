@@ -1570,3 +1570,7 @@ proposing agent was not recorded.
 | node:task-hooks-principal-check | status |  | open | 2026-12-20T18:25:11Z | ni:///sha-256;iqzvJR8XvXa5xOwVd1jyrmTNxX0Kek8vCbe43S5YCFY | denisurusov |
 | edge:e-dec-authority-hooksprincipal | review |  | accepted | 2026-12-20T18:25:11Z | ni:///sha-256;iqzvJR8XvXa5xOwVd1jyrmTNxX0Kek8vCbe43S5YCFY | denisurusov |
 | node:task-webmobile-seed-principal | status | open | resolved | 2026-12-20T18:29:23Z | ni:///sha-256;7zODZeYTFjV3m-Ors3CMgVBerWvGDMk4RZTQzHK0oKc | denisurusov |
+| node:task-engineer-verification-exempt | review |  | accepted | 2026-12-20T18:31:31Z | ni:///sha-256;oKIlDsCRz_8jNs3nVAz2IuUaIWjSCxZDActX0n8Tspc | denisurusov |
+| node:task-engineer-verification-exempt | status |  | open | 2026-12-20T18:31:31Z | ni:///sha-256;oKIlDsCRz_8jNs3nVAz2IuUaIWjSCxZDActX0n8Tspc | denisurusov |
+| edge:e-dec-account-verifexempt | review |  | accepted | 2026-12-20T18:31:31Z | ni:///sha-256;oKIlDsCRz_8jNs3nVAz2IuUaIWjSCxZDActX0n8Tspc | denisurusov |
+| edge:e-link-verifexempt-execlog | review |  | accepted | 2026-12-20T18:31:31Z | ni:///sha-256;oKIlDsCRz_8jNs3nVAz2IuUaIWjSCxZDActX0n8Tspc | denisurusov |
