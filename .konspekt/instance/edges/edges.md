@@ -630,3 +630,4 @@ proposal.
 | e-dec-observability-konspektormarketplace | decomposes | node:goal-observability | node:task-konspektor-marketplace-janrock |  | proposed |
 | e-dec-port-grokinterop | decomposes | node:goal-portability | node:task-grok-build-interop |  | accepted |
 | e-dec-authority-webmobileprincipal | decomposes | node:task-authority-mechanism | node:task-webmobile-seed-principal |  | accepted |
+| e-dec-authority-hooksprincipal | decomposes | node:task-authority-mechanism | node:task-hooks-principal-check |  | accepted |
