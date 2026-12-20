@@ -3,7 +3,7 @@
      Check freshness with: node tools/roadmap.mjs --check
      This file is a pure function of .konspekt/instance/ (no timestamps baked in).
      Goals and tasks are graph nodes; the horizon is derived from node status/review.
-     contentHash: sha256:aee6e720dab09cfa -->
+     contentHash: sha256:b7632b96a0ee7684 -->
 
 # konspekt roadmap
 
@@ -18,6 +18,8 @@ Make the facts a responsibility question needs answerable with evidence. The law
 **Next** — _accepted and planned_
 
 - Design a richer accept-authority mechanism
+- Run the binding audit before push so a work commit never leaves without its bind row
+- Claude Code hooks check KONSPEKT_PRINCIPAL before an acceptance write
 - Protect changes to who carries legal weight
 - Report a one-line error, not a stack trace, when tools/review-units.mjs cannot read pull requests over REST
 
@@ -34,6 +36,7 @@ Make the facts a responsibility question needs answerable with evidence. The law
 - Accept authority in the IntelliJ plugin
 - Detect unbound work — reconcile commits against the graph
 - Ask-at-open binding behavior in the operating loop
+- Name verification runs in the engineer layer's command-provenance exemption
 - Serialize executed-command provenance as an ordered log
 - Record the source and config changes associated with a task
 - Record direct-to-default-branch commits in the review-unit log
@@ -41,6 +44,7 @@ Make the facts a responsibility question needs answerable with evidence. The law
 - Record review units (pull requests) against bound commits
 - Report a one-line error, not a stack trace, when tools/review-units.mjs --api graphql cannot reach GraphQL
 - Let tools/review-units.mjs read pull requests over REST when GraphQL is unavailable
+- Web/mobile seed establishes the acting principal
 
 ## Get konspekt adopted by technical teams
 
@@ -254,4 +258,4 @@ Let several participants — people and agents — propose into and review one s
 
 ---
 
-Generated from 9 goal(s) and 121 task-listing(s) over the instance graph.
+Generated from 9 goal(s) and 125 task-listing(s) over the instance graph.

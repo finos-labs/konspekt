@@ -2,7 +2,7 @@
 id: task-engineer-verification-exempt
 type: task
 title: Name verification runs in the engineer layer's command-provenance exemption
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2026-12-20T18:31:31Z
   confidence: 0.8
 createdAt: 2026-12-20T18:31:31Z
-updatedAt: 2026-12-20T18:31:31Z
+updatedAt: 2026-12-20T20:42:51Z
 ```
 # Task: Name verification runs in the engineer layer's command-provenance exemption
 
