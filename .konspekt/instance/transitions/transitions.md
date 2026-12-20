@@ -1563,3 +1563,6 @@ proposing agent was not recorded.
 | node:task-grok-build-interop | status |  | open | 2026-12-07T16:53:00Z | ni:///sha-256;bbwvwyq51T62kxP3EnCrSCYfGb_YN-Ln4oFYBFCn6q8 | denisurusov |
 | edge:e-dec-port-grokinterop | review |  | proposed | 2026-12-07T16:53:00Z |  | claude |
 | edge:e-dec-port-grokinterop | review | proposed | accepted | 2026-12-07T18:14:57Z | ni:///sha-256;Jr6fuinlMQ4tfolSQiP8qyYXw6gw2A_FuzMmgBMK5Ss | denisurusov |
+| node:task-webmobile-seed-principal | review |  | accepted | 2026-12-20T17:51:16Z | ni:///sha-256;LFqZrvBbuxRfuy54ul7vyR3qYh6y9X5VKe0_u_onz9M | denisurusov |
+| node:task-webmobile-seed-principal | status |  | open | 2026-12-20T17:51:16Z | ni:///sha-256;LFqZrvBbuxRfuy54ul7vyR3qYh6y9X5VKe0_u_onz9M | denisurusov |
+| edge:e-dec-authority-webmobileprincipal | review |  | accepted | 2026-12-20T17:51:16Z | ni:///sha-256;LFqZrvBbuxRfuy54ul7vyR3qYh6y9X5VKe0_u_onz9M | denisurusov |

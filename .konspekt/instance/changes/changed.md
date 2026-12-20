@@ -861,3 +861,4 @@ commit order; the channel was not live during that work.
 | task-grok-build-interop | 6385ae471662368c830849513c9fbdb7350ba7a8 | ROADMAP.md | 2026-12-07T17:43:23Z |
 | task-grok-build-interop | e6d7e8edb45ac909ddaf2ca1ce6cfa8c9f4ab57b | .claude/hooks/require-binding.sh | 2026-12-07T17:43:23Z |
 | task-grok-build-interop | e6d7e8edb45ac909ddaf2ca1ce6cfa8c9f4ab57b | test/require-binding-hook.test.mjs | 2026-12-07T17:43:23Z |
+| task-webmobile-seed-principal | 54a5326d110c767c8e6df9ce473dfbc4371beb3d | setup/WEBMOBILE_SEED.md | 2026-12-20T18:22:29Z |

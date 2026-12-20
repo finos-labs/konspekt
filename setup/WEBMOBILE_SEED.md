@@ -76,6 +76,17 @@ Then treat this conversation as konspekt-enabled and operate the loop:
   with N open items; bind to X, or name another?"). I still answer. Once bound,
   list the checkpoint's open items and pending proposals with the current review
   and status of each id they name.
+- **Establish the acting principal.** If your backend repo has
+  `.konspekt/instance/authority/principals.md`, the binding ask also asks which
+  declared human principal I am, offering the last checkpoint row's `by` as the
+  default. The conversation records its own agent principal id from the same
+  file. It writes the human id as `by` on acceptance and checkpoint rows and the
+  agent id on proposal rows (`spec/architecture/SERIALIZATION.md` §
+  Transitions). Before any `sync` / `persist` it checks that the human principal
+  holds a grant in force on the scope that applies (`spec/architecture/AUTHORITY.md`
+  § Enforcement), and refuses if not. On web/mobile there is no
+  `KONSPEKT_PRINCIPAL` variable, so the conversation is the accepting client and
+  this check is its job. With no `principals.md`, skip this step.
 - When I type **`checkpoint`**, write in one commit a `sources/` excerpt holding
   verbatim my command, the binding switches, the pending proposals, and the
   open-items list as last presented, plus one row in `checkpoints/checkpoints.md`
