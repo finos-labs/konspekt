@@ -865,3 +865,4 @@ commit order; the channel was not live during that work.
 | task-engineer-verification-exempt | 5b867962a15be1398016892c6a3f895df64a80d4 | AGENTS.md | 2026-12-20T18:31:46Z |
 | task-engineer-verification-exempt | 5b867962a15be1398016892c6a3f895df64a80d4 | spec/personas/engineer/AGENTS.md | 2026-12-20T18:31:46Z |
 | task-engineer-verification-exempt | 5b867962a15be1398016892c6a3f895df64a80d4 | spec/personas/engineer/SPEC.md | 2026-12-20T18:31:46Z |
+| task-binding-prepush-gate | cdb94771d2095ed23298f426362b057cf41b9dea | ROADMAP.md | 2026-12-20T20:43:44Z |

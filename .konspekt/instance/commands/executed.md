@@ -376,3 +376,4 @@ New rows below this backfill are recorded live.
 | task-grok-build-interop | ni:///sha-256;4UpK40ti48PGOnLx1qZ228j7eBP3T3uPvaCEc351oCQ |
 | task-grok-build-interop | ni:///sha-256;EPdXb7uZp3P6IWTltTIjruAY1_hiMbtKP4dO84DOk3U |
 | task-engineer-verification-exempt | ni:///sha-256;dkAQ4qK7WrhWvPGV-GzcMKmpwgY8ru6vF_CkXRk3dOY |
+| task-binding-prepush-gate | ni:///sha-256;X0bSMwbNwlxjKibsQHWJb8zbEWDNnqAG1z4FCf-HQZE |
