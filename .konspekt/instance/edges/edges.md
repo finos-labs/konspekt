@@ -631,3 +631,5 @@ proposal.
 | e-dec-port-grokinterop | decomposes | node:goal-portability | node:task-grok-build-interop |  | accepted |
 | e-dec-authority-webmobileprincipal | decomposes | node:task-authority-mechanism | node:task-webmobile-seed-principal |  | accepted |
 | e-dec-authority-hooksprincipal | decomposes | node:task-authority-mechanism | node:task-hooks-principal-check |  | accepted |
+| e-dec-account-verifexempt | decomposes | node:goal-accountability | node:task-engineer-verification-exempt |  | accepted |
+| e-link-verifexempt-execlog | links | node:task-engineer-verification-exempt | node:task-executed-provenance-serialization | 0.7 | accepted |
