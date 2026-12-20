@@ -2,7 +2,7 @@
 id: task-webmobile-seed-principal
 type: task
 title: Web/mobile seed establishes the acting principal
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2026-12-20T17:51:16Z
   confidence: 0.85
 createdAt: 2026-12-20T17:51:16Z
-updatedAt: 2026-12-20T17:51:16Z
+updatedAt: 2026-12-20T18:29:23Z
 ```
 # Task: Web/mobile seed establishes the acting principal
 
