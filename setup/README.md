@@ -44,7 +44,8 @@ sit outside it.
     ├─ settings.json                 # SessionStart + PreToolUse wiring (merged, never clobbered)
     ├─ hooks/
     │  ├─ load-mandatory-skills.sh   # injects the required skills + OPERATING.md + the binding ask
-    │  └─ require-binding.sh         # blocks edits until the conversation is bound to an entity
+    │  ├─ require-binding.sh         # blocks edits until the conversation is bound to an entity
+    │  └─ require-bound-push.sh      # runs the binding audit before a git push
     └─ skills/<name>/SKILL.md        # the required skills (listed below)
     .github/workflows/               # CI workflows only (GitHub fixes this location)
     ├─ konspekt-conformance.yml      # runs the checker on every push/PR touching the instance
@@ -89,12 +90,14 @@ in konspekt are origin; `.konspekt/lib/` in an adopter is projection.
 
 **The Claude Code layer is `.claude/`**, installed by
 `node setup/init.mjs --add claude-code`. Claude Code fixes these paths, so they
-sit outside `.konspekt/`. `settings.json` wires two hooks (merged into any
+sit outside `.konspekt/`. `settings.json` wires three hooks (merged into any
 existing file, never overwritten — your own settings are preserved): a
 **SessionStart** hook that injects the mandatory skills, the `OPERATING.md`
 policy, and the unconditional
-conversation-binding ask; and a **PreToolUse** hook that refuses edits until the
-conversation is bound to a graph entity. The skills ship under `.claude/skills/`:
+conversation-binding ask; a **PreToolUse** hook that refuses edits until the
+conversation is bound to a graph entity; and a **PreToolUse** hook on Bash that
+runs the binding audit before a `git push` and denies a push that would leave
+unbound work. The skills ship under `.claude/skills/`:
 
 - **Mandatory at session start (5):** `claude-mandatory-read`,
   `claude-precise-engineering-diction`, `empirical-epistemology`,

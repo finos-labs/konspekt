@@ -101,6 +101,16 @@ Then treat this conversation as konspekt-enabled and operate the loop:
   the entity cites it as `sourceRef: ni:///sha-256;<base64url>`. If the
   instance has no `sources/deprecated.md` it is not yet migrated, and the
   legacy form applies: the git blob SHA as `sourceRef` and `contentHash`.
+- **Bind work commits before CI sees them.** If your backend repo's
+  `.konspekt/instance/changes/changed.md` exists and `project.md` sets
+  `binding: required`, a commit that changes files outside
+  `.konspekt/instance/` needs a row naming its SHA, and that row can only go in
+  the next commit. Push the work commit and its bind commit to a branch, then
+  open the pull request, so the pull request's first CI run sees both. With a
+  container, run the repository's binding audit (`tools/binding-audit.mjs` or
+  `.konspekt/lib/binding-audit.mjs`) before pushing. A push straight to the
+  default branch, or to a branch with an open pull request, fails CI until the
+  bind commit lands.
 
 ---
 
