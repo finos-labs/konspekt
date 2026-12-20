@@ -633,3 +633,4 @@ proposal.
 | e-dec-authority-hooksprincipal | decomposes | node:task-authority-mechanism | node:task-hooks-principal-check |  | accepted |
 | e-dec-account-verifexempt | decomposes | node:goal-accountability | node:task-engineer-verification-exempt |  | accepted |
 | e-link-verifexempt-execlog | links | node:task-engineer-verification-exempt | node:task-executed-provenance-serialization | 0.7 | accepted |
+| e-dec-account-prepushgate | decomposes | node:goal-accountability | node:task-binding-prepush-gate |  | accepted |

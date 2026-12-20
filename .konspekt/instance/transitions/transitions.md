@@ -1574,3 +1574,7 @@ proposing agent was not recorded.
 | node:task-engineer-verification-exempt | status |  | open | 2026-12-20T18:31:31Z | ni:///sha-256;oKIlDsCRz_8jNs3nVAz2IuUaIWjSCxZDActX0n8Tspc | denisurusov |
 | edge:e-dec-account-verifexempt | review |  | accepted | 2026-12-20T18:31:31Z | ni:///sha-256;oKIlDsCRz_8jNs3nVAz2IuUaIWjSCxZDActX0n8Tspc | denisurusov |
 | edge:e-link-verifexempt-execlog | review |  | accepted | 2026-12-20T18:31:31Z | ni:///sha-256;oKIlDsCRz_8jNs3nVAz2IuUaIWjSCxZDActX0n8Tspc | denisurusov |
+| node:task-binding-prepush-gate | review |  | accepted | 2026-12-20T20:42:51Z | ni:///sha-256;PCmDSJPvaDc2ZuNAswHPGwxKjx0BvDs87lqE5ws_SuA | denisurusov |
+| node:task-binding-prepush-gate | status |  | open | 2026-12-20T20:42:51Z | ni:///sha-256;PCmDSJPvaDc2ZuNAswHPGwxKjx0BvDs87lqE5ws_SuA | denisurusov |
+| edge:e-dec-account-prepushgate | review |  | accepted | 2026-12-20T20:42:51Z | ni:///sha-256;PCmDSJPvaDc2ZuNAswHPGwxKjx0BvDs87lqE5ws_SuA | denisurusov |
+| node:task-engineer-verification-exempt | status | open | resolved | 2026-12-20T20:42:51Z | ni:///sha-256;PCmDSJPvaDc2ZuNAswHPGwxKjx0BvDs87lqE5ws_SuA | denisurusov |
