@@ -99,11 +99,12 @@ by the `conformance` component.
   `changes/changed.md` (`| entity | commit | file | timestamp |`), one row per
   changed file. A commit that touches only `.konspekt/instance/**`, or only files
   the kit installs (`.konspekt/`, `.claude/hooks/`, `.claude/skills/`,
-  `.claude/settings.json`, `.github/workflows/konspekt-*`), is bookkeeping and
-  needs no row.
-- **When to write it.** At commit time: in the same commit as the work, or in
-  the commit immediately after it, so the log trails the work by at most one
-  commit.
+  `.claude/settings.json`, `.github/workflows/konspekt-*`, `.githooks/pre-push`),
+  is bookkeeping and needs no row.
+- **When to write it.** A row names its commit by SHA, and a commit cannot
+  contain its own SHA, so the row goes in the commit immediately after the
+  work. Push the work commit and its bind commit together, so the log trails
+  the work by at most one commit and CI never sees the work alone.
 - **Before every push**, run the binding audit:
 
   ```
@@ -113,7 +114,11 @@ by the `conformance` component.
   It exits non-zero on a commit with no row. Under `basis: accepted` it also
   reports a commit bound to an entity that is not accepted, or authored before
   that entity was accepted. The `konspekt-binding-audit` workflow runs the same
-  check in CI.
+  check in CI. Two hooks run it before a push: `.githooks/pre-push` (installed
+  by the conformance component; each clone enables it once with
+  `git config core.hooksPath .githooks`) and, in Claude Code,
+  `.claude/hooks/require-bound-push.sh` (installed by the claude-code
+  component).
 - **Exemptions.** A commit that is not graph-bound work is listed by SHA in the
   `allow` array of `.konspekt/binding-audit.json`
   (`{"baseline": "<sha>", "allow": ["<sha>"]}`); `baseline` moves the start of

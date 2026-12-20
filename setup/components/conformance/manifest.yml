@@ -72,6 +72,13 @@ files:
   # and a full clone at run time, not at install.
   - from: ../../../tools/review-units.mjs
     to: .konspekt/lib/review-units.mjs
+  # The git pre-push hook runs the binding audit on each pushed ref, so a work
+  # commit does not reach the remote ahead of its changed-code row
+  # (task-binding-prepush-gate). `mode` keeps it executable; `gitHooksPath`
+  # below points this clone's git at it.
+  - from: ../../../.githooks/pre-push
+    to: .githooks/pre-push
+    mode: 755
   - from: binding-audit-workflow.yml
     to: .github/workflows/konspekt-binding-audit.yml
     # konspekt's own audit workflow runs tools/binding-audit.mjs directly.
@@ -84,6 +91,10 @@ files:
     # skips this one file when it is running inside the konspekt repo itself.
     sourceRepoKeepsOwn: true
 
+# The installer sets core.hooksPath to this directory for the installing clone
+# when that disables no existing hook, and prints the command otherwise.
+gitHooksPath: .githooks
+
 next: |
   1. Commit and push. The check runs on any push or PR touching
      .konspekt/instance/**.
@@ -91,6 +102,8 @@ next: |
        node .konspekt/lib/validate.mjs .konspekt/instance
   3. The binding audit runs the same way:
        node .konspekt/lib/binding-audit.mjs
+     .githooks/pre-push runs it before every push. Each clone enables it
+     once:  git config core.hooksPath .githooks
      It needs no configuration: it starts after the commit that added
      .konspekt/instance/project.md, and it skips unless project.md is
      `binding: required` and the instance has changes/changed.md.
