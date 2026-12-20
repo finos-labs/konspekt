@@ -3,7 +3,8 @@
 # Installs the Claude Code operating layer: the SessionStart hook that injects
 # the mandatory skills + OPERATING.md + the conversation-binding ask, the
 # PreToolUse hook that refuses edits until the conversation is bound to a graph
-# entity, and the skills both hooks depend on.
+# entity, the PreToolUse hook that runs the binding audit before a `git push`,
+# and the skills the hooks depend on.
 #
 # NOT part of the konspekt standard. The portable contract is AGENTS.md (read by
 # every tool); this layer is what makes ONE tool — Claude Code — enforce the
@@ -25,7 +26,7 @@ summary: Install the Claude Code SessionStart + PreToolUse hooks and the skills
 # are edited, so installing into konspekt is a self-identical no-op.
 #
 # settings.json is `merge: json`, not a plain projection: Claude Code fixes that
-# path, so an adopter may already have one. The install MERGES the two hooks
+# path, so an adopter may already have one. The install MERGES the hooks
 # into any existing settings.json (de-duped on the hook command) and never
 # clobbers the adopter's other settings. Because a merged file legitimately
 # differs from the template, --check skips it, exactly like a seed file.
@@ -41,6 +42,8 @@ files:
     to: .claude/hooks/load-mandatory-skills.sh
   - from: ../../../.claude/hooks/require-binding.sh
     to: .claude/hooks/require-binding.sh
+  - from: ../../../.claude/hooks/require-bound-push.sh
+    to: .claude/hooks/require-bound-push.sh
 
   # Mandatory at session start (injected by load-mandatory-skills.sh).
   - from: ../../../.claude/skills/claude-mandatory-read/SKILL.md
@@ -76,5 +79,5 @@ next: |
   2. Open a Claude Code session in this repo. The SessionStart hook injects the
      mandatory skills and OPERATING.md, and asks which graph entity the
      conversation binds to before any edit.
-  3. If you already had a .claude/settings.json, the two hooks were merged into
+  3. If you already had a .claude/settings.json, the hooks were merged into
      it; your other settings were left untouched.

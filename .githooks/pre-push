@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# git pre-push hook: run the binding audit on each pushed ref before it leaves
+# this clone (OPERATING.md § Binding commits to the graph,
+# task-binding-prepush-gate). The Claude Code hook
+# .claude/hooks/require-bound-push.sh covers agent sessions; this hook covers
+# pushes made by hand.
+#
+# Enable once per clone:  git config core.hooksPath .githooks
+#
+# git passes one line per ref on stdin:
+#   <local ref> <local sha> <remote ref> <remote sha>
+# Each pushed local sha is audited as --head. A deleted ref (all-zero local
+# sha) has nothing to audit. With no audit script or no node, the push goes
+# ahead with a notice; CI runs the same audit. `git push --no-verify` skips it.
+set -uo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+audit=""
+for candidate in "$root/tools/binding-audit.mjs" "$root/.konspekt/lib/binding-audit.mjs"; do
+  if [[ -f "$candidate" ]]; then audit="$candidate"; break; fi
+done
+if [[ -z "$audit" ]]; then
+  echo "pre-push: no binding-audit script in this repository; pushing without the audit." >&2
+  exit 0
+fi
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-push: node is not on PATH; pushing without the binding audit (CI runs it)." >&2
+  exit 0
+fi
+
+zero="0000000000000000000000000000000000000000"
+failed=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [[ -z "${local_sha:-}" || "$local_sha" == "$zero" ]] && continue
+  node "$audit" --head "$local_sha"
+  status=$?
+  if [[ $status -eq 1 ]]; then
+    echo "pre-push: $local_ref has unbound work. Commit its row in .konspekt/instance/changes/changed.md and push the work and the bind commit together." >&2
+    failed=1
+  elif [[ $status -ne 0 ]]; then
+    echo "pre-push: the binding audit could not run for $local_ref (exit $status); pushing it anyway (CI runs the audit)." >&2
+  fi
+done
+exit $failed

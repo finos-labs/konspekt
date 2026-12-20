@@ -21,6 +21,16 @@
             "statusMessage": "Checking conversation binding..."
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/require-bound-push.sh\"",
+            "statusMessage": "Running the binding audit before push..."
+          }
+        ]
       }
     ]
   }

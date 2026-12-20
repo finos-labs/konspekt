@@ -260,4 +260,6 @@ yet. `landed` is the default-branch commit that carries the change; `match` is
 | https://github.com/finos-labs/konspekt/pull/129 | merged | c91457fd4d9fbbce609c004b33c912dab3e43b10 | e6d7e8edb45ac909ddaf2ca1ce6cfa8c9f4ab57b | 2026-12-07T18:16:14Z | e6d7e8edb45ac909ddaf2ca1ce6cfa8c9f4ab57b | same |
 | https://github.com/finos-labs/konspekt/pull/131 | merged | c8d7630e038c7d2f7fa3828c969397caba9cddc3 | 54a5326d110c767c8e6df9ce473dfbc4371beb3d | 2026-12-20T18:24:11Z | 54a5326d110c767c8e6df9ce473dfbc4371beb3d | same |
 | https://github.com/finos-labs/konspekt/pull/134 | merged | 42814c231d6cf4b28114390555f438f1032b17a8 | 5b867962a15be1398016892c6a3f895df64a80d4 | 2026-12-20T18:33:57Z | 5b867962a15be1398016892c6a3f895df64a80d4 | same |
-| https://github.com/finos-labs/konspekt/pull/135 | open |  | cdb94771d2095ed23298f426362b057cf41b9dea | 2026-12-20T20:43:57Z |  |  |
+| https://github.com/finos-labs/konspekt/pull/135 | merged | c3ec2811401f538cd0f92b5b85b17bb4c4771a2b | cdb94771d2095ed23298f426362b057cf41b9dea | 2026-12-20T20:45:56Z | cdb94771d2095ed23298f426362b057cf41b9dea | same |
+| https://github.com/finos-labs/konspekt/pull/136 | open |  | a13e4da9a53ffddb507354ffec2939f9eb2686a4 | 2026-12-20T20:48:59Z |  |  |
+| https://github.com/finos-labs/konspekt/pull/136 | open |  | 04eb3d93571fdbe2e2ce7d2bc8aca7a5b225a2e9 | 2026-12-20T20:48:59Z |  |  |

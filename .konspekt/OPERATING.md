@@ -172,12 +172,22 @@ that changes a surface **outside** `.konspekt/instance/` — product or standard
 code, docs, or a generated projection like `ROADMAP.md` — is work and must bind
 to the active entity through a row in the engineer changed-code log
 `.konspekt/instance/changes/changed.md` (`| entity | commit | file |
-timestamp |`). Write the row **at commit time**, in the same persist as the
-code or immediately after, so the log trails commits by at most one. A commit
-touching only `.konspekt/instance/**` (the instance and its logs) is
+timestamp |`). A row names its commit by SHA, and a commit cannot contain its
+own SHA, so the row goes in the **next commit**, and the work commit and its
+bind commit are pushed together; the log trails commits by at most one. A push
+made between the two leaves unbound work on the remote, and CI fails it. A
+commit touching only `.konspekt/instance/**` (the instance and its logs) is
 bookkeeping and needs no row.
 
-Before `push`, run `node tools/binding-audit.mjs`; it is also a CI gate. Under
+Before `push`, run `node tools/binding-audit.mjs`; it is also a CI gate. Two
+hooks run it for you (`task-binding-prepush-gate`). In Claude Code,
+`.claude/hooks/require-bound-push.sh` runs it before a Bash `git push` and denies
+the push on unbound work. For pushes made by hand, `.githooks/pre-push` audits
+each pushed ref; enable it once per clone with
+`git config core.hooksPath .githooks`. A push through the GitHub connector from a
+web or mobile conversation passes neither hook: push the work commit and its
+bind commit to a branch before opening the pull request, so the pull request's
+first CI run sees both (`setup/WEBMOBILE_SEED.md`). Under
 `basis: accepted` it enforces two rules: the bound entity must be accepted, and
 the commit must be authored after that acceptance — so accept the entity before
 committing work against it. A commit that is genuinely not graph-bound work

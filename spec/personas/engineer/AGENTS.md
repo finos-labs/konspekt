@@ -67,7 +67,7 @@ mirroring `sources/`:
 **Exempt konspekt-maintenance commands** — git, hashing, the push that
 persists the ledger itself, and conformance and verification runs over the
 instance (`lib/validate.mjs`, `tools/binding-audit.mjs`,
-`tools/review-units.mjs`). A run that exercises the repository's own code, such
+`tools/review-units.mjs`, `tools/roadmap.mjs`). A run that exercises the repository's own code, such
 as its test suite, is engineering work and is recorded. Recording those would make persisting a command
 itself a command, without end. Scope is bash only; MCP tool calls are out of
 scope. The target is engineering / app-building work, not konspekt upkeep.
