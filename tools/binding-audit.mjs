@@ -19,7 +19,8 @@
 // only: its .claude/ and .github/ are source it edits. In an adopter (this file
 // at .konspekt/lib/, installed by the conformance component) it also covers the
 // paths the setup kit installs and regenerates — .konspekt/, .claude/hooks/,
-// .claude/skills/, .claude/settings.json, .github/workflows/konspekt-* — so a
+// .claude/skills/, .claude/settings.json, .github/workflows/konspekt-*,
+// .githooks/pre-push — so a
 // commit that only installs or updates the kit is not reported as unbound work.
 // The "bookkeeping" array of .konspekt/binding-audit.json adds path prefixes.
 // Everything else is product/standard work that must bind. Merge commits are
@@ -88,7 +89,7 @@ const REVIEW_UNIT_LOG = join(REPO_ROOT, ".konspekt", "instance", "changes", "rev
 const INSTANCE_PREFIX = ".konspekt/instance/";
 // Adopter mode: this script was installed into the adopter's .konspekt/lib/.
 const ADOPTER = relative(REPO_ROOT, dirname(fileURLToPath(import.meta.url))).split(sep).join("/") === ".konspekt/lib";
-const KIT_PREFIXES = [".konspekt/", ".claude/hooks/", ".claude/skills/", ".claude/settings.json", ".github/workflows/konspekt-"];
+const KIT_PREFIXES = [".konspekt/", ".claude/hooks/", ".claude/skills/", ".claude/settings.json", ".github/workflows/konspekt-", ".githooks/pre-push"];
 const bookkeeping = ADOPTER ? [...KIT_PREFIXES] : [INSTANCE_PREFIX];
 
 function git(args) { return execFileSync("git", args, { cwd: REPO_ROOT, encoding: "utf8" }); }

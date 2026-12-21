@@ -876,3 +876,8 @@ commit order; the channel was not live during that work.
 | task-binding-prepush-gate | a13e4da9a53ffddb507354ffec2939f9eb2686a4 | test/require-bound-push-hook.test.mjs | 2026-12-20T20:48:43Z |
 | task-engineer-verification-exempt | 04eb3d93571fdbe2e2ce7d2bc8aca7a5b225a2e9 | spec/personas/engineer/AGENTS.md | 2026-12-20T20:48:43Z |
 | task-engineer-verification-exempt | 04eb3d93571fdbe2e2ce7d2bc8aca7a5b225a2e9 | spec/personas/engineer/SPEC.md | 2026-12-20T20:48:43Z |
+| task-binding-prepush-gate | bb847edbe5767ec6b4c790ba37bd4ef2ba60e0fc | setup/components/conformance/manifest.yml | 2026-12-20T20:54:49Z |
+| task-binding-prepush-gate | bb847edbe5767ec6b4c790ba37bd4ef2ba60e0fc | setup/init.mjs | 2026-12-20T20:54:49Z |
+| task-binding-prepush-gate | bb847edbe5767ec6b4c790ba37bd4ef2ba60e0fc | setup/templates/OPERATING.md | 2026-12-20T20:54:49Z |
+| task-binding-prepush-gate | bb847edbe5767ec6b4c790ba37bd4ef2ba60e0fc | test/setup-init.test.mjs | 2026-12-20T20:54:49Z |
+| task-binding-prepush-gate | bb847edbe5767ec6b4c790ba37bd4ef2ba60e0fc | tools/binding-audit.mjs | 2026-12-20T20:54:49Z |

@@ -10,7 +10,7 @@
 //
 // Run:  node test/setup-init.test.mjs   (exit 0 = pass, 1 = fail)
 
-import { mkdtempSync, existsSync, rmSync, appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, existsSync, rmSync, appendFileSync, readFileSync, writeFileSync, statSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -46,6 +46,8 @@ const tmp2 = mkdtempSync(join(tmpdir(), "konspekt-persona-"));
 const tmp3 = mkdtempSync(join(tmpdir(), "konspekt-audit-"));
 const tmp4 = mkdtempSync(join(tmpdir(), "konspekt-missing-"));
 const tmp5 = mkdtempSync(join(tmpdir(), "konspekt-store-"));
+const tmp6 = mkdtempSync(join(tmpdir(), "konspekt-prepush-"));
+const tmp7 = mkdtempSync(join(tmpdir(), "konspekt-prepush-kept-"));
 
 try {
   // First scaffold must succeed (exit 0).
@@ -325,12 +327,65 @@ ${opOut}`);
   } catch (e) {
     failures.push(`store-block block threw: ${e.message}\n${e.stderr || e.stdout || ""}`);
   }
+  // The conformance component ships .githooks/pre-push and points the clone's
+  // git at it when that disables no existing hook (task-binding-prepush-gate).
+  // The pre-push hook then refuses a lone work commit and passes it once the
+  // bind commit follows; the kit-install commit itself is bookkeeping.
+  try {
+    const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" };
+    const gitIn = (dir) => (...a) => execFileSync("git", a, { cwd: dir, stdio: "pipe", encoding: "utf8", env });
+    const git = gitIn(tmp6);
+    git("init", "-q", "-b", "main");
+    execFileSync("node", [INIT, "--name", "Push", "--goal", "g", "--persona", "engineer"], { cwd: tmp6, stdio: "pipe" });
+    git("add", "."); git("commit", "-q", "-m", "adopt konspekt");
+    execFileSync("node", [INIT, "--add", "conformance"], { cwd: tmp6, stdio: "pipe" });
+    const hook = join(tmp6, ".githooks", "pre-push");
+    if (!existsSync(hook)) throw new Error("conformance did not install .githooks/pre-push");
+    if (process.platform !== "win32" && !(statSync(hook).mode & 0o100)) failures.push(".githooks/pre-push is not executable");
+    let hp = ""; try { hp = git("config", "--get", "core.hooksPath").trim(); } catch { /* unset */ }
+    if (hp !== ".githooks") failures.push(`conformance did not set core.hooksPath (got "${hp}")`);
+    git("add", "."); git("commit", "-q", "-m", "install conformance component");
+    const audit = join(tmp6, ".konspekt", "lib", "binding-audit.mjs");
+    const runAudit = () => { try { execFileSync("node", [audit], { cwd: tmp6, stdio: "pipe" }); return 0; } catch (e) { return e.status; } };
+    if (runAudit() !== 0) failures.push("audit reported the .githooks/pre-push install commit as unbound");
+
+    const remote = join(tmp6, "..", `${tmp6.split(/[\\/]/).pop()}-remote.git`);
+    execFileSync("git", ["init", "-q", "--bare", remote], { stdio: "pipe", env });
+    git("remote", "add", "origin", remote);
+    writeFileSync(join(tmp6, "app.txt"), "work\n");
+    git("add", "app.txt"); git("commit", "-q", "-m", "task-x: work");
+    let refused = false;
+    try { git("push", "-q", "origin", "main"); } catch { refused = true; }
+    if (!refused) failures.push("pre-push did not refuse a lone work commit");
+    const sha = git("rev-parse", "HEAD").trim();
+    appendFileSync(join(tmp6, ".konspekt", "instance", "changes", "changed.md"), `| task-x | ${sha} | app.txt | 2026-01-01T00:00:00Z |\n`);
+    git("add", "."); git("commit", "-q", "-m", "task-x: changed-code row");
+    try { git("push", "-q", "origin", "main"); } catch (e) { failures.push(`pre-push refused a bound push: ${e.stderr || e.message}`); }
+    rmSync(remote, { recursive: true, force: true });
+
+    // An active hook in .git/hooks would be disabled by core.hooksPath, so the
+    // installer leaves the setting alone and prints the command.
+    const git7 = gitIn(tmp7);
+    git7("init", "-q", "-b", "main");
+    const gitHooks = join(tmp7, ".git", "hooks");
+    mkdirSync(gitHooks, { recursive: true });
+    writeFileSync(join(gitHooks, "pre-commit"), "#!/bin/sh\nexit 0\n");
+    execFileSync("node", [INIT, "--name", "Kept", "--goal", "g", "--persona", "engineer"], { cwd: tmp7, stdio: "pipe" });
+    const out = execFileSync("node", [INIT, "--add", "conformance"], { cwd: tmp7, stdio: "pipe", encoding: "utf8" });
+    let hp7 = ""; try { hp7 = git7("config", "--get", "core.hooksPath").trim(); } catch { /* unset */ }
+    if (hp7) failures.push(`conformance set core.hooksPath over an active .git/hooks hook (got "${hp7}")`);
+    if (!/git config core\.hooksPath \.githooks/.test(out)) failures.push("conformance did not print the core.hooksPath command when it left git alone");
+  } catch (e) {
+    failures.push(`pre-push block threw: ${e.message}\n${e.stderr || e.stdout || ""}`);
+  }
 } finally {
   rmSync(tmp, { recursive: true, force: true });
   rmSync(tmp2, { recursive: true, force: true });
   rmSync(tmp3, { recursive: true, force: true });
   rmSync(tmp4, { recursive: true, force: true });
   rmSync(tmp5, { recursive: true, force: true });
+  rmSync(tmp6, { recursive: true, force: true });
+  rmSync(tmp7, { recursive: true, force: true });
 }
 
 if (failures.length) {
@@ -338,4 +393,4 @@ if (failures.length) {
   for (const f of failures) console.error("  - " + f);
   process.exit(1);
 }
-console.log(`ok setup/init.mjs — scaffolds ${EXPECTED.length} files in place, refuses to clobber, vendors persona layers, reports missing policy fields, ships a working binding audit, reports files missing from an installed component, and writes a store block only for --repo-url`);
+console.log(`ok setup/init.mjs — scaffolds ${EXPECTED.length} files in place, refuses to clobber, vendors persona layers, reports missing policy fields, ships a working binding audit and pre-push hook, reports files missing from an installed component, and writes a store block only for --repo-url`);

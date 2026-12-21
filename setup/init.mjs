@@ -44,7 +44,7 @@
  * https://github.com/finos-labs/konspekt (spec/data-model, spec/architecture).
  */
 import {
-  existsSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync,
+  existsSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, chmodSync,
 } from "node:fs";
 import { dirname, join, basename, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -311,10 +311,14 @@ function installComponent(id, { force = false, quiet = false } = {}) {
       console.log(existed ? "  ~" : "  +", f.to, existed ? "(merged)" : "");
     } else {
       writeFileSync(p, src);
+      // `mode:` keeps a file executable where the platform needs it (a git
+      // hook does not run on Linux or macOS without the execute bit).
+      if (f.mode) { try { chmodSync(p, parseInt(String(f.mode), 8)); } catch { /* best effort */ } }
       console.log("  +", f.to);
     }
   }
   for (const [path, why] of skips) console.log("  =", path, `(${why})`);
+  if (m.gitHooksPath) configureHooksPath(m.gitHooksPath);
 
   if (!writes.length) {
     console.log("\nNothing to do.");
@@ -326,6 +330,46 @@ function installComponent(id, { force = false, quiet = false } = {}) {
     for (const line of m.next.split("\n")) console.log("  " + line);
   }
   return { wrote: true, m };
+}
+
+// Point this clone's git at a component's versioned hook directory
+// (`gitHooksPath:` in the manifest; task-binding-prepush-gate). core.hooksPath
+// replaces .git/hooks rather than adding to it, so the installer sets it only
+// when that loses nothing: core.hooksPath is unset and .git/hooks holds no
+// active hook (anything but *.sample). Otherwise it leaves git alone and
+// prints the command. The setting is per clone; every other clone runs the
+// command once.
+function configureHooksPath(dir) {
+  const run = (cmd) => execSync(cmd, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  const manual = `git config core.hooksPath ${dir}`;
+  try { run("git rev-parse --git-dir"); } catch {
+    console.log(`\nNot a git checkout: after \`git init\`, enable the ${dir}/ hooks with:  ${manual}`);
+    return;
+  }
+  let current = "";
+  try { current = run("git config --get core.hooksPath"); } catch { /* unset */ }
+  if (current === dir) { console.log(`\ngit core.hooksPath is already ${dir}.`); return; }
+  if (current) {
+    console.log(`\ngit core.hooksPath is ${current}, so the ${dir}/ hooks will not run. Left unchanged.`);
+    console.log(`Copy ${dir}/pre-push into ${current}/, or run:  ${manual}`);
+    return;
+  }
+  let active = [];
+  try {
+    const hooks = resolve(root, run("git rev-parse --git-path hooks"));
+    if (existsSync(hooks)) active = readdirSync(hooks).filter((n) => !n.endsWith(".sample"));
+  } catch { /* no hooks dir */ }
+  if (active.length) {
+    console.log(`\n.git/hooks has active hooks (${active.join(", ")}); setting core.hooksPath would disable them. Left unchanged.`);
+    console.log(`Move them into ${dir}/ and run:  ${manual}`);
+    return;
+  }
+  try {
+    run(`git config core.hooksPath ${dir}`);
+    console.log(`\nSet git core.hooksPath to ${dir} for this clone. Every other clone runs:  ${manual}`);
+  } catch {
+    console.log(`\nCould not set core.hooksPath. Run:  ${manual}`);
+  }
 }
 
 // A persona layer is vendorable when the standard ships it with a registry —
