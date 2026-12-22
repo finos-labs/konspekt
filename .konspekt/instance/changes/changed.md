@@ -881,3 +881,5 @@ commit order; the channel was not live during that work.
 | task-binding-prepush-gate | bb847edbe5767ec6b4c790ba37bd4ef2ba60e0fc | setup/templates/OPERATING.md | 2026-12-20T20:54:49Z |
 | task-binding-prepush-gate | bb847edbe5767ec6b4c790ba37bd4ef2ba60e0fc | test/setup-init.test.mjs | 2026-12-20T20:54:49Z |
 | task-binding-prepush-gate | bb847edbe5767ec6b4c790ba37bd4ef2ba60e0fc | tools/binding-audit.mjs | 2026-12-20T20:54:49Z |
+| investigation-review-units-stale-after-merge | 38a2dd3dbec8a29a8c064daae5b39169566a306e | .github/workflows/konspekt-review-units.yml | 2026-12-22T14:36:09Z |
+| investigation-review-units-stale-after-merge | 38a2dd3dbec8a29a8c064daae5b39169566a306e | .konspekt/OPERATING.md | 2026-12-22T14:36:09Z |
