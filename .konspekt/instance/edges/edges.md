@@ -634,4 +634,6 @@ proposal.
 | e-dec-account-verifexempt | decomposes | node:goal-accountability | node:task-engineer-verification-exempt |  | accepted |
 | e-link-verifexempt-execlog | links | node:task-engineer-verification-exempt | node:task-executed-provenance-serialization | 0.7 | accepted |
 | e-dec-account-prepushgate | decomposes | node:goal-accountability | node:task-binding-prepush-gate |  | accepted |
-| e-dec-account-reviewunitsstale | decomposes | node:goal-accountability | node:investigation-review-units-stale-after-merge |  | proposed |
+| e-dec-account-reviewunitsstale | decomposes | node:goal-accountability | node:investigation-review-units-stale-after-merge |  | accepted |
+| e-not-reviewunitsstale-manual | notes | node:investigation-review-units-stale-after-merge | noteworthy:nw-review-unit-regeneration-manual |  | accepted |
+| e-not-oploop-persistpr | notes | node:investigation-operating-loop | noteworthy:nw-persist-through-pull-request |  | accepted |

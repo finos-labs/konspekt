@@ -2,11 +2,11 @@
 id: investigation-review-units-stale-after-merge
 type: investigation
 title: Why the review units workflow fails after each PR merge, and whether to change that
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
-  updatedAt: 2026-12-22T14:34:00Z
+  updatedAt: 2026-12-22T14:49:00Z
 review: accepted
 provenance:
   sourceRef: ni:///sha-256;0Noa6lgXrUoAtKrG2Y3EriPK59CKRB6kltAUq0yQo90
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2026-12-22T14:34:00Z
   confidence: 0.8
 createdAt: 2026-12-22T14:34:00Z
-updatedAt: 2026-12-22T14:34:00Z
+updatedAt: 2026-12-22T14:49:00Z
 ```
 # Investigation: Why the review units workflow fails after each PR merge, and whether to change that
 
@@ -36,3 +36,6 @@ reported by the run for the push, and not again each day.
 **Consequence.** A pull request with bound commits that is closed without
 merging changes state with no push to `main`, so it is not reported until the
 next push that touches `changes/` or a manual run.
+
+**Settled: regeneration stays manual** (2026-12-22):
+[[nw-review-unit-regeneration-manual]].

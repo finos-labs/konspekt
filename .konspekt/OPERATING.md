@@ -36,9 +36,11 @@ This instance runs the **synchronous-review** posture defined in
   `review: proposed`).
 - a human-issued verb **carries its own acceptance** (`review: accepted`);
   acceptance happens in the conversation, before persist.
-- **persist** writes the working copy back to the store (GitHub `main`
-  directly — writing accepted state to main is contract-legal, not a shortcut:
-  the review gate already happened, carried by human authority, not a branch).
+- **persist** writes the working copy back to the store (GitHub `main`) through
+  a branch and a pull request, for instance-only changes too, because the branch
+  rules on `main` require a pull request and the DCO check. Acceptance has already
+  happened in the conversation; the pull request carries accepted state to `main`
+  and is not where state is accepted (`nw-persist-through-pull-request`).
 
 The store only ever sees `read` and `write`. `load` / `sync` / `persist` /
 `sync_persist` are orchestration above the store, identical on every binding.
@@ -117,8 +119,8 @@ Recorded in the instance as `task-session-checkpoint`.
 
 This instance runs **single-individual** accept authority: one human is the sole
 maintainer and the only holder of accept authority. That human proposes (with
-the LLM maintainer) and accepts; accepted state is written to `main` directly, as
-the operating loop above describes. The scope is one human being a sole
+the LLM maintainer) and accepts; accepted state reaches `main` through a pull
+request, as the operating loop above describes. The scope is one human being a sole
 contributor to a project. This is the simplest shape in the accept-authority
 coupling recorded as `nw-roadmap-generation-coupled-to-authority`, and it is why
 `ROADMAP.md` automation may use the simplest trigger (see Roadmap regeneration
