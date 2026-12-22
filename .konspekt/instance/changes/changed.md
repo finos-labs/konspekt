@@ -884,3 +884,6 @@ commit order; the channel was not live during that work.
 | investigation-review-units-stale-after-merge | 38a2dd3dbec8a29a8c064daae5b39169566a306e | .github/workflows/konspekt-review-units.yml | 2026-12-22T14:36:09Z |
 | investigation-review-units-stale-after-merge | 38a2dd3dbec8a29a8c064daae5b39169566a306e | .konspekt/OPERATING.md | 2026-12-22T14:36:09Z |
 | nw-persist-through-pull-request | 333bc5aa4ef63f7cab8f47070dfc52caaf587352 | .konspekt/OPERATING.md | 2026-12-22T16:14:05Z |
+| task-transport-pr-delivery | e937fa5af0b357c8df59c53727a31a72ed382fe8 | ROADMAP.md | 2026-12-22T17:07:46Z |
+| task-transport-pr-delivery | e937fa5af0b357c8df59c53727a31a72ed382fe8 | WHITEPAPER.md | 2026-12-22T17:07:46Z |
+| task-transport-pr-delivery | e937fa5af0b357c8df59c53727a31a72ed382fe8 | spec/architecture/TRANSPORT.md | 2026-12-22T17:07:46Z |

@@ -1587,3 +1587,6 @@ proposing agent was not recorded.
 | edge:e-dec-account-reviewunitsstale | review | proposed | accepted | 2026-12-22T16:13:00Z | ni:///sha-256;7Y563lmjRv3ALr1XiFMKQ2xtIpzqYGPSwu5ub3Wixaw | denisurusov |
 | noteworthy:nw-persist-through-pull-request | review |  | accepted | 2026-12-22T16:13:00Z | ni:///sha-256;7Y563lmjRv3ALr1XiFMKQ2xtIpzqYGPSwu5ub3Wixaw | denisurusov |
 | edge:e-not-oploop-persistpr | review |  | accepted | 2026-12-22T16:13:00Z | ni:///sha-256;7Y563lmjRv3ALr1XiFMKQ2xtIpzqYGPSwu5ub3Wixaw | denisurusov |
+| node:task-transport-pr-delivery | review |  | accepted | 2026-12-22T17:07:00Z | ni:///sha-256;edhjY9UgROevD83G8JSSjDeXj7YU1um2x5b9s2SvFR8 | denisurusov |
+| node:task-transport-pr-delivery | status |  | open | 2026-12-22T17:07:00Z | ni:///sha-256;edhjY9UgROevD83G8JSSjDeXj7YU1um2x5b9s2SvFR8 | denisurusov |
+| edge:e-dec-adoption-transportpr | review |  | accepted | 2026-12-22T17:07:00Z | ni:///sha-256;edhjY9UgROevD83G8JSSjDeXj7YU1um2x5b9s2SvFR8 | denisurusov |

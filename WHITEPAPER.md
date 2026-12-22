@@ -378,7 +378,8 @@ flow uses no pull requests: a pull request is a review surface added to the
 transport that forces the human out of the conversation, and auto-merging it
 deletes the review gate while keeping the extra step. Writing accepted state to
 `main` is contract-legal because the review gate already happened, carried by
-human authority.
+human authority. A host whose branch rules require a pull request may use one to
+deliver accepted state; acceptance still happens in the conversation.
 
 **Reference binding: GitHub** (`read` = read file/tree contents; `write` = commit
 a set of files). Versioning is native commit history; recovery is git revert or

@@ -54,9 +54,10 @@ Persisting is not accepting. The store is dumb: `persist` writes whatever review
 
 This is the whole reason the transport can stay a versioned blob store with no review machinery: review is a *data-level* property (`review: proposed → accepted`) carried by the entity, asserted where the human is already working, identical on every binding. The transport never needs to know it happened.
 
-Two consequences worth stating:
+Three consequences worth stating:
 
 - **No pull requests in the reference flow.** A PR is a review surface bolted onto the transport; using it forces the human out of the conversation and into the store's UI to accept. Auto-merging the PR to avoid that just deletes the review gate while keeping the ceremony — which is write-to-main wearing a costume. So the GitHub binding writes to `main` directly. Writing accepted state to main is contract-legal, not a shortcut: the review gate already happened, carried by human authority, not by a branch.
+- **A host may deliver through a pull request.** Where branch rules on the store require one, a host may send accepted state to `main` through a pull request. Acceptance still happens in the conversation, before persist, and merging the pull request does not change any entity's `review`. Whether to do this is host policy.
 - **Synchronous review needs no extra verbs.** When the human is in the loop — accept in chat, `persist` writes accepted state — plain prose acceptance desugars to `review: accepted`, and the status verbs (`validate`, `resolve`, …) already carry acceptance for entities that have a status axis. Nothing is missing for v1.
 
 ## Reference binding: GitHub
