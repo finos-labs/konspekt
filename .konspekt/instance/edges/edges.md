@@ -637,3 +637,4 @@ proposal.
 | e-dec-account-reviewunitsstale | decomposes | node:goal-accountability | node:investigation-review-units-stale-after-merge |  | accepted |
 | e-not-reviewunitsstale-manual | notes | node:investigation-review-units-stale-after-merge | noteworthy:nw-review-unit-regeneration-manual |  | accepted |
 | e-not-oploop-persistpr | notes | node:investigation-operating-loop | noteworthy:nw-persist-through-pull-request |  | accepted |
+| e-dec-adoption-transportpr | decomposes | node:goal-adoption | node:task-transport-pr-delivery |  | accepted |
