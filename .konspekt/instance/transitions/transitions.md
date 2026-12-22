@@ -1597,3 +1597,4 @@ proposing agent was not recorded.
 | edge:e-dec-account-checktolerates | review |  | accepted | 2026-12-22T17:29:00Z | ni:///sha-256;C0WZtfpOiWISFA5PPSTPdTcZ4V090BRYFcP_T7mtv1Q | denisurusov |
 | edge:e-not-checktolerates-decision | review |  | accepted | 2026-12-22T17:29:00Z | ni:///sha-256;C0WZtfpOiWISFA5PPSTPdTcZ4V090BRYFcP_T7mtv1Q | denisurusov |
 | edge:e-sup-checktolerates-manual | review |  | accepted | 2026-12-22T17:29:00Z | ni:///sha-256;C0WZtfpOiWISFA5PPSTPdTcZ4V090BRYFcP_T7mtv1Q | denisurusov |
+| node:task-review-units-check-tolerates-merged | status | open | resolved | 2026-12-22T17:59:00Z | ni:///sha-256;3OnWctx_92aNBJwBBak9aKGwNEHItLgVCak-6LgUWr4 | denisurusov |
