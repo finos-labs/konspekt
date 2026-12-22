@@ -3,7 +3,7 @@
      Check freshness with: node tools/roadmap.mjs --check
      This file is a pure function of .konspekt/instance/ (no timestamps baked in).
      Goals and tasks are graph nodes; the horizon is derived from node status/review.
-     contentHash: sha256:362198b6fc3e2888 -->
+     contentHash: sha256:92c78f3ccb4262ff -->
 
 # konspekt roadmap
 
@@ -58,7 +58,6 @@ Bring technical adopters from first contact to a running instance in their own r
 
 - init.mjs does not scaffold instance/authority/ tables
 - Make notifications portable
-- Say in the transport spec that a project may deliver accepted state through a pull request
 
 **Shipped** — _resolved_
 
@@ -68,6 +67,7 @@ Bring technical adopters from first contact to a running instance in their own r
 - Ignore line-ending differences in init.mjs --check
 - Produce a hands-on promo video for technical adopters
 - Make setup/init.mjs --check report missing binding and basis fields
+- Say in the transport spec that a project may deliver accepted state through a pull request
 
 ## Restore cost stays bounded as the graph grows
 
