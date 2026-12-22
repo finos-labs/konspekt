@@ -1581,3 +1581,6 @@ proposing agent was not recorded.
 | node:investigation-review-units-stale-after-merge | review |  | accepted | 2026-12-22T14:34:00Z | ni:///sha-256;0Noa6lgXrUoAtKrG2Y3EriPK59CKRB6kltAUq0yQo90 | denisurusov |
 | node:investigation-review-units-stale-after-merge | status |  | open | 2026-12-22T14:34:00Z | ni:///sha-256;0Noa6lgXrUoAtKrG2Y3EriPK59CKRB6kltAUq0yQo90 | denisurusov |
 | edge:e-dec-account-reviewunitsstale | review |  | proposed | 2026-12-22T14:34:00Z | ni:///sha-256;0Noa6lgXrUoAtKrG2Y3EriPK59CKRB6kltAUq0yQo90 | claude |
+| noteworthy:nw-review-unit-regeneration-manual | review |  | accepted | 2026-12-22T14:49:00Z | ni:///sha-256;XVhA5ZXGY3JYXCuhx19XJAMLEgolRp0JsC7JFyWHeMA | denisurusov |
+| edge:e-not-reviewunitsstale-manual | review |  | accepted | 2026-12-22T14:49:00Z | ni:///sha-256;XVhA5ZXGY3JYXCuhx19XJAMLEgolRp0JsC7JFyWHeMA | denisurusov |
+| node:investigation-review-units-stale-after-merge | status | open | resolved | 2026-12-22T14:49:00Z | ni:///sha-256;XVhA5ZXGY3JYXCuhx19XJAMLEgolRp0JsC7JFyWHeMA | denisurusov |
