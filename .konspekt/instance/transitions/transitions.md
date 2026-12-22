@@ -1584,3 +1584,6 @@ proposing agent was not recorded.
 | noteworthy:nw-review-unit-regeneration-manual | review |  | accepted | 2026-12-22T14:49:00Z | ni:///sha-256;XVhA5ZXGY3JYXCuhx19XJAMLEgolRp0JsC7JFyWHeMA | denisurusov |
 | edge:e-not-reviewunitsstale-manual | review |  | accepted | 2026-12-22T14:49:00Z | ni:///sha-256;XVhA5ZXGY3JYXCuhx19XJAMLEgolRp0JsC7JFyWHeMA | denisurusov |
 | node:investigation-review-units-stale-after-merge | status | open | resolved | 2026-12-22T14:49:00Z | ni:///sha-256;XVhA5ZXGY3JYXCuhx19XJAMLEgolRp0JsC7JFyWHeMA | denisurusov |
+| edge:e-dec-account-reviewunitsstale | review | proposed | accepted | 2026-12-22T16:13:00Z | ni:///sha-256;7Y563lmjRv3ALr1XiFMKQ2xtIpzqYGPSwu5ub3Wixaw | denisurusov |
+| noteworthy:nw-persist-through-pull-request | review |  | accepted | 2026-12-22T16:13:00Z | ni:///sha-256;7Y563lmjRv3ALr1XiFMKQ2xtIpzqYGPSwu5ub3Wixaw | denisurusov |
+| edge:e-not-oploop-persistpr | review |  | accepted | 2026-12-22T16:13:00Z | ni:///sha-256;7Y563lmjRv3ALr1XiFMKQ2xtIpzqYGPSwu5ub3Wixaw | denisurusov |
