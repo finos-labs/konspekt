@@ -638,3 +638,6 @@ proposal.
 | e-not-reviewunitsstale-manual | notes | node:investigation-review-units-stale-after-merge | noteworthy:nw-review-unit-regeneration-manual |  | accepted |
 | e-not-oploop-persistpr | notes | node:investigation-operating-loop | noteworthy:nw-persist-through-pull-request |  | accepted |
 | e-dec-adoption-transportpr | decomposes | node:goal-adoption | node:task-transport-pr-delivery |  | accepted |
+| e-dec-account-checktolerates | decomposes | node:goal-accountability | node:task-review-units-check-tolerates-merged |  | accepted |
+| e-not-checktolerates-decision | notes | node:task-review-units-check-tolerates-merged | noteworthy:nw-review-unit-check-tolerates-merged |  | accepted |
+| e-sup-checktolerates-manual | supersedes | noteworthy:nw-review-unit-check-tolerates-merged | noteworthy:nw-review-unit-regeneration-manual |  | accepted |
