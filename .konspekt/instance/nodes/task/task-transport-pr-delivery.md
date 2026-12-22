@@ -2,11 +2,11 @@
 id: task-transport-pr-delivery
 type: task
 title: Say in the transport spec that a project may deliver accepted state through a pull request
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
-  updatedAt: 2026-12-22T17:07:00Z
+  updatedAt: 2026-12-22T17:19:00Z
 review: accepted
 provenance:
   sourceRef: ni:///sha-256;edhjY9UgROevD83G8JSSjDeXj7YU1um2x5b9s2SvFR8
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2026-12-22T17:07:00Z
   confidence: 0.8
 createdAt: 2026-12-22T17:07:00Z
-updatedAt: 2026-12-22T17:07:00Z
+updatedAt: 2026-12-22T17:19:00Z
 ```
 # Task: Say in the transport spec that a project may deliver accepted state through a pull request
 

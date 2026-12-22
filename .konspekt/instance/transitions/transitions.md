@@ -1590,3 +1590,4 @@ proposing agent was not recorded.
 | node:task-transport-pr-delivery | review |  | accepted | 2026-12-22T17:07:00Z | ni:///sha-256;edhjY9UgROevD83G8JSSjDeXj7YU1um2x5b9s2SvFR8 | denisurusov |
 | node:task-transport-pr-delivery | status |  | open | 2026-12-22T17:07:00Z | ni:///sha-256;edhjY9UgROevD83G8JSSjDeXj7YU1um2x5b9s2SvFR8 | denisurusov |
 | edge:e-dec-adoption-transportpr | review |  | accepted | 2026-12-22T17:07:00Z | ni:///sha-256;edhjY9UgROevD83G8JSSjDeXj7YU1um2x5b9s2SvFR8 | denisurusov |
+| node:task-transport-pr-delivery | status | open | resolved | 2026-12-22T17:19:00Z | ni:///sha-256;agS8-t5K6K5gMU-8aSN-PyPm8zz3znPk_IQJULPpDns | denisurusov |
