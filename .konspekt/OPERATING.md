@@ -209,10 +209,10 @@ CLI, over GraphQL, falling back with a notice to the REST API where GraphQL is
 unavailable (as in a Claude Code cloud session). `--api rest` or `--api graphql`
 forces one path.
 
-**When to run.** After a pull request with bound commits is opened, merged, or
-closed, and after bound work is pushed straight to `main`, which adds a
-`direct` row per commit (`nw-direct-commits-recorded`). Run it after the push,
-so the commits are on `origin/main`. The output touches only
+**When to run.** After a pull request with bound commits is opened, closed
+without merging, or merged by squash or rebase, and after bound work is pushed
+straight to `main`, which adds a `direct` row per commit
+(`nw-direct-commits-recorded`). Run it after the push, so the commits are on `origin/main`. The output touches only
 `.konspekt/instance/**`, so it is bookkeeping and needs no changed-code row.
 `node lib/validate.mjs` warns `review-unit-missing` for each bound commit the log
 does not list yet.
@@ -227,17 +227,20 @@ commits are missing, so run it from a full clone.
 
 ```
 node tools/review-units.mjs           # rewrite changes/review-units.md
-node tools/review-units.mjs --check   # exit 1 if the file is stale
+node tools/review-units.mjs --check   # exit 1 if the file is stale (one exception, below)
 node tools/review-units.mjs --report  # print entity -> pull requests
 ```
 
 `--check` reads the forge as well, so unlike the roadmap check it is not a pure
 function of the repository: it reports stale when a pull request changed state
-since the last run. `.github/workflows/konspekt-review-units.yml` runs it on
-pushes to `main` that touch `changes/` and on demand, with no schedule, so a
-stale log is reported once and not again each day
-(`investigation-review-units-stale-after-merge`). It reports and never writes, so
-a failure means "regenerate and commit the log".
+since the last run. One change passes: a row still `open` whose pull request has
+since merged with a merge commit. The check lists such rows, and the next
+regeneration updates them, so that merge needs no log-only pull request
+(`nw-review-unit-check-tolerates-merged`).
+`.github/workflows/konspekt-review-units.yml` runs it on pushes to `main` that
+touch `changes/` and on demand, with no schedule, so a stale log is reported
+once and not again each day (`investigation-review-units-stale-after-merge`). It
+reports and never writes, so a failure means "regenerate and commit the log".
 
 Recorded in the instance as `task-review-unit-log` and
 `nw-task-pr-map-derivable`.

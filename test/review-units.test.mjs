@@ -56,6 +56,34 @@ eq("entity -> review units projection",
   ["task-x=u/1", "task-y=u/1,u/3,u/2"]);
 eq("rendering is deterministic", ru.renderLog(rows) === ru.renderLog(ru.buildRows(changed, units)), true);
 
+// ---------- --check: rows behind only by a merge (task-review-units-check-tolerates-merged) ----------
+{
+  const T1 = "2026-02-01T00:00:00Z", T2 = "2026-02-02T00:00:00Z";
+  const row = (o) => ({ unit: "u/1", state: "merged", mergeCommit: "m1", commit: A, timestamp: T2, landed: A, match: "same", ...o });
+  const open = (o) => row({ state: "open", mergeCommit: "", timestamp: T1, landed: "", match: "", ...o });
+  const other = row({ unit: "u/0", commit: B, mergeCommit: "m0", landed: B });
+  const behind = (have, want) => ru.rowsBehind(have && ru.renderLog(have), want)?.map((r) => `${r.unit}:${r.commit.slice(0, 7)}`) ?? null;
+  eq("check: an identical log is behind on nothing", behind([other, row()], [other, row()]), []);
+  eq("check: an open row whose unit merged with a merge commit is behind", behind([other, open()], [other, row()]), ["u/1:aaaaaaa"]);
+  eq("check: every such row is listed",
+    behind([open(), open({ commit: C })], [row(), row({ commit: C, landed: C })]), ["u/1:aaaaaaa", "u/1:ccccccc"]);
+  eq("check: a missing log is stale", behind(null, [row()]), null);
+  eq("check: a missing row is stale", behind([other], [other, row()]), null);
+  eq("check: an extra row is stale", behind([other, open()], [other]), null);
+  eq("check: a unit closed without merging is stale",
+    behind([open()], [row({ state: "closed", mergeCommit: "", landed: "", match: "" })]), null);
+  for (const match of ["squash", "patch-id", "position"]) {
+    eq(`check: a merge that landed by ${match} is stale`, behind([open()], [row({ landed: D, match })]), null);
+  }
+  eq("check: a merged unit with no landed commit is stale", behind([open()], [row({ landed: "", match: "" })]), null);
+  eq("check: a different commit on the row is stale", behind([open({ commit: C })], [row()]), null);
+  eq("check: a different unit on the row is stale", behind([open({ unit: "u/9" })], [row()]), null);
+  eq("check: a merged row with other contents is stale", behind([row({ mergeCommit: "m9" })], [row()]), null);
+  eq("check: a behind row beside a stale row is stale", behind([row({ unit: "u/0", commit: B, mergeCommit: "x" }), open()], [other, row()]), null);
+  eq("check: a changed header is stale",
+    ru.rowsBehind(ru.renderLog([open()]).replace("# Review units", "# Units"), [row()]), null);
+}
+
 // ---------- REST adapter (task-review-units-rest-fallback) ----------
 const pr = (o) => ({ html_url: "https://github.com/o/r/pull/" + o.number, created_at: "2026-01-01T00:00:00Z",
   closed_at: null, merged_at: null, merge_commit_sha: "t".repeat(40), ...o });

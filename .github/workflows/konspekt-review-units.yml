@@ -8,8 +8,10 @@ name: konspekt review units
 #
 # The check reads the forge, so its result depends on GitHub's state as well as
 # the repository: it goes stale when a pull request with bound commits is opened,
-# merged, or closed, until someone runs `node tools/review-units.mjs` and commits
-# the result. It reports and never writes; a failing run means "regenerate the
+# closed without merging, or merged by squash or rebase, until someone runs
+# `node tools/review-units.mjs` and commits the result. A row still `open` after a
+# merge-commit merge passes and is listed; the next regeneration updates it
+# (nw-review-unit-check-tolerates-merged). It reports and never writes; a failing run means "regenerate the
 # log", not broken work.
 #
 # Runs on pushes to main that touch the changes logs, and on demand. There is no
