@@ -12,8 +12,10 @@ name: konspekt review units
 # the result. It reports and never writes; a failing run means "regenerate the
 # log", not broken work.
 #
-# Runs on pushes to main that touch the changes logs, daily (a pull request can
-# change state with no push to main), and on demand. Needs `gh`, which the
+# Runs on pushes to main that touch the changes logs, and on demand. There is no
+# schedule: a stale log is reported once, by the run for the push, and not again
+# each day (investigation-review-units-stale-after-merge). A pull request closed
+# without merging is therefore not reported until the next run. Needs `gh`, which the
 # runner provides, read access to pull requests, and full history: `direct`
 # rows and `landed` commits are read from main with git, and a squashed or
 # rebased pull request's original commits are fetched from refs/pull/<n>/head.
@@ -23,8 +25,6 @@ on:
     branches: [main]
     paths:
       - ".konspekt/instance/changes/**"
-  schedule:
-    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:

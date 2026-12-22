@@ -232,8 +232,10 @@ node tools/review-units.mjs --report  # print entity -> pull requests
 `--check` reads the forge as well, so unlike the roadmap check it is not a pure
 function of the repository: it reports stale when a pull request changed state
 since the last run. `.github/workflows/konspekt-review-units.yml` runs it on
-pushes to `main` that touch `changes/`, daily, and on demand; it reports and
-never writes, so a failure means "regenerate and commit the log".
+pushes to `main` that touch `changes/` and on demand, with no schedule, so a
+stale log is reported once and not again each day
+(`investigation-review-units-stale-after-merge`). It reports and never writes, so
+a failure means "regenerate and commit the log".
 
 Recorded in the instance as `task-review-unit-log` and
 `nw-task-pr-map-derivable`.
