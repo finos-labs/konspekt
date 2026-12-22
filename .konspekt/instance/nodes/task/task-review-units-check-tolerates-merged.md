@@ -2,11 +2,11 @@
 id: task-review-units-check-tolerates-merged
 type: task
 title: Let the review-unit check pass when a row is behind only because its PR has since merged
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
-  updatedAt: 2026-12-22T17:29:00Z
+  updatedAt: 2026-12-22T17:59:00Z
 review: accepted
 provenance:
   sourceRef: ni:///sha-256;C0WZtfpOiWISFA5PPSTPdTcZ4V090BRYFcP_T7mtv1Q
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2026-12-22T17:29:00Z
   confidence: 0.8
 createdAt: 2026-12-22T17:29:00Z
-updatedAt: 2026-12-22T17:29:00Z
+updatedAt: 2026-12-22T17:59:00Z
 ```
 # Task: Let the review-unit check pass when a row is behind only because its PR has since merged
 
