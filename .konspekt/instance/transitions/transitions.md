@@ -1578,3 +1578,6 @@ proposing agent was not recorded.
 | node:task-binding-prepush-gate | status |  | open | 2026-12-20T20:42:51Z | ni:///sha-256;PCmDSJPvaDc2ZuNAswHPGwxKjx0BvDs87lqE5ws_SuA | denisurusov |
 | edge:e-dec-account-prepushgate | review |  | accepted | 2026-12-20T20:42:51Z | ni:///sha-256;PCmDSJPvaDc2ZuNAswHPGwxKjx0BvDs87lqE5ws_SuA | denisurusov |
 | node:task-engineer-verification-exempt | status | open | resolved | 2026-12-20T20:42:51Z | ni:///sha-256;PCmDSJPvaDc2ZuNAswHPGwxKjx0BvDs87lqE5ws_SuA | denisurusov |
+| node:investigation-review-units-stale-after-merge | review |  | accepted | 2026-12-22T14:34:00Z | ni:///sha-256;0Noa6lgXrUoAtKrG2Y3EriPK59CKRB6kltAUq0yQo90 | denisurusov |
+| node:investigation-review-units-stale-after-merge | status |  | open | 2026-12-22T14:34:00Z | ni:///sha-256;0Noa6lgXrUoAtKrG2Y3EriPK59CKRB6kltAUq0yQo90 | denisurusov |
+| edge:e-dec-account-reviewunitsstale | review |  | proposed | 2026-12-22T14:34:00Z | ni:///sha-256;0Noa6lgXrUoAtKrG2Y3EriPK59CKRB6kltAUq0yQo90 | claude |
