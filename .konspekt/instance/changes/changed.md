@@ -888,3 +888,9 @@ commit order; the channel was not live during that work.
 | task-transport-pr-delivery | e937fa5af0b357c8df59c53727a31a72ed382fe8 | WHITEPAPER.md | 2026-12-22T17:07:46Z |
 | task-transport-pr-delivery | e937fa5af0b357c8df59c53727a31a72ed382fe8 | spec/architecture/TRANSPORT.md | 2026-12-22T17:07:46Z |
 | task-transport-pr-delivery | 8b6fc21a50411cb947f2114e19baa112a372b1c9 | ROADMAP.md | 2026-12-22T17:20:34Z |
+| task-review-units-check-tolerates-merged | 33ff76f5318d2a3edda7c69c9e04d9647cda61c7 | .github/workflows/konspekt-review-units.yml | 2026-12-22T17:31:29Z |
+| task-review-units-check-tolerates-merged | 33ff76f5318d2a3edda7c69c9e04d9647cda61c7 | .konspekt/OPERATING.md | 2026-12-22T17:31:29Z |
+| task-review-units-check-tolerates-merged | 33ff76f5318d2a3edda7c69c9e04d9647cda61c7 | ROADMAP.md | 2026-12-22T17:31:29Z |
+| task-review-units-check-tolerates-merged | 33ff76f5318d2a3edda7c69c9e04d9647cda61c7 | setup/templates/OPERATING.md | 2026-12-22T17:31:29Z |
+| task-review-units-check-tolerates-merged | 33ff76f5318d2a3edda7c69c9e04d9647cda61c7 | test/review-units.test.mjs | 2026-12-22T17:31:29Z |
+| task-review-units-check-tolerates-merged | 33ff76f5318d2a3edda7c69c9e04d9647cda61c7 | tools/review-units.mjs | 2026-12-22T17:31:29Z |

@@ -138,16 +138,19 @@ or `--api graphql` forces one path.
 
 ```
 node .konspekt/lib/review-units.mjs           # rewrite changes/review-units.md
-node .konspekt/lib/review-units.mjs --check   # exit 1 if the file is stale
+node .konspekt/lib/review-units.mjs --check   # exit 1 if the file is stale (one exception, below)
 node .konspekt/lib/review-units.mjs --report  # print entity -> pull requests
 ```
 
 - **When to regenerate.** After a pull request with bound commits is opened,
-  merged, or closed, and after bound work is pushed straight to the default
-  branch (each such commit gets a `direct` row). Run it after the push or merge,
-  so the commits are on the remote default branch, and commit the result. The
-  output touches only `.konspekt/instance/**`, so that commit is bookkeeping and
+  closed without merging, or merged by squash or rebase, and after bound work is
+  pushed straight to the default branch (each such commit gets a `direct` row).
+  Run it after the push or merge, so the commits are on the remote default
+  branch, and commit the result. The output touches only `.konspekt/instance/**`, so that commit is bookkeeping and
   needs no changed-code row.
+- **Merge-commit merges.** `--check` passes, and lists the row, when a row is
+  still `open` and its pull request has since merged with a merge commit. The next
+  regeneration updates the row.
 - **Squash and rebase merges.** The merge writes new commits to the default
   branch. Each row records the `landed` commit that carries the bound commit's
   change, and the binding audit counts a `landed` commit as bound. Until the log

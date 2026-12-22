@@ -48,7 +48,8 @@
 //
 // Usage (from the repository root):
 //   node tools/review-units.mjs                 # rewrite changes/review-units.md
-//   node tools/review-units.mjs --check         # exit 1 if the file is stale
+//   node tools/review-units.mjs --check         # exit 1 if the file is stale; a row still
+//                                               # `open` after a merge-commit merge passes
 //   node tools/review-units.mjs --report        # print entity -> review units
 //   options: --repo <owner/name> (default: parsed from the `origin` remote URL)
 //            --branch <ref>      (default: origin/<default branch>, else <default branch>)
@@ -169,6 +170,32 @@ export function renderLog(rows) {
   return head.concat(rows.map((r) =>
     `| ${r.unit || ""} | ${r.state} | ${r.mergeCommit} | ${r.commit} | ${r.timestamp} | ${r.landed || ""} | ${r.match || ""} |`,
   )).join("\n") + "\n";
+}
+
+// Compares the committed log with the freshly derived rows, for --check. Returns
+// null when the log is stale, else the rows it is behind on (empty when it is up
+// to date). A row is behind, not stale, when the log has it as `open` and its unit
+// has since merged with a merge commit, which leaves the bound commit's SHA on the
+// default branch (`match: same`). A log committed inside a unit always records
+// that unit as open, so every such merge leaves it in this state
+// (nw-review-unit-check-tolerates-merged). Any other difference is stale.
+export function rowsBehind(text, rows) {
+  if (text === null) return null;
+  const have = text.split("\n"), want = renderLog(rows).split("\n");
+  if (have.length !== want.length) return null;
+  const first = want.length - 1 - rows.length; // the rows end the file, before its final newline
+  const behind = [];
+  for (let i = 0; i < want.length; i++) {
+    if (have[i] === want[i]) continue;
+    const r = rows[i - first];
+    if (!r || r.state !== "merged" || r.match !== "same") return null;
+    const c = have[i].split("|").slice(1, -1).map((x) => x.trim());
+    const [unit, state, mergeCommit, commit, , landed, match] = c;
+    if (c.length !== 7 || unit !== r.unit || commit !== r.commit || state !== "open") return null;
+    if (mergeCommit || landed || match) return null;
+    behind.push(r);
+  }
+  return behind;
 }
 
 // entity -> Map(unit -> state), entities in first-bound order, units in order of
@@ -388,7 +415,14 @@ function main(argv) {
   const text = renderLog(rows);
   if (argv.includes("--check")) {
     const cur = existsSync(outPath) ? readFileSync(outPath, "utf8").replace(/\r\n/g, "\n") : null;
-    if (cur === text) { console.log(`review-units --check: ${outPath} is up to date (${rows.length} rows).`); return 0; }
+    const behind = rowsBehind(cur, rows);
+    if (behind && !behind.length) { console.log(`review-units --check: ${outPath} is up to date (${rows.length} rows).`); return 0; }
+    if (behind) {
+      console.log(`review-units --check: ${outPath} passes (${rows.length} rows); ${behind.length} still open in the log, merged since:`);
+      for (const r of behind) console.log(`  ${r.unit}  ${r.commit}`);
+      console.log("The next regeneration updates them.");
+      return 0;
+    }
     console.log(`review-units --check: ${outPath} is ${cur === null ? "missing" : "stale"}.\nRegenerate and commit it:  node tools/review-units.mjs`);
     return 1;
   }
