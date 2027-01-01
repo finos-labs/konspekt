@@ -67,7 +67,7 @@ export function pidAlive(pid) {
 function main() {
   // A SessionStart hook must never throw; wrap everything and exit 0.
   try {
-    const projectDir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+    const projectDir = process.env.CLAUDE_PROJECT_DIR || process.env.GROK_WORKSPACE_ROOT || process.cwd();
     const appDir = dirname(fileURLToPath(import.meta.url));
     const configPath = join(projectDir, ".konspekt", "fleet", "config", "fleet.json");
     const runtimeDir = join(projectDir, ".konspekt-fleet");

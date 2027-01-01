@@ -2,7 +2,8 @@
 # PreToolUse hook: deterministic backstop for the conversation-binding gate
 # (OPERATING.md § Conversation binding, task-binding-gap-audit).
 #
-# Denies file-mutating tools (Write / Edit / MultiEdit / NotebookEdit) until this
+# Denies file-mutating tools (Write / Edit / MultiEdit / NotebookEdit, and the
+# Grok and Cursor names those edits arrive under) until this
 # conversation has recorded a binding marker. This is DEFENSE-IN-DEPTH, not the
 # whole gate: it catches tool-touching work that starts before binding, but it
 # CANNOT stop a pure-text reply given before the binding ask — that layer is
@@ -38,15 +39,18 @@ json_str_field() {
 }
 
 tool_name="$(json_str_field tool_name || true)"
+[[ -z "$tool_name" ]] && tool_name="$(json_str_field toolName || true)"
 session_id="$(json_str_field session_id || true)"
+[[ -z "$session_id" ]] && session_id="$(json_str_field sessionId || true)"
 
 # Only file-mutating tools are gated. Anything else (Bash, Read, Grep, …) passes,
 # so the maintainer can still create the marker via Bash once bound.
-# Grok Build runs this hook from .claude/settings.json and maps the matcher to
-# its own tools, but sends its native names in tool_name (write, search_replace,
-# hashline_edit), so those are gated too (task-grok-build-interop).
+# Grok Build runs this hook from .claude/settings.json. Depending on the route
+# and preset it may send Claude names, Grok names (write, search_replace,
+# hashline_edit), or Cursor-preset names (StrReplace, EditNotebook)
+# (task-grok-build-interop).
 case "$tool_name" in
-  Write|Edit|MultiEdit|NotebookEdit|write|search_replace|hashline_edit) ;;
+  Write|Edit|MultiEdit|NotebookEdit|write|search_replace|hashline_edit|StrReplace|EditNotebook|Delete) ;;
   *) exit 0 ;;
 esac
 
@@ -91,7 +95,9 @@ if [[ -s "$marker" ]]; then
   file_path="$(json_str_field file_path || true)"
   [[ -z "$file_path" ]] && file_path="$(json_str_field notebook_path || true)"
   [[ -z "$file_path" ]] && file_path="$(json_str_field target_file || true)"
+  [[ -z "$file_path" ]] && file_path="$(json_str_field target_notebook || true)"
   [[ -z "$file_path" ]] && file_path="$(json_str_field path || true)"
+  [[ -z "$file_path" ]] && file_path="$(json_str_field resolvedPath || true)"
   if [[ -z "$file_path" ]]; then
     printf 'require-binding: no file path in hook input; allowing (fail-open).\n' >&2
     exit 0

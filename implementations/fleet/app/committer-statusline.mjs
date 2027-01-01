@@ -29,13 +29,14 @@ import { pathToFileURL } from "node:url";
 import { DEFAULT_INSTANCE_SUBDIR } from "./preflight.mjs";
 import { buildIndex } from "./proposed-ref.mjs";
 
-// The launch directory from the status-line JSON. workspace.project_dir is the
-// directory Claude Code was launched in (the committer's canonical worktree);
-// fall back to workspace.current_dir, then the top-level cwd, then this
-// process's cwd. Pure, so it is unit-testable without stdin.
+// The launch directory from the status-line JSON. Claude Code sends
+// workspace.project_dir (the committer's canonical worktree). Grok Build sends
+// workspace.repo_root and has no project_dir. Fall back through current_dir,
+// the top-level cwd, then this process's cwd. Pure, so it is unit-testable
+// without stdin.
 export function projectDirFrom(input) {
   const ws = (input && input.workspace) || {};
-  return ws.project_dir || ws.current_dir || (input && input.cwd) || process.cwd();
+  return ws.project_dir || ws.repo_root || ws.current_dir || (input && input.cwd) || process.cwd();
 }
 
 // The standard readout fields a command status line replaces when it is

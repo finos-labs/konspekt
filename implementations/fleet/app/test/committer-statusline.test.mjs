@@ -10,6 +10,14 @@ test("projectDirFrom prefers workspace.project_dir (the launch directory)", () =
   assert.equal(projectDirFrom(input), "/launched/here");
 });
 
+test("projectDirFrom reads Grok workspace.repo_root when project_dir is absent", () => {
+  const input = {
+    cwd: "/now/here",
+    workspace: { repo_root: "/repo/root", current_dir: "/now/here" },
+  };
+  assert.equal(projectDirFrom(input), "/repo/root");
+});
+
 test("projectDirFrom falls back current_dir -> cwd -> process.cwd()", () => {
   assert.equal(projectDirFrom({ workspace: { current_dir: "/cur" } }), "/cur");
   assert.equal(projectDirFrom({ cwd: "/just-cwd" }), "/just-cwd");

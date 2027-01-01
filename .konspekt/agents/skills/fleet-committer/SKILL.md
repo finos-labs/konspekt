@@ -85,7 +85,9 @@ re-checks the canonical-branch safety each pass, and blocks until Ctrl-C. It
 
 So a committer session does not forget to launch the watcher, register the
 `SessionStart` hook `APP/committer-watch-hook.mjs` in the committer repo's
-`.claude/settings.json` (`nw-fleet-committer-watch-on-session-start`):
+`.claude/settings.json` (`nw-fleet-committer-watch-on-session-start`).
+Grok Build runs that same Claude settings hook after the folder is trusted,
+and sets `CLAUDE_PROJECT_DIR`:
 
 ```json
 {
@@ -114,10 +116,12 @@ human-gated pass above.
 
 ## See the bless queue (status line)
 
-The watcher folds in the background with no console, so register a Claude Code
-command status line in the committer repo's `.claude/settings.json` to show the
-bless-queue depth in the committer's own terminal
-(`nw-fleet-committer-bless-queue-status-line`):
+The watcher folds in the background with no console, so register a command
+status line to show the bless-queue depth in the committer's own terminal
+(`nw-fleet-committer-bless-queue-status-line`).
+
+Claude Code reads the registration from the committer repo's
+`.claude/settings.json`:
 
 ```json
 {
@@ -130,7 +134,7 @@ bless-queue depth in the committer's own terminal
 ```
 
 `APP/committer-statusline.mjs` reads the status-line JSON on stdin, takes the
-project directory from `workspace.project_dir`, and prints one line: the model
+project directory from `workspace.project_dir` or Grok's `workspace.repo_root`, and prints one line: the model
 name, the current directory, the context-window percentage, and the bless-queue
 depth — the count of atoms folded onto canonical at `review: proposed` and not
 yet blessed or rejected, which equals `buildIndex(...).counts.pending` and the
@@ -142,6 +146,20 @@ non-committer repo's default status line in place, so register it only in a
 committer repo. `CLAUDE_PROJECT_DIR` is not part of the status-line contract; the
 `${CLAUDE_PROJECT_DIR:-.}` fallback locates the script from the current directory
 when the variable is unset.
+
+Grok Build does not read Claude's `statusLine`. A repository also cannot set
+Grok's status line. The committer registers the same script in
+`~/.grok/config.toml`:
+
+```toml
+[ui.status_line]
+type = "command"
+command = "node <absolute-app-path>/committer-statusline.mjs"
+refresh_interval = 5
+```
+
+The script reads Grok's `workspace.repo_root` when `workspace.project_dir` is
+absent. Restart Grok after changing that config.
 
 ## Switching the canonical branch
 
