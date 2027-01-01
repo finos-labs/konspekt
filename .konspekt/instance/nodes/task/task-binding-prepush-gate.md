@@ -2,7 +2,7 @@
 id: task-binding-prepush-gate
 type: task
 title: Run the binding audit before push so a work commit never leaves without its bind row
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2026-12-20T20:42:51Z
   confidence: 0.8
 createdAt: 2026-12-20T20:42:51Z
-updatedAt: 2026-12-20T20:42:51Z
+updatedAt: 2027-01-01T23:44:38Z
 ```
 # Task: Run the binding audit before push so a work commit never leaves without its bind row
 

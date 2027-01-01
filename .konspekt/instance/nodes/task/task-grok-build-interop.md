@@ -2,7 +2,7 @@
 id: task-grok-build-interop
 type: task
 title: Make konspekt adopter repos operate under Grok Build
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2026-12-07T16:53:00Z
   confidence: 0.85
 createdAt: 2026-12-07T16:53:00Z
-updatedAt: 2027-01-01T23:19:49Z
+updatedAt: 2027-01-01T23:27:36Z
 ```
 # Task: Make konspekt adopter repos operate under Grok Build
 

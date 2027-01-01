@@ -1598,3 +1598,8 @@ proposing agent was not recorded.
 | edge:e-not-checktolerates-decision | review |  | accepted | 2026-12-22T17:29:00Z | ni:///sha-256;C0WZtfpOiWISFA5PPSTPdTcZ4V090BRYFcP_T7mtv1Q | denisurusov |
 | edge:e-sup-checktolerates-manual | review |  | accepted | 2026-12-22T17:29:00Z | ni:///sha-256;C0WZtfpOiWISFA5PPSTPdTcZ4V090BRYFcP_T7mtv1Q | denisurusov |
 | node:task-review-units-check-tolerates-merged | status | open | resolved | 2026-12-22T17:59:00Z | ni:///sha-256;3OnWctx_92aNBJwBBak9aKGwNEHItLgVCak-6LgUWr4 | denisurusov |
+| node:task-grok-build-interop | status | open | resolved | 2027-01-01T23:27:36Z | ni:///sha-256;Am1R9EvRC7ZZsL8sdesjIq0qzconQLV3wzfeGJ_GTCg | denisurusov |
+| node:task-binding-prepush-gate | status | open | resolved | 2027-01-01T23:44:38Z | ni:///sha-256;Am1R9EvRC7ZZsL8sdesjIq0qzconQLV3wzfeGJ_GTCg | denisurusov |
+| node:task-setup-ships-line-ending-rules | review |  | proposed | 2027-01-01T23:47:05Z | ni:///sha-256;3MqLzdfm1X8VRHOgx4KmDfVOuZUx91QBA52lz9Lx2jo | claude |
+| node:task-setup-ships-line-ending-rules | status |  | open | 2027-01-01T23:47:05Z | ni:///sha-256;3MqLzdfm1X8VRHOgx4KmDfVOuZUx91QBA52lz9Lx2jo | claude |
+| edge:e-dec-port-lineendings | review |  | proposed | 2027-01-01T23:47:05Z | ni:///sha-256;3MqLzdfm1X8VRHOgx4KmDfVOuZUx91QBA52lz9Lx2jo | claude |
