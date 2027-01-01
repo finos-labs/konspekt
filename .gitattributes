@@ -37,3 +37,8 @@
 # Workflows installed from setup/components/ are compared byte for byte with
 # their templates by node setup/init.mjs --check; pin them to LF like setup/.
 /.github/workflows/** text eol=lf
+
+# Hook scripts run under bash. A CRLF checkout makes `set -o pipefail` fail
+# (`pipefail\r`), the hook exits non-zero, and Grok fails the hook open, so the
+# binding gate silently allows the edit (task-grok-build-interop).
+/.claude/hooks/** text eol=lf

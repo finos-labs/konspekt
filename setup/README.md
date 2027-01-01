@@ -108,8 +108,11 @@ unbound work. The skills ship under `.claude/skills/`:
   `code-commentary-maintenance`.
 
 The on-demand set ships too because the mandatory skills and the on-demand ones
-reference each other; a partial set leaves dangling skill references. This layer
-applies to **Claude Code only** — other tools get just the `AGENTS.md` stanza.
+reference each other; a partial set leaves dangling skill references. Claude
+Code injects the SessionStart hook output. Grok Build runs the same hooks after
+the folder is trusted (`/hooks-trust` or `--trust`) and reads the `AGENTS.md`
+stanza for the binding ask, because it does not deliver SessionStart
+`additionalContext`. Other tools get just the `AGENTS.md` stanza.
 
 **Agent-instruction files** make any tool working in the repo read the instance
 first and respect propose-accept. `AGENTS.md` carries the **konspekt stanza**
@@ -378,7 +381,8 @@ installing into another project looks like:
   `--force` is idempotent — and never clobbers your own Claude Code settings;
   the hooks and skills are ordinary projections. Applies to Claude Code only;
   other tools read the `AGENTS.md` stanza instead. No `workflows` scope needed —
-  it writes nothing under `.github/`.
+  it writes nothing under `.github/`. Grok Build runs the installed hooks from
+  `.claude/settings.json` after folder trust.
 
 ### Checking an instance without installing anything
 

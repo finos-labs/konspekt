@@ -71,6 +71,7 @@ const CASES = [
   ["unbound, a command that is not a push: allowed", { bound: false }, { command: "git status" }, "allow"],
   ["unbound, git stash push: allowed", { bound: false }, { command: "git stash push" }, "allow"],
   ["unbound, a tool that is not Bash: allowed", { bound: false }, { tool: "Edit", command: "git push" }, "allow"],
+  ["Grok run_terminal_command git push is audited", { bound: false }, { tool: "run_terminal_command", command: "git push" }, "deny"],
   ["unbound, no audit script in the repository: allowed", { bound: false, withAudit: false }, { command: "git push" }, "allow"],
 ];
 

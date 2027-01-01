@@ -98,6 +98,10 @@ try {
     if (!operatingMd.includes(h)) failures.push(`OPERATING.md seed lacks § ${h.slice(3)}`);
   }
   if (!operatingMd.includes("When to regenerate")) failures.push("OPERATING.md seed does not say when to regenerate the review-unit log");
+  const agentsMd = readFileSync(join(tmp, "AGENTS.md"), "utf8");
+  if (!agentsMd.includes("The first user-facing reply is the binding ask")) {
+    failures.push("AGENTS.md seed does not make the first reply the binding ask");
+  }
   // No persona layer, no persona logs.
   if (existsSync(join(tmp, ".konspekt", "instance", "changes"))) failures.push("changes/ seeded without a persona layer");
 

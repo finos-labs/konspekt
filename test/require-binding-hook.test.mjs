@@ -77,6 +77,10 @@ const CASES = [
   ["Grok write inside the instance, basis accepted, entity proposed: allowed",
     { basis: "accepted", review: "proposed", tool: "write", path: "<dir>/.konspekt/instance/nodes/task/task-a.md" }, "allow"],
   ["Grok read_file: allowed", { marker: "", review: "accepted", tool: "read_file", path: SRC }, "allow"],
+  ["Grok StrReplace, no binding marker: denied", { marker: "", review: "accepted", tool: "StrReplace", path: SRC, pathKey: "path" }, "deny"],
+  ["Grok EditNotebook, path in target_notebook, basis accepted, entity proposed: denied",
+    { basis: "accepted", review: "proposed", tool: "EditNotebook", path: SRC, pathKey: "target_notebook" }, "deny"],
+  ["Grok Delete, no binding marker: denied", { marker: "", review: "accepted", tool: "Delete", path: SRC }, "deny"],
 ];
 
 const failures = [];

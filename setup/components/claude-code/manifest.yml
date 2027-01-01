@@ -74,10 +74,13 @@ files:
     to: .claude/skills/code-commentary-maintenance/SKILL.md
 
 next: |
-  1. This layer applies to Claude Code only. Other tools read the AGENTS.md
+  1. Claude Code runs these hooks and injects SessionStart context. Grok Build
+     runs the same `.claude/settings.json` hooks after the folder is trusted,
+     and reads the AGENTS.md stanza for the binding ask, because it does not
+     deliver SessionStart additionalContext. Other tools read the AGENTS.md
      stanza, which the scaffolder already wrote.
-  2. Open a Claude Code session in this repo. The SessionStart hook injects the
-     mandatory skills and OPERATING.md, and asks which graph entity the
-     conversation binds to before any edit.
+  2. Open a session in this repo. On Claude Code the SessionStart hook injects
+     the mandatory skills and OPERATING.md. On every tool the first reply is
+     the binding ask, before any edit.
   3. If you already had a .claude/settings.json, the hooks were merged into
      it; your other settings were left untouched.

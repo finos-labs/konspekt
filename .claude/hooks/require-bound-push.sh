@@ -37,7 +37,7 @@ json_str_field() {
 
 tool_name="$(json_str_field tool_name || true)"
 case "$tool_name" in
-  Bash|bash|run_terminal_cmd|shell) ;;
+  Bash|bash|run_terminal_cmd|run_terminal_command|Shell|shell) ;;
   *) exit 0 ;;
 esac
 

@@ -34,6 +34,23 @@ The canonical skill directory is:
 
 `CLAUDE.md` is a compatibility link to this file.
 
+## 1a. Session open
+
+Grok Build loads this file at session start. It does not deliver
+`SessionStart` hook `additionalContext`, so the binding ask cannot rest on
+`.claude/hooks/load-mandatory-skills.sh` alone.
+
+Before the first user-facing reply:
+
+1. Load the mandatory skills in §1.
+2. Read `.konspekt/OPERATING.md`.
+3. Read `.konspekt/instance/`.
+4. If `.konspekt/instance/checkpoints/checkpoints.md` has rows, read the last
+   row and its `sources/` excerpt.
+5. Make that first reply the binding ask. Offer the last checkpoint's entity
+   as the default when a checkpoint exists. Do no task work until the human
+   resolves the binding.
+
 ## 2. First Read Set
 
 Before changing repository content, read:
