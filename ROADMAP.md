@@ -3,7 +3,7 @@
      Check freshness with: node tools/roadmap.mjs --check
      This file is a pure function of .konspekt/instance/ (no timestamps baked in).
      Goals and tasks are graph nodes; the horizon is derived from node status/review.
-     contentHash: sha256:9c463c4e01278441 -->
+     contentHash: sha256:9bcbb5fe2f455df2 -->
 
 # konspekt roadmap
 
@@ -18,7 +18,6 @@ Make the facts a responsibility question needs answerable with evidence. The law
 **Next** — _accepted and planned_
 
 - Design a richer accept-authority mechanism
-- Run the binding audit before push so a work commit never leaves without its bind row
 - Claude Code hooks check KONSPEKT_PRINCIPAL before an acceptance write
 - Protect changes to who carries legal weight
 - Report a one-line error, not a stack trace, when tools/review-units.mjs cannot read pull requests over REST
@@ -36,6 +35,7 @@ Make the facts a responsibility question needs answerable with evidence. The law
 - Accept authority in the IntelliJ plugin
 - Detect unbound work — reconcile commits against the graph
 - Ask-at-open binding behavior in the operating loop
+- Run the binding audit before push so a work commit never leaves without its bind row
 - Name verification runs in the engineer layer's command-provenance exemption
 - Serialize executed-command provenance as an ordered log
 - Record the source and config changes associated with a task
@@ -166,13 +166,17 @@ Keep a project's working context — its instructions, accumulated decisions, an
 
 - init.mjs does not scaffold instance/authority/ tables
 - A durable store other than git
-- Make konspekt adopter repos operate under Grok Build
 - Decide whether instance/ directory layout should be regularized
 - Consider an "outcome" node type for testable controls
 - Make notifications portable
 
+**Later** — _proposed, not yet committed_
+
+- Make setup/init.mjs ship the line-ending and ignore rules an adopter's konspekt files need
+
 **Shipped** — _resolved_
 
+- Make konspekt adopter repos operate under Grok Build
 - Choose a license
 - Verify the impact of ni: source addressing, file by file
 - Migrate references to ni:///sha-256 with store resolution
@@ -260,4 +264,4 @@ Let several participants — people and agents — propose into and review one s
 
 ---
 
-Generated from 9 goal(s) and 127 task-listing(s) over the instance graph.
+Generated from 9 goal(s) and 128 task-listing(s) over the instance graph.
