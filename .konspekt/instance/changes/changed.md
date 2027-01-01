@@ -911,3 +911,4 @@ commit order; the channel was not live during that work.
 | task-grok-build-interop | d76d0709bec871a88b13c5dfa4f79dac91b9583c | test/require-binding-hook.test.mjs | 2027-01-01T22:30:21Z |
 | task-grok-build-interop | d76d0709bec871a88b13c5dfa4f79dac91b9583c | test/require-bound-push-hook.test.mjs | 2027-01-01T22:30:21Z |
 | task-grok-build-interop | d76d0709bec871a88b13c5dfa4f79dac91b9583c | test/setup-init.test.mjs | 2027-01-01T22:30:21Z |
+| task-grok-build-interop | 35da2531a5aceeb44479c6c8a5c4302fab506810 | ROADMAP.md | 2027-01-01T23:47:16Z |
