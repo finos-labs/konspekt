@@ -14,13 +14,13 @@ provenance:
   timestamp: 2026-12-07T16:53:00Z
   confidence: 0.85
 createdAt: 2026-12-07T16:53:00Z
-updatedAt: 2026-12-07T16:53:00Z
+updatedAt: 2027-01-01T23:19:49Z
 ```
 # Task: Make konspekt adopter repos operate under Grok Build
 
 Grok Build (xAI's terminal coding agent, open source as `xai-org/grok-build`)
 running in a clone of an adopter repo. The test repo is
-`denisurusov/cdm-collateral`.
+`denisurusov/code_tracer`.
 
 **What Grok Build already reads.** `AGENTS.md` and `CLAUDE.md` at each
 directory level; `.claude/skills/` as project skills; the hooks in
@@ -47,7 +47,7 @@ make a PreToolUse hook fail closed.
 **Scope.** Grok Build in a repo checkout. Grok chat and Grok Bot through a
 GitHub connector use the web/mobile seed and are outside this task.
 
-**Done when.** On cdm-collateral under Grok Build, the first reply is the
+**Done when.** On code_tracer under Grok Build, the first reply is the
 binding ask offering the last checkpoint's entity; an edit outside
 `.konspekt/instance/` before binding is denied; proposals stay `proposed`;
 and a checkpoint written in Grok resumes in Claude Code on the same entity
