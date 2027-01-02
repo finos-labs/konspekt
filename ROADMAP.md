@@ -3,7 +3,7 @@
      Check freshness with: node tools/roadmap.mjs --check
      This file is a pure function of .konspekt/instance/ (no timestamps baked in).
      Goals and tasks are graph nodes; the horizon is derived from node status/review.
-     contentHash: sha256:e8b10458d7b2c0bc -->
+     contentHash: sha256:c98b489e5fece63d -->
 
 # konspekt roadmap
 
@@ -18,7 +18,6 @@ Make the facts a responsibility question needs answerable with evidence. The law
 **Next** — _accepted and planned_
 
 - Design a richer accept-authority mechanism
-- Warn, without blocking, when a push lands bound commits directly on the default branch
 - Claude Code hooks check KONSPEKT_PRINCIPAL before an acceptance write
 - Protect changes to who carries legal weight
 - Report a one-line error, not a stack trace, when tools/review-units.mjs cannot read pull requests over REST
@@ -37,6 +36,7 @@ Make the facts a responsibility question needs answerable with evidence. The law
 - Detect unbound work — reconcile commits against the graph
 - Ask-at-open binding behavior in the operating loop
 - Run the binding audit before push so a work commit never leaves without its bind row
+- Warn, without blocking, when a push lands bound commits directly on the default branch
 - Name verification runs in the engineer layer's command-provenance exemption
 - Serialize executed-command provenance as an ordered log
 - Record the source and config changes associated with a task

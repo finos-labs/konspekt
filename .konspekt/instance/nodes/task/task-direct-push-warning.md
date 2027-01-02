@@ -2,7 +2,7 @@
 id: task-direct-push-warning
 type: task
 title: Warn, without blocking, when a push lands bound commits directly on the default branch
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2027-01-02T14:55:08Z
   confidence: 0.8
 createdAt: 2027-01-02T14:55:08Z
-updatedAt: 2027-01-02T14:59:06Z
+updatedAt: 2027-01-02T16:06:51Z
 ```
 # Task: Warn, without blocking, when a push lands bound commits directly on the default branch
 
