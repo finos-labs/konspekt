@@ -7,14 +7,14 @@ summary:
   origin: machine
   pinned: false
   updatedAt: 2027-01-02T00:02:38Z
-review: proposed
+review: accepted
 provenance:
   sourceRef: ni:///sha-256;VZcDvJT9yAZDT1r5OJ6t0_ic947X9YGgKFA4wNYRxhk
   conversationId: grok-build-interop-2
   timestamp: 2027-01-02T00:02:38Z
   confidence: 0.8
 createdAt: 2027-01-02T00:02:38Z
-updatedAt: 2027-01-02T00:02:38Z
+updatedAt: 2027-01-02T05:28:43Z
 ```
 # Task: Let the review-unit check pass when the only difference is a missing direct row for a commit just pushed to main
 
