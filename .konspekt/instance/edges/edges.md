@@ -644,3 +644,4 @@ proposal.
 | e-dec-port-lineendings | decomposes | node:goal-portability | node:task-setup-ships-line-ending-rules |  | accepted |
 | e-dec-account-checktoleratesdirect | decomposes | node:goal-accountability | node:task-review-units-check-tolerates-direct |  | accepted |
 | e-dec-account-directpushwarning | decomposes | node:goal-accountability | node:task-direct-push-warning |  | accepted |
+| e-dec-adoption-kitselfupgrade | decomposes | node:goal-adoption | node:task-kit-self-upgrade |  | proposed |

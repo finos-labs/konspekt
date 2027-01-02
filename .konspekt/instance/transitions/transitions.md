@@ -1617,3 +1617,6 @@ proposing agent was not recorded.
 | edge:e-dec-account-directpushwarning | review | proposed | accepted | 2027-01-02T16:06:51Z | ni:///sha-256;u4i_unA4ECU-m4uOLZ3eEu1hSqxIjxL7nsoyihY1THA | denisurusov |
 | node:task-setup-ships-line-ending-rules | review | proposed | accepted | 2027-01-02T16:14:49Z | ni:///sha-256;QcR7iX9ldGbNv5Z1Bqs01p-kqVOOsH_gmGayUdeyDSY | denisurusov |
 | edge:e-dec-port-lineendings | review | proposed | accepted | 2027-01-02T16:21:48Z | ni:///sha-256;D-7cEYZJQwGExunwbb8NBCuMSmX9dcWrH3g7AJFph0w | denisurusov |
+| node:task-kit-self-upgrade | review |  | proposed | 2027-01-02T16:39:09Z | ni:///sha-256;JAali7E4YbJSSnN2zYT3qU7PMqNazEA7Q0IsfOCafSg | claude |
+| node:task-kit-self-upgrade | status |  | open | 2027-01-02T16:39:09Z | ni:///sha-256;JAali7E4YbJSSnN2zYT3qU7PMqNazEA7Q0IsfOCafSg | claude |
+| edge:e-dec-adoption-kitselfupgrade | review |  | proposed | 2027-01-02T16:39:09Z | ni:///sha-256;JAali7E4YbJSSnN2zYT3qU7PMqNazEA7Q0IsfOCafSg | claude |
