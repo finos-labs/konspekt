@@ -1615,3 +1615,4 @@ proposing agent was not recorded.
 | node:task-direct-push-warning | review | proposed | accepted | 2027-01-02T14:59:06Z | ni:///sha-256;SnYJpB_iEsJHYzmcJ2QgP-kC9w1WezBnbRCnYHfTJGQ | denisurusov |
 | node:task-direct-push-warning | status | open | resolved | 2027-01-02T16:06:51Z | ni:///sha-256;u4i_unA4ECU-m4uOLZ3eEu1hSqxIjxL7nsoyihY1THA | denisurusov |
 | edge:e-dec-account-directpushwarning | review | proposed | accepted | 2027-01-02T16:06:51Z | ni:///sha-256;u4i_unA4ECU-m4uOLZ3eEu1hSqxIjxL7nsoyihY1THA | denisurusov |
+| node:task-setup-ships-line-ending-rules | review | proposed | accepted | 2027-01-02T16:14:49Z | ni:///sha-256;QcR7iX9ldGbNv5Z1Bqs01p-kqVOOsH_gmGayUdeyDSY | denisurusov |

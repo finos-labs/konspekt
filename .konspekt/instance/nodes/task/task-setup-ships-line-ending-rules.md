@@ -7,14 +7,14 @@ summary:
   origin: machine
   pinned: false
   updatedAt: 2027-01-01T23:47:05Z
-review: proposed
+review: accepted
 provenance:
   sourceRef: ni:///sha-256;3MqLzdfm1X8VRHOgx4KmDfVOuZUx91QBA52lz9Lx2jo
   conversationId: grok-build-interop-2
   timestamp: 2027-01-01T23:47:05Z
   confidence: 0.75
 createdAt: 2027-01-01T23:47:05Z
-updatedAt: 2027-01-01T23:47:05Z
+updatedAt: 2027-01-02T16:14:49Z
 ```
 # Task: Make setup/init.mjs ship the line-ending and ignore rules an adopter's konspekt files need
 
