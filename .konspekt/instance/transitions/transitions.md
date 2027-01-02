@@ -1638,3 +1638,4 @@ proposing agent was not recorded.
 | edge:e-men-genaiinterp-explanation | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
 | edge:e-men-genaiinterp-fit | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
 | edge:e-not-genaiinterp-nodefinition | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-dec-genaiinterp-provmodel | review | proposed | accepted | 2027-01-02T16:40:18Z | ni:///sha-256;2-DrLQ-5YdBJ1Mcn7O_-fXlO3r9J1EanYWHyBJjBShg | denisurusov |
