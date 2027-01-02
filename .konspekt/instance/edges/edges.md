@@ -664,3 +664,4 @@ proposal.
 | e-dec-genaiinterp-excerptsupport | decomposes | node:investigation-genai-interpretability | node:task-review-excerpt-support |  | accepted |
 | e-dec-adoption-kitselfupgrade | decomposes | node:goal-adoption | node:task-kit-self-upgrade |  | accepted |
 | e-dec-adoption-kitupgradesurfaces | decomposes | node:goal-adoption | node:task-kit-upgrade-covers-every-surface |  | accepted |
+| e-not-genaiinterp-notexplanation | notes | node:investigation-genai-interpretability | noteworthy:nw-provenance-is-not-explanation |  | accepted |
