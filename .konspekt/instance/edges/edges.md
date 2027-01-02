@@ -641,6 +641,6 @@ proposal.
 | e-dec-account-checktolerates | decomposes | node:goal-accountability | node:task-review-units-check-tolerates-merged |  | accepted |
 | e-not-checktolerates-decision | notes | node:task-review-units-check-tolerates-merged | noteworthy:nw-review-unit-check-tolerates-merged |  | accepted |
 | e-sup-checktolerates-manual | supersedes | noteworthy:nw-review-unit-check-tolerates-merged | noteworthy:nw-review-unit-regeneration-manual |  | accepted |
-| e-dec-port-lineendings | decomposes | node:goal-portability | node:task-setup-ships-line-ending-rules |  | proposed |
+| e-dec-port-lineendings | decomposes | node:goal-portability | node:task-setup-ships-line-ending-rules |  | accepted |
 | e-dec-account-checktoleratesdirect | decomposes | node:goal-accountability | node:task-review-units-check-tolerates-direct |  | accepted |
 | e-dec-account-directpushwarning | decomposes | node:goal-accountability | node:task-direct-push-warning |  | accepted |
