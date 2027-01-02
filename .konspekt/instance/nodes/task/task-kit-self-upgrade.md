@@ -7,14 +7,14 @@ summary:
   origin: machine
   pinned: false
   updatedAt: 2027-01-02T16:39:09Z
-review: proposed
+review: accepted
 provenance:
   sourceRef: ni:///sha-256;JAali7E4YbJSSnN2zYT3qU7PMqNazEA7Q0IsfOCafSg
   conversationId: grok-build-interop-2
   timestamp: 2027-01-02T16:39:09Z
   confidence: 0.75
 createdAt: 2027-01-02T16:39:09Z
-updatedAt: 2027-01-02T16:39:09Z
+updatedAt: 2027-01-02T16:45:14Z
 ```
 # Task: Let an adopter repository detect and apply konspekt kit updates at session open, on any agent tool
 

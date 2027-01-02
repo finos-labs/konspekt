@@ -1620,3 +1620,5 @@ proposing agent was not recorded.
 | node:task-kit-self-upgrade | review |  | proposed | 2027-01-02T16:39:09Z | ni:///sha-256;JAali7E4YbJSSnN2zYT3qU7PMqNazEA7Q0IsfOCafSg | claude |
 | node:task-kit-self-upgrade | status |  | open | 2027-01-02T16:39:09Z | ni:///sha-256;JAali7E4YbJSSnN2zYT3qU7PMqNazEA7Q0IsfOCafSg | claude |
 | edge:e-dec-adoption-kitselfupgrade | review |  | proposed | 2027-01-02T16:39:09Z | ni:///sha-256;JAali7E4YbJSSnN2zYT3qU7PMqNazEA7Q0IsfOCafSg | claude |
+| node:task-kit-self-upgrade | review | proposed | accepted | 2027-01-02T16:45:14Z | ni:///sha-256;-OGIpHiofjQnMGvvF2r3RYnd5aVh99tviKkisiPk9EA | denisurusov |
+| edge:e-dec-adoption-kitselfupgrade | review | proposed | accepted | 2027-01-02T16:45:14Z | ni:///sha-256;-OGIpHiofjQnMGvvF2r3RYnd5aVh99tviKkisiPk9EA | denisurusov |
