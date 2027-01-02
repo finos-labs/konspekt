@@ -7,14 +7,14 @@ summary:
   origin: machine
   pinned: false
   updatedAt: 2027-01-02T17:15:12Z
-review: proposed
+review: accepted
 provenance:
   sourceRef: ni:///sha-256;Cgm0VTvfbBraIbnYJIH1698126SYAFEOy3m13eYSpDg
   conversationId: grok-build-interop-2
   timestamp: 2027-01-02T17:15:12Z
   confidence: 0.7
 createdAt: 2027-01-02T17:15:12Z
-updatedAt: 2027-01-02T17:15:12Z
+updatedAt: 2027-01-02T17:19:45Z
 ```
 # Task: Make the kit upgrade keep every konspekt surface that changes behavior current, including merged and seed files
 

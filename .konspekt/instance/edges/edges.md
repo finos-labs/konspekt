@@ -663,4 +663,4 @@ proposal.
 | e-dec-genaiinterp-acceptcriteria | decomposes | node:investigation-genai-interpretability | node:task-acceptance-criteria |  | accepted |
 | e-dec-genaiinterp-excerptsupport | decomposes | node:investigation-genai-interpretability | node:task-review-excerpt-support |  | accepted |
 | e-dec-adoption-kitselfupgrade | decomposes | node:goal-adoption | node:task-kit-self-upgrade |  | accepted |
-| e-dec-adoption-kitupgradesurfaces | decomposes | node:goal-adoption | node:task-kit-upgrade-covers-every-surface |  | proposed |
+| e-dec-adoption-kitupgradesurfaces | decomposes | node:goal-adoption | node:task-kit-upgrade-covers-every-surface |  | accepted |
