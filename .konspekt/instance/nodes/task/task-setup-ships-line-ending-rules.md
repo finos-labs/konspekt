@@ -2,7 +2,7 @@
 id: task-setup-ships-line-ending-rules
 type: task
 title: Make setup/init.mjs ship the line-ending and ignore rules an adopter's konspekt files need
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2027-01-01T23:47:05Z
   confidence: 0.75
 createdAt: 2027-01-01T23:47:05Z
-updatedAt: 2027-01-02T16:14:49Z
+updatedAt: 2027-01-02T18:42:39Z
 ```
 # Task: Make setup/init.mjs ship the line-ending and ignore rules an adopter's konspekt files need
 
@@ -47,5 +47,15 @@ missing LF rules for `.konspekt/instance/**/*.md` and `.claude/hooks/**` to
 an adopter's existing lines; `--add claude-code` seeds a missing
 `checkpoints/checkpoints.md`; `--check` reports a missing rule; and
 `test/setup-init.test.mjs` covers each.
+
+**Outcome** (2027-01-02, #154, with [[task-kit-upgrade-covers-every-surface]]).
+The scaffold and `init.mjs --sync-managed` write the LF rules and the ignore
+lines as a marked block in `.gitattributes` and `.gitignore`, keeping the
+adopter's lines; `--check` fails on a missing rule; `--add claude-code` and
+`--sync-managed` seed a missing `checkpoints/checkpoints.md`. Item 4's
+transition log is deliberately not seeded on an existing instance: an empty
+`transitions/transitions.md` on a populated instance makes the checker require
+a birth transition for every entity (316 `transition-missing` errors in a
+rehearsal on code_tracer), while an absent log reads as not yet adopted.
 
 Decomposes [[goal-portability]]. Related to [[task-grok-build-interop]].

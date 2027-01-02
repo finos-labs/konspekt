@@ -2,7 +2,7 @@
 id: task-kit-upgrade-covers-every-surface
 type: task
 title: Make the kit upgrade keep every konspekt surface that changes behavior current, including merged and seed files
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2027-01-02T17:15:12Z
   confidence: 0.7
 createdAt: 2027-01-02T17:15:12Z
-updatedAt: 2027-01-02T17:19:45Z
+updatedAt: 2027-01-02T18:42:39Z
 ```
 # Task: Make the kit upgrade keep every konspekt surface that changes behavior current, including merged and seed files
 

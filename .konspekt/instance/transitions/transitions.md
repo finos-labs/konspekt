@@ -1670,3 +1670,5 @@ proposing agent was not recorded.
 | node:task-standards-crosswalk | status | open | resolved | 2027-01-02T17:49:25Z | ni:///sha-256;eURFJSeh5Uho3PQdRVofhFiNnSdTmmQsEmazRSaMJAk | denisurusov |
 | noteworthy:nw-provenance-is-not-explanation | review |  | accepted | 2027-01-02T18:33:47Z | ni:///sha-256;FP2HWZtM13asgwXiR1Jcq6jlugQArYwRYxTNOcEoVh0 | denisurusov |
 | edge:e-not-genaiinterp-notexplanation | review |  | accepted | 2027-01-02T18:33:47Z | ni:///sha-256;FP2HWZtM13asgwXiR1Jcq6jlugQArYwRYxTNOcEoVh0 | denisurusov |
+| node:task-kit-upgrade-covers-every-surface | status | open | resolved | 2027-01-02T18:42:39Z | ni:///sha-256;67rrVJGdbsngmsUGtmzMe6UevU-e4Fi6IsLKokIByVw | denisurusov |
+| node:task-setup-ships-line-ending-rules | status | open | resolved | 2027-01-02T18:42:39Z | ni:///sha-256;67rrVJGdbsngmsUGtmzMe6UevU-e4Fi6IsLKokIByVw | denisurusov |

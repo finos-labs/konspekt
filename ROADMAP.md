@@ -3,7 +3,7 @@
      Check freshness with: node tools/roadmap.mjs --check
      This file is a pure function of .konspekt/instance/ (no timestamps baked in).
      Goals and tasks are graph nodes; the horizon is derived from node status/review.
-     contentHash: sha256:b1747bbedbd5da4f -->
+     contentHash: sha256:72a492142bd5b754 -->
 
 # konspekt roadmap
 
@@ -68,7 +68,6 @@ Bring technical adopters from first contact to a running instance in their own r
 
 - init.mjs does not scaffold instance/authority/ tables
 - Let an adopter repository detect and apply konspekt kit updates at session open, on any agent tool
-- Make the kit upgrade keep every konspekt surface that changes behavior current, including merged and seed files
 - Make notifications portable
 
 **Shipped** — _resolved_
@@ -77,6 +76,7 @@ Bring technical adopters from first contact to a running instance in their own r
 - Ship tools/review-units.mjs in the conformance component
 - Bring docs/index.html up to date with ni references, review units, and the November drawer and checkpoint work
 - Ignore line-ending differences in init.mjs --check
+- Make the kit upgrade keep every konspekt surface that changes behavior current, including merged and seed files
 - Produce a hands-on promo video for technical adopters
 - Make setup/init.mjs --check report missing binding and basis fields
 - Say in the transport spec that a project may deliver accepted state through a pull request
@@ -180,7 +180,6 @@ Keep a project's working context — its instructions, accumulated decisions, an
 - Decide whether instance/ directory layout should be regularized
 - Consider an "outcome" node type for testable controls
 - Make notifications portable
-- Make setup/init.mjs ship the line-ending and ignore rules an adopter's konspekt files need
 
 **Shipped** — _resolved_
 
@@ -194,6 +193,7 @@ Keep a project's working context — its instructions, accumulated decisions, an
 - Reconcile canonical schema into spec/
 - Find the second implementer
 - Lock the serialization format
+- Make setup/init.mjs ship the line-ending and ignore rules an adopter's konspekt files need
 - Vendor-neutral agent integration — move .claude to a neutral location
 - Wrap long source and command paths in the shared view
 
