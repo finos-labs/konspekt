@@ -1617,3 +1617,43 @@ proposing agent was not recorded.
 | edge:e-dec-account-directpushwarning | review | proposed | accepted | 2027-01-02T16:06:51Z | ni:///sha-256;u4i_unA4ECU-m4uOLZ3eEu1hSqxIjxL7nsoyihY1THA | denisurusov |
 | node:task-setup-ships-line-ending-rules | review | proposed | accepted | 2027-01-02T16:14:49Z | ni:///sha-256;QcR7iX9ldGbNv5Z1Bqs01p-kqVOOsH_gmGayUdeyDSY | denisurusov |
 | edge:e-dec-port-lineendings | review | proposed | accepted | 2027-01-02T16:21:48Z | ni:///sha-256;D-7cEYZJQwGExunwbb8NBCuMSmX9dcWrH3g7AJFph0w | denisurusov |
+| node:investigation-genai-interpretability | review |  | accepted | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | denisurusov |
+| node:investigation-genai-interpretability | status |  | active | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | claude |
+| node:task-provenance-model-field | review |  | accepted | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | denisurusov |
+| node:task-provenance-model-field | status |  | open | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | claude |
+| edge:e-dec-account-genaiinterp | review |  | accepted | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | denisurusov |
+| edge:e-dec-genaiinterp-provmodel | review |  | proposed | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | claude |
+| concept:concept-interpretability | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| concept:concept-result-traceability | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| concept:concept-result-explanation | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| concept:concept-result-fit | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| noteworthy:nw-interpretability-no-canonical-definition | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-rel-interp-trace | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-rel-interp-explanation | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-rel-interp-fit | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-rel-trace-explanation | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-rel-trace-caprov | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-men-genaiinterp-interp | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-men-genaiinterp-trace | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-men-genaiinterp-explanation | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-men-genaiinterp-fit | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-not-genaiinterp-nodefinition | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| edge:e-dec-genaiinterp-provmodel | review | proposed | accepted | 2027-01-02T16:40:18Z | ni:///sha-256;2-DrLQ-5YdBJ1Mcn7O_-fXlO3r9J1EanYWHyBJjBShg | denisurusov |
+| node:task-standards-crosswalk | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-standards-crosswalk | status |  | open | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | claude |
+| edge:e-dec-genaiinterp-crosswalk | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-result-trace-record | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-result-trace-record | status |  | open | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | claude |
+| edge:e-dec-genaiinterp-tracerecord | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-rationale-origin | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-rationale-origin | status |  | open | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | claude |
+| edge:e-dec-genaiinterp-rationaleorigin | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-explanation-tests | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-explanation-tests | status |  | open | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | claude |
+| edge:e-dec-genaiinterp-explanationtests | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-acceptance-criteria | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-acceptance-criteria | status |  | open | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | claude |
+| edge:e-dec-genaiinterp-acceptcriteria | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-review-excerpt-support | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-review-excerpt-support | status |  | open | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | claude |
+| edge:e-dec-genaiinterp-excerptsupport | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |

@@ -644,3 +644,21 @@ proposal.
 | e-dec-port-lineendings | decomposes | node:goal-portability | node:task-setup-ships-line-ending-rules |  | accepted |
 | e-dec-account-checktoleratesdirect | decomposes | node:goal-accountability | node:task-review-units-check-tolerates-direct |  | accepted |
 | e-dec-account-directpushwarning | decomposes | node:goal-accountability | node:task-direct-push-warning |  | accepted |
+| e-dec-account-genaiinterp | decomposes | node:goal-accountability | node:investigation-genai-interpretability |  | accepted |
+| e-dec-genaiinterp-provmodel | decomposes | node:investigation-genai-interpretability | node:task-provenance-model-field |  | accepted |
+| e-rel-interp-trace | relates | concept:concept-interpretability | concept:concept-result-traceability | 0.7 | accepted |
+| e-rel-interp-explanation | relates | concept:concept-interpretability | concept:concept-result-explanation | 0.9 | accepted |
+| e-rel-interp-fit | relates | concept:concept-interpretability | concept:concept-result-fit | 0.7 | accepted |
+| e-rel-trace-explanation | relates | concept:concept-result-traceability | concept:concept-result-explanation | 0.6 | accepted |
+| e-rel-trace-caprov | relates | concept:concept-result-traceability | concept:concept-content-addressed-provenance | 0.7 | accepted |
+| e-men-genaiinterp-interp | mentions | node:investigation-genai-interpretability | concept:concept-interpretability |  | accepted |
+| e-men-genaiinterp-trace | mentions | node:investigation-genai-interpretability | concept:concept-result-traceability |  | accepted |
+| e-men-genaiinterp-explanation | mentions | node:investigation-genai-interpretability | concept:concept-result-explanation |  | accepted |
+| e-men-genaiinterp-fit | mentions | node:investigation-genai-interpretability | concept:concept-result-fit |  | accepted |
+| e-not-genaiinterp-nodefinition | notes | node:investigation-genai-interpretability | noteworthy:nw-interpretability-no-canonical-definition |  | accepted |
+| e-dec-genaiinterp-crosswalk | decomposes | node:investigation-genai-interpretability | node:task-standards-crosswalk |  | accepted |
+| e-dec-genaiinterp-tracerecord | decomposes | node:investigation-genai-interpretability | node:task-result-trace-record |  | accepted |
+| e-dec-genaiinterp-rationaleorigin | decomposes | node:investigation-genai-interpretability | node:task-rationale-origin |  | accepted |
+| e-dec-genaiinterp-explanationtests | decomposes | node:investigation-genai-interpretability | node:task-explanation-tests |  | accepted |
+| e-dec-genaiinterp-acceptcriteria | decomposes | node:investigation-genai-interpretability | node:task-acceptance-criteria |  | accepted |
+| e-dec-genaiinterp-excerptsupport | decomposes | node:investigation-genai-interpretability | node:task-review-excerpt-support |  | accepted |
