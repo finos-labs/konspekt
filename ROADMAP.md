@@ -3,7 +3,7 @@
      Check freshness with: node tools/roadmap.mjs --check
      This file is a pure function of .konspekt/instance/ (no timestamps baked in).
      Goals and tasks are graph nodes; the horizon is derived from node status/review.
-     contentHash: sha256:9bcbb5fe2f455df2 -->
+     contentHash: sha256:150150ff78378ac1 -->
 
 # konspekt roadmap
 
@@ -20,6 +20,7 @@ Make the facts a responsibility question needs answerable with evidence. The law
 - Design a richer accept-authority mechanism
 - Claude Code hooks check KONSPEKT_PRINCIPAL before an acceptance write
 - Protect changes to who carries legal weight
+- Let the review-unit check pass when the only difference is a missing direct row for a commit just pushed to main
 - Report a one-line error, not a stack trace, when tools/review-units.mjs cannot read pull requests over REST
 
 **Later** — _proposed, not yet committed_
@@ -264,4 +265,4 @@ Let several participants — people and agents — propose into and review one s
 
 ---
 
-Generated from 9 goal(s) and 128 task-listing(s) over the instance graph.
+Generated from 9 goal(s) and 129 task-listing(s) over the instance graph.

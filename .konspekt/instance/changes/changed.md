@@ -912,3 +912,9 @@ commit order; the channel was not live during that work.
 | task-grok-build-interop | d76d0709bec871a88b13c5dfa4f79dac91b9583c | test/require-bound-push-hook.test.mjs | 2027-01-01T22:30:21Z |
 | task-grok-build-interop | d76d0709bec871a88b13c5dfa4f79dac91b9583c | test/setup-init.test.mjs | 2027-01-01T22:30:21Z |
 | task-grok-build-interop | 35da2531a5aceeb44479c6c8a5c4302fab506810 | ROADMAP.md | 2027-01-01T23:47:16Z |
+| task-review-units-check-tolerates-direct | c6035e3d18ffeb7035db8f82255e83c7630cfc88 | .github/workflows/konspekt-review-units.yml | 2027-01-02T05:31:27Z |
+| task-review-units-check-tolerates-direct | c6035e3d18ffeb7035db8f82255e83c7630cfc88 | .konspekt/OPERATING.md | 2027-01-02T05:31:27Z |
+| task-review-units-check-tolerates-direct | c6035e3d18ffeb7035db8f82255e83c7630cfc88 | ROADMAP.md | 2027-01-02T05:31:27Z |
+| task-review-units-check-tolerates-direct | c6035e3d18ffeb7035db8f82255e83c7630cfc88 | setup/templates/OPERATING.md | 2027-01-02T05:31:27Z |
+| task-review-units-check-tolerates-direct | c6035e3d18ffeb7035db8f82255e83c7630cfc88 | test/review-units.test.mjs | 2027-01-02T05:31:27Z |
+| task-review-units-check-tolerates-direct | c6035e3d18ffeb7035db8f82255e83c7630cfc88 | tools/review-units.mjs | 2027-01-02T05:31:27Z |

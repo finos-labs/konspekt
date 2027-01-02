@@ -49,7 +49,8 @@
 // Usage (from the repository root):
 //   node tools/review-units.mjs                 # rewrite changes/review-units.md
 //   node tools/review-units.mjs --check         # exit 1 if the file is stale; a row still
-//                                               # `open` after a merge-commit merge passes
+//                                               # `open` after a merge-commit merge, and a
+//                                               # missing `direct` row, pass
 //   node tools/review-units.mjs --report        # print entity -> review units
 //   options: --repo <owner/name> (default: parsed from the `origin` remote URL)
 //            --branch <ref>      (default: origin/<default branch>, else <default branch>)
@@ -173,29 +174,38 @@ export function renderLog(rows) {
 }
 
 // Compares the committed log with the freshly derived rows, for --check. Returns
-// null when the log is stale, else the rows it is behind on (empty when it is up
-// to date). A row is behind, not stale, when the log has it as `open` and its unit
-// has since merged with a merge commit, which leaves the bound commit's SHA on the
-// default branch (`match: same`). A log committed inside a unit always records
-// that unit as open, so every such merge leaves it in this state
-// (nw-review-unit-check-tolerates-merged). Any other difference is stale.
+// null when the log is stale, else the derived rows it is behind on (empty when it
+// is up to date). The log is behind, not stale, on two kinds of row:
+// - a `merged` row the log has as `open`, whose unit merged with a merge commit,
+//   which leaves the bound commit's SHA on the default branch (`match: same`). A
+//   log committed inside a unit always records that unit as open, so every such
+//   merge leaves it in this state (nw-review-unit-check-tolerates-merged);
+// - a `direct` row the log lacks. The row is derived from the default branch, so
+//   the push that lands a bound commit outside any unit cannot carry it
+//   (task-review-units-check-tolerates-direct).
+// Any other difference is stale. The caller tells the two apart by `state`.
 export function rowsBehind(text, rows) {
   if (text === null) return null;
   const have = text.split("\n"), want = renderLog(rows).split("\n");
-  if (have.length !== want.length) return null;
-  const first = want.length - 1 - rows.length; // the rows end the file, before its final newline
+  const head = want.length - 1 - rows.length; // the rows end the file, before its final newline
+  for (let i = 0; i < head; i++) if (have[i] !== want[i]) return null;
+  if (have.length <= head || have[have.length - 1] !== "") return null;
+  const logged = have.slice(head, -1);
   const behind = [];
-  for (let i = 0; i < want.length; i++) {
-    if (have[i] === want[i]) continue;
-    const r = rows[i - first];
-    if (!r || r.state !== "merged" || r.match !== "same") return null;
-    const c = have[i].split("|").slice(1, -1).map((x) => x.trim());
+  let i = 0;
+  for (let j = 0; j < rows.length; j++) {
+    const r = rows[j], line = want[head + j];
+    if (i < logged.length && logged[i] === line) { i++; continue; }
+    if (r.state === "direct") { behind.push(r); continue; } // missing from the log
+    if (i >= logged.length || r.state !== "merged" || r.match !== "same") return null;
+    const c = logged[i].split("|").slice(1, -1).map((x) => x.trim());
     const [unit, state, mergeCommit, commit, , landed, match] = c;
     if (c.length !== 7 || unit !== r.unit || commit !== r.commit || state !== "open") return null;
     if (mergeCommit || landed || match) return null;
     behind.push(r);
+    i++;
   }
-  return behind;
+  return i === logged.length ? behind : null;
 }
 
 // entity -> Map(unit -> state), entities in first-bound order, units in order of
@@ -418,8 +428,12 @@ function main(argv) {
     const behind = rowsBehind(cur, rows);
     if (behind && !behind.length) { console.log(`review-units --check: ${outPath} is up to date (${rows.length} rows).`); return 0; }
     if (behind) {
-      console.log(`review-units --check: ${outPath} passes (${rows.length} rows); ${behind.length} still open in the log, merged since:`);
-      for (const r of behind) console.log(`  ${r.unit}  ${r.commit}`);
+      const merged = behind.filter((r) => r.state === "merged"), direct = behind.filter((r) => r.state === "direct");
+      console.log(`review-units --check: ${outPath} passes (${rows.length} rows); behind on ${behind.length}:`);
+      if (merged.length) console.log(`${merged.length} still open in the log, merged since:`);
+      for (const r of merged) console.log(`  ${r.unit}  ${r.commit}`);
+      if (direct.length) console.log(`${direct.length} direct to the default branch, not in the log yet:`);
+      for (const r of direct) console.log(`  ${r.commit}`);
       console.log("The next regeneration updates them.");
       return 0;
     }

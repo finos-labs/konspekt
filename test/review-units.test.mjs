@@ -82,6 +82,25 @@ eq("rendering is deterministic", ru.renderLog(rows) === ru.renderLog(ru.buildRow
   eq("check: a behind row beside a stale row is stale", behind([row({ unit: "u/0", commit: B, mergeCommit: "x" }), open()], [other, row()]), null);
   eq("check: a changed header is stale",
     ru.rowsBehind(ru.renderLog([open()]).replace("# Review units", "# Units"), [row()]), null);
+
+  // A missing `direct` row (task-review-units-check-tolerates-direct).
+  const direct = (o) => ({ unit: "", state: "direct", mergeCommit: "", commit: C, timestamp: T2, landed: C, match: "same", ...o });
+  const behindRows = (have, want) => ru.rowsBehind(have && ru.renderLog(have), want)?.map((r) => `${r.state}:${r.commit.slice(0, 7)}`) ?? null;
+  eq("check: a direct row missing at the end is behind", behindRows([other], [other, direct()]), ["direct:ccccccc"]);
+  eq("check: a direct row missing between logged rows is behind",
+    behindRows([other, row()], [other, direct(), row()]), ["direct:ccccccc"]);
+  eq("check: every missing direct row is listed",
+    behindRows([other], [direct(), other, direct({ commit: D, landed: D })]), ["direct:ccccccc", "direct:ddddddd"]);
+  eq("check: a log with no rows is behind on its missing direct rows", behindRows([], [direct()]), ["direct:ccccccc"]);
+  eq("check: a missing direct row beside a merged-since row lists both",
+    behindRows([other, open()], [other, direct(), row()]), ["direct:ccccccc", "merged:aaaaaaa"]);
+  eq("check: a missing row a unit contains is stale", behindRows([direct()], [direct(), row()]), null);
+  eq("check: an extra direct row is stale", behindRows([other, direct()], [other]), null);
+  eq("check: a direct row the log has with other contents is stale",
+    behindRows([direct({ timestamp: T1 })], [direct()]), null);
+  eq("check: a missing direct row beside a stale row is stale",
+    behindRows([row({ unit: "u/0", commit: B, mergeCommit: "x" })], [other, direct()]), null);
+  eq("check: a truncated log is stale", ru.rowsBehind(ru.renderLog([other]).trimEnd(), [other, direct()]), null);
 }
 
 // ---------- REST adapter (task-review-units-rest-fallback) ----------

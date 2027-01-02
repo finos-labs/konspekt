@@ -11,7 +11,10 @@ name: konspekt review units
 # closed without merging, or merged by squash or rebase, until someone runs
 # `node tools/review-units.mjs` and commits the result. A row still `open` after a
 # merge-commit merge passes and is listed; the next regeneration updates it
-# (nw-review-unit-check-tolerates-merged). It reports and never writes; a failing run means "regenerate the
+# (nw-review-unit-check-tolerates-merged). A missing `direct` row passes and is
+# listed too: the push that lands a bound commit on main outside any pull request
+# cannot carry the row derived from it (task-review-units-check-tolerates-direct).
+# It reports and never writes; a failing run means "regenerate the
 # log", not broken work.
 #
 # Runs on pushes to main that touch the changes logs, and on demand. There is no

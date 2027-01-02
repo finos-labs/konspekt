@@ -151,6 +151,10 @@ node .konspekt/lib/review-units.mjs --report  # print entity -> pull requests
 - **Merge-commit merges.** `--check` passes, and lists the row, when a row is
   still `open` and its pull request has since merged with a merge commit. The next
   regeneration updates the row.
+- **Direct pushes.** A bound commit pushed to the default branch outside any
+  pull request gets a `direct` row, which the tool derives from the default
+  branch after the push, so the push cannot carry it. `--check` passes, and
+  lists the commit, when the log lacks only such rows. Regenerate after the push.
 - **Squash and rebase merges.** The merge writes new commits to the default
   branch. Each row records the `landed` commit that carries the bound commit's
   change, and the binding audit counts a `landed` commit as bound. Until the log

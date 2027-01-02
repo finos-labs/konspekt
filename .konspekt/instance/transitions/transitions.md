@@ -1606,3 +1606,4 @@ proposing agent was not recorded.
 | node:task-review-units-check-tolerates-direct | review |  | proposed | 2027-01-02T00:02:38Z | ni:///sha-256;VZcDvJT9yAZDT1r5OJ6t0_ic947X9YGgKFA4wNYRxhk | claude |
 | node:task-review-units-check-tolerates-direct | status |  | open | 2027-01-02T00:02:38Z | ni:///sha-256;VZcDvJT9yAZDT1r5OJ6t0_ic947X9YGgKFA4wNYRxhk | claude |
 | edge:e-dec-account-checktoleratesdirect | review |  | proposed | 2027-01-02T00:02:38Z | ni:///sha-256;VZcDvJT9yAZDT1r5OJ6t0_ic947X9YGgKFA4wNYRxhk | claude |
+| node:task-review-units-check-tolerates-direct | review | proposed | accepted | 2027-01-02T05:28:43Z | ni:///sha-256;7A-NUJFyk5db6m8PxAIBSaxHi5UPNP_Uz6TiW9UwQ4Q | denisurusov |
