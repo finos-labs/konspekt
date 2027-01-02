@@ -186,7 +186,11 @@ hooks run it for you (`task-binding-prepush-gate`). In Claude Code,
 `.claude/hooks/require-bound-push.sh` runs it before a Bash `git push` and denies
 the push on unbound work. For pushes made by hand, `.githooks/pre-push` audits
 each pushed ref; enable it once per clone with
-`git config core.hooksPath .githooks`. A push through the GitHub connector from a
+`git config core.hooksPath .githooks`. When a push lands bound commits on `main`
+outside a pull request, both hooks allow it and warn that the review-unit log
+will lack those commits' `direct` rows until `node tools/review-units.mjs` is
+rerun after the push: a non-lethal binding break, which `review-units --check`
+tolerates (`task-direct-push-warning`). A push through the GitHub connector from a
 web or mobile conversation passes neither hook: push the work commit and its
 bind commit to a branch before opening the pull request, so the pull request's
 first CI run sees both (`setup/WEBMOBILE_SEED.md`). Under

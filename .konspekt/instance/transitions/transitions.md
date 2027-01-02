@@ -1611,3 +1611,5 @@ proposing agent was not recorded.
 | node:task-direct-push-warning | review |  | proposed | 2027-01-02T14:55:08Z | ni:///sha-256;xrhdJ9VSyX22rPug4Iy2-NJqtAhrvjPDzJSQiUkWidA | claude |
 | node:task-direct-push-warning | status |  | open | 2027-01-02T14:55:08Z | ni:///sha-256;xrhdJ9VSyX22rPug4Iy2-NJqtAhrvjPDzJSQiUkWidA | claude |
 | edge:e-dec-account-directpushwarning | review |  | proposed | 2027-01-02T14:55:08Z | ni:///sha-256;xrhdJ9VSyX22rPug4Iy2-NJqtAhrvjPDzJSQiUkWidA | claude |
+| node:task-review-units-check-tolerates-direct | status | open | resolved | 2027-01-02T14:59:06Z | ni:///sha-256;SnYJpB_iEsJHYzmcJ2QgP-kC9w1WezBnbRCnYHfTJGQ | denisurusov |
+| node:task-direct-push-warning | review | proposed | accepted | 2027-01-02T14:59:06Z | ni:///sha-256;SnYJpB_iEsJHYzmcJ2QgP-kC9w1WezBnbRCnYHfTJGQ | denisurusov |

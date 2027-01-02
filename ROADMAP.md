@@ -3,7 +3,7 @@
      Check freshness with: node tools/roadmap.mjs --check
      This file is a pure function of .konspekt/instance/ (no timestamps baked in).
      Goals and tasks are graph nodes; the horizon is derived from node status/review.
-     contentHash: sha256:150150ff78378ac1 -->
+     contentHash: sha256:e8b10458d7b2c0bc -->
 
 # konspekt roadmap
 
@@ -18,9 +18,9 @@ Make the facts a responsibility question needs answerable with evidence. The law
 **Next** — _accepted and planned_
 
 - Design a richer accept-authority mechanism
+- Warn, without blocking, when a push lands bound commits directly on the default branch
 - Claude Code hooks check KONSPEKT_PRINCIPAL before an acceptance write
 - Protect changes to who carries legal weight
-- Let the review-unit check pass when the only difference is a missing direct row for a commit just pushed to main
 - Report a one-line error, not a stack trace, when tools/review-units.mjs cannot read pull requests over REST
 
 **Later** — _proposed, not yet committed_
@@ -43,6 +43,7 @@ Make the facts a responsibility question needs answerable with evidence. The law
 - Record direct-to-default-branch commits in the review-unit log
 - Record the landed commit for squash and rebase merges; bind it in the audit
 - Record review units (pull requests) against bound commits
+- Let the review-unit check pass when the only difference is a missing direct row for a commit just pushed to main
 - Let the review-unit check pass when a row is behind only because its PR has since merged
 - Report a one-line error, not a stack trace, when tools/review-units.mjs --api graphql cannot reach GraphQL
 - Let tools/review-units.mjs read pull requests over REST when GraphQL is unavailable
@@ -265,4 +266,4 @@ Let several participants — people and agents — propose into and review one s
 
 ---
 
-Generated from 9 goal(s) and 129 task-listing(s) over the instance graph.
+Generated from 9 goal(s) and 130 task-listing(s) over the instance graph.

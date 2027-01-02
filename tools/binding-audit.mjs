@@ -58,6 +58,8 @@
 // Usage:
 //   node tools/binding-audit.mjs [--since <ref>] [--head <ref>]
 //                                [--basis proposed|accepted] [--basis-since <ref>]
+//   node tools/binding-audit.mjs --bound-between <base> <head>
+//                  lists the bound commits in base..head (see below) and exits
 //   --basis        overrides the `basis` field of project.md for this run
 //   --basis-since  overrides "basisBaseline"
 // Baseline resolution: --since, else $KONSPEKT_AUDIT_SINCE, else the "baseline"
@@ -107,6 +109,40 @@ if (existsSync(CONFIG)) {
   for (const c of cfg.allow || []) allow.add(c);
   for (const b of cfg.bookkeeping || []) bookkeeping.push(b);
 }
+// ----- --bound-between <base> <head>: the push hooks' direct-push warning -----
+// Prints "<sha> <subject>" for each non-merge commit in base..head that the
+// changed-code log at <head> binds, and nothing else; exit 0. A push that lands
+// such commits on the default branch outside a pull request leaves the
+// review-unit log without their `direct` rows until it is regenerated
+// (task-direct-push-warning). Silent when the instance is not `binding:
+// required` or has no changed-code log; exit 2 when git cannot list the range.
+{
+  const i = process.argv.indexOf("--bound-between");
+  if (i >= 0) {
+    const [base, tip] = [process.argv[i + 1], process.argv[i + 2]];
+    if (!base || !tip) { console.error("binding-audit: --bound-between needs <base> <head>."); process.exit(2); }
+    const at = (rel) => { try { return gitQuiet(["show", `${tip}:${rel}`]); } catch { return null; } };
+    const project = at(".konspekt/instance/project.md") ?? "";
+    if (((project.match(/^binding:[ \t]*([A-Za-z]+)[ \t]*$/m) || [])[1] || "optional") !== "required") process.exit(0);
+    const log = at(".konspekt/instance/changes/changed.md");
+    if (log === null) process.exit(0);
+    const tokens = [];
+    for (const line of log.split("\n")) {
+      const cells = line.trim().startsWith("|") ? line.trim().split("|").slice(1, -1).map((c) => c.trim()) : [];
+      if (cells.length >= 3 && cells[0] !== "entity" && !/^-+$/.test(cells[0]) && cells[1]) tokens.push(cells[1]);
+    }
+    let range;
+    try { range = gitQuiet(["rev-list", "--no-merges", `${base}..${tip}`]).trim(); }
+    catch { console.error(`binding-audit: cannot list ${base}..${tip}.`); process.exit(2); }
+    for (const sha of range ? range.split("\n").reverse() : []) {
+      if (tokens.some((c) => sha.startsWith(c) || c.startsWith(sha))) {
+        console.log(`${sha.slice(0, 10)} ${git(["log", "-1", "--format=%s", sha]).trim()}`);
+      }
+    }
+    process.exit(0);
+  }
+}
+
 // ----- applicability -----
 const projectText = existsSync(PROJECT_FILE) ? readFileSync(PROJECT_FILE, "utf8") : "";
 const bindingPolicy = (projectText.match(/^binding:[ \t]*([A-Za-z]+)[ \t]*$/m) || [])[1] || "optional";

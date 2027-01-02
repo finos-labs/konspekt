@@ -918,3 +918,10 @@ commit order; the channel was not live during that work.
 | task-review-units-check-tolerates-direct | c6035e3d18ffeb7035db8f82255e83c7630cfc88 | setup/templates/OPERATING.md | 2027-01-02T05:31:27Z |
 | task-review-units-check-tolerates-direct | c6035e3d18ffeb7035db8f82255e83c7630cfc88 | test/review-units.test.mjs | 2027-01-02T05:31:27Z |
 | task-review-units-check-tolerates-direct | c6035e3d18ffeb7035db8f82255e83c7630cfc88 | tools/review-units.mjs | 2027-01-02T05:31:27Z |
+| task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | .claude/hooks/require-bound-push.sh | 2027-01-02T15:03:04Z |
+| task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | .githooks/pre-push | 2027-01-02T15:03:04Z |
+| task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | .konspekt/OPERATING.md | 2027-01-02T15:03:04Z |
+| task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | ROADMAP.md | 2027-01-02T15:03:04Z |
+| task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | setup/templates/OPERATING.md | 2027-01-02T15:03:04Z |
+| task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | test/require-bound-push-hook.test.mjs | 2027-01-02T15:03:04Z |
+| task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | tools/binding-audit.mjs | 2027-01-02T15:03:04Z |
