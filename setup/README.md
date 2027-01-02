@@ -431,7 +431,7 @@ session open and keeps the kit current:
 | `.konspekt/OPERATING.md` | each section between `<!-- konspekt:begin operating:<id> -->` markers is replaced, a new seed section is added, a dropped one removed; unmarked sections are your policy and stay |
 | `.gitattributes`, `.gitignore` | the block between `# konspekt:begin` and `# konspekt:end` is replaced; your other lines stay |
 | Vendored persona layers (`.konspekt/spec/personas/`) | replaced, like kit files |
-| Instance logs | a missing `checkpoints/checkpoints.md` or `transitions/transitions.md` is seeded; existing logs are never touched |
+| Checkpoint log | a missing `checkpoints/checkpoints.md` is seeded; an existing one is never touched. The transition log is not seeded: an empty one on an instance with entities fails the checker |
 | `project.md` | reported only: a field the seed has and the instance lacks is named in the output, because the value is your policy choice |
 
 To keep your own version of a konspekt-maintained OPERATING.md section, delete

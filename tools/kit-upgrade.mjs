@@ -391,9 +391,22 @@ function run() {
     if (existsSync(join(root, p)) || existsSync(p)) { blocked(`a ${marker.replace(/_HEAD$/, "").toLowerCase()} is in progress`); return; }
   }
   const paths = [...add, ...update, ...remove];
-  const dirty = repo(["status", "--porcelain", "--", ...paths]);
-  if (dirty) {
-    blocked(`files it would write have uncommitted changes (${dirty.split("\n").map((l) => l.slice(3)).join(", ")})`);
+  // A path with uncommitted changes blocks the apply only when its working
+  // content differs from what the upgrade writes there (an untracked file that
+  // already holds the upgraded content, for example one an earlier installer
+  // left, is no conflict).
+  const wanted = (p) => (remove.includes(p) ? null : readFileSync(join(stage, p), "utf8"));
+  const working = (p) => (existsSync(join(root, p)) ? readFileSync(join(root, p), "utf8") : null);
+  // -z output, untrimmed: each entry is "XY <path>\0" (a rename adds its source
+  // as a second entry, which the filter below reads like any other path).
+  const status = execFileSync("git", ["status", "--porcelain", "-z", "--untracked-files=all", "--", ...paths],
+    { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: GIT_ENV });
+  const dirty = status.split("\0").filter((e) => e.length > 3).map((e) => e.slice(3)).filter((p) => paths.includes(p)).filter((p) => {
+    const w = working(p), t = wanted(p);
+    return !(w === t || (w !== null && t !== null && lf(w) === lf(t)));
+  });
+  if (dirty.length) {
+    blocked(`files it would write have uncommitted changes (${dirty.join(", ")})`);
     return;
   }
 

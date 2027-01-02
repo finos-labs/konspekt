@@ -413,9 +413,16 @@ ${opOut}`);
     try { execFileSync("node", [INIT, "--check"], { cwd: tmp8, stdio: "pipe" }); }
     catch (e) { failures.push(`--check still fails after --sync-managed:\n${e.stdout || ""}`); }
     rmSync(join(tmp8, ".konspekt", "instance", "checkpoints"), { recursive: true, force: true });
+    rmSync(join(tmp8, ".konspekt", "instance", "transitions"), { recursive: true, force: true });
     execFileSync("node", [INIT, "--add", "claude-code"], { cwd: tmp8, stdio: "pipe" });
+    execFileSync("node", [INIT, "--sync-managed"], { cwd: tmp8, stdio: "pipe" });
     if (!existsSync(join(tmp8, ".konspekt", "instance", "checkpoints", "checkpoints.md"))) {
       failures.push("--add claude-code did not seed a missing checkpoints/checkpoints.md");
+    }
+    // An empty transition log on a populated instance fails the checker, so a
+    // missing one is never seeded on an existing instance.
+    if (existsSync(join(tmp8, ".konspekt", "instance", "transitions", "transitions.md"))) {
+      failures.push("an existing instance was given a transitions/transitions.md");
     }
   } catch (e) {
     failures.push(`rules block threw: ${e.message}\n${e.stderr || e.stdout || ""}`);

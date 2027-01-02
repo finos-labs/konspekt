@@ -219,8 +219,12 @@ try {
   const manifest = "setup/components/conformance/manifest.yml";
   upstreamCommit("tools/extra-tool.mjs", () => "// extra\n", "extra tool");
   up = upstreamCommit(manifest, (t) => t.replace("  - from: ../../../tools/kit-upgrade.mjs\n", "  - from: ../../../tools/extra-tool.mjs\n    to: .konspekt/lib/extra-tool.mjs\n  - from: ../../../tools/kit-upgrade.mjs\n"), "ship extra");
+  // An untracked file that already holds the upgraded content (an earlier
+  // installer left it) does not block the upgrade.
+  adWrite(".konspekt/lib/extra-tool.mjs", "// extra\n");
   r = upgrade();
   check("retire: new file added", upgraded(r) && existsSync(join(AD, ".konspekt/lib/extra-tool.mjs")), r.out + r.err);
+  check("untracked identical file: committed, not a conflict", changedIn().includes(".konspekt/lib/extra-tool.mjs") && git(AD, "status", "--porcelain", "--", ".konspekt/lib/extra-tool.mjs") === "");
   up = upstreamCommit(manifest, (t) => t.replace("  - from: ../../../tools/extra-tool.mjs\n    to: .konspekt/lib/extra-tool.mjs\n", ""), "drop extra");
   r = upgrade();
   check("retire: dropped file removed", upgraded(r) && !existsSync(join(AD, ".konspekt/lib/extra-tool.mjs")) && /remove \.konspekt\/lib\/extra-tool\.mjs/.test(lastBody()), r.out + r.err);

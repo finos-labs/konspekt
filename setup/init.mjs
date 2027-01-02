@@ -25,7 +25,7 @@
  *       Bring the surfaces an adopter shares with the kit up to date: the
  *       AGENTS.md stanza and its pointers, the marked sections of OPERATING.md,
  *       the konspekt blocks of .gitattributes and .gitignore, vendored persona
- *       layers, and missing instance logs (setup/kit-surfaces.mjs). Reports
+ *       layers, and a missing checkpoint log (setup/kit-surfaces.mjs). Reports
  *       project.md fields the seed has and the instance lacks.
  *
  *   node setup/init.mjs --manifest-json <component>
@@ -139,7 +139,7 @@ if (has("--help") || has("-h")) {
       "  node setup/init.mjs --sync-managed",
       "      Update the konspekt parts of AGENTS.md, CLAUDE.md, GEMINI.md,",
       "      OPERATING.md, .gitattributes and .gitignore, vendored persona",
-      "      layers and missing instance logs; report missing project.md fields.",
+      "      layers and a missing checkpoint log; report missing project.md fields.",
       "",
       "  node setup/init.mjs --manifest-json <component>",
       "      Print a component's file list as JSON (sources as absolute paths).",
@@ -331,8 +331,8 @@ function installComponent(id, { force = false, quiet = false } = {}) {
   }
   for (const [path, why] of skips) console.log("  =", path, `(${why})`);
   if (m.gitHooksPath && !has("--no-git-config")) configureHooksPath(m.gitHooksPath);
-  // The claude-code hooks read the checkpoint and transition logs; an instance
-  // scaffolded before they were seeded gets them here
+  // The claude-code hooks read the checkpoint log; an instance scaffolded
+  // before it was seeded gets it here
   // (task-setup-ships-line-ending-rules).
   if (id === "claude-code") seedInstanceLogs();
 
@@ -397,12 +397,15 @@ function retiredHookKeys(m) {
   return new Set(Object.keys(prev.files || {}).filter((t) => t.startsWith(".claude/hooks/")).map(hookKey).filter((k) => !shipped.has(k)));
 }
 
-// Seed the instance logs a scaffold writes when they are missing. Never
-// overwrites: these are the instance's records.
+// Seed the checkpoint log a scaffold writes when it is missing. Never
+// overwrites: it is the instance's record. The transition log is NOT seeded
+// here: an empty transition log on an instance that already has entities makes
+// the checker require a birth transition for each (transition-missing), while
+// an absent log is read as not yet adopted.
 function seedInstanceLogs() {
   if (!existsSync(join(root, INSTANCE))) return [];
   const added = [];
-  for (const [rel, t] of [["checkpoints/checkpoints.md", "checkpoints.md"], ["transitions/transitions.md", "transitions.md"]]) {
+  for (const [rel, t] of [["checkpoints/checkpoints.md", "checkpoints.md"]]) {
     const p = join(root, INSTANCE, rel);
     if (existsSync(p)) continue;
     mkdirSync(dirname(p), { recursive: true });
