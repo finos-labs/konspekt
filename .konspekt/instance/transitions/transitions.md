@@ -1603,3 +1603,6 @@ proposing agent was not recorded.
 | node:task-setup-ships-line-ending-rules | review |  | proposed | 2027-01-01T23:47:05Z | ni:///sha-256;3MqLzdfm1X8VRHOgx4KmDfVOuZUx91QBA52lz9Lx2jo | claude |
 | node:task-setup-ships-line-ending-rules | status |  | open | 2027-01-01T23:47:05Z | ni:///sha-256;3MqLzdfm1X8VRHOgx4KmDfVOuZUx91QBA52lz9Lx2jo | claude |
 | edge:e-dec-port-lineendings | review |  | proposed | 2027-01-01T23:47:05Z | ni:///sha-256;3MqLzdfm1X8VRHOgx4KmDfVOuZUx91QBA52lz9Lx2jo | claude |
+| node:task-review-units-check-tolerates-direct | review |  | proposed | 2027-01-02T00:02:38Z | ni:///sha-256;VZcDvJT9yAZDT1r5OJ6t0_ic947X9YGgKFA4wNYRxhk | claude |
+| node:task-review-units-check-tolerates-direct | status |  | open | 2027-01-02T00:02:38Z | ni:///sha-256;VZcDvJT9yAZDT1r5OJ6t0_ic947X9YGgKFA4wNYRxhk | claude |
+| edge:e-dec-account-checktoleratesdirect | review |  | proposed | 2027-01-02T00:02:38Z | ni:///sha-256;VZcDvJT9yAZDT1r5OJ6t0_ic947X9YGgKFA4wNYRxhk | claude |
