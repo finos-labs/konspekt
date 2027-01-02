@@ -277,3 +277,4 @@ yet. `landed` is the default-branch commit that carries the change; `match` is
 |  | direct |  | 1f06c989f7b41379c0d4c661cb1680c4e34f05b5 | 2027-01-02T16:06:57Z | 1f06c989f7b41379c0d4c661cb1680c4e34f05b5 | same |
 | https://github.com/finos-labs/konspekt/pull/150 | merged | 34510e340ddad460c6bfe7b99277e04f0eace768 | b57db3869d052b324f4847d255c2ebf97bdee933 | 2027-01-02T17:16:03Z | b57db3869d052b324f4847d255c2ebf97bdee933 | same |
 | https://github.com/finos-labs/konspekt/pull/150 | merged | 34510e340ddad460c6bfe7b99277e04f0eace768 | e3671cff474bc62cbe91bfe48dcc9ee432e0358e | 2027-01-02T17:16:03Z | e3671cff474bc62cbe91bfe48dcc9ee432e0358e | same |
+| https://github.com/finos-labs/konspekt/pull/152 | open |  | 565192c0ec726e6658daa140774d158def0c8549 | 2027-01-02T17:16:04Z |  |  |

@@ -54,7 +54,7 @@ The layers compose rather than collide: a konspekt instance is a clean, human-va
 - `implementations/` — reference implementations of the read/act surface over one shared view: `implementation-zero` (a local Node + Electron UI with a filesystem watcher) and an IntelliJ plugin (an in-process reader in the IDE). Both are read-mostly, with human accept/resolve write actions.
 - `extensions/` — optional integrations, including [Konspektor](extensions/konspektor/README.md), a VS Code extension and standalone HTML mind map for a `.konspekt/` instance.
 - `tools/` — zero-dependency Node CLIs that project the instance graph (`roadmap.mjs`, the posters) and query it (`views.mjs`), each a pure function of the instance. See `tools/README.md`. Conformance itself runs from `lib/validate.mjs`.
-- `docs/` — rendered visuals: the project overview and the generated posters under `docs/visuals/`.
+- `docs/` — rendered visuals: the project overview and the generated posters under `docs/visuals/`; and [`standards-crosswalk.md`](docs/standards-crosswalk.md), which maps governance standards to the interpretability concepts.
 
 ## Adopt it
 

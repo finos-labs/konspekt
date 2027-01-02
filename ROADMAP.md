@@ -3,7 +3,7 @@
      Check freshness with: node tools/roadmap.mjs --check
      This file is a pure function of .konspekt/instance/ (no timestamps baked in).
      Goals and tasks are graph nodes; the horizon is derived from node status/review.
-     contentHash: sha256:e9d81ce340b353bf -->
+     contentHash: sha256:ec808cf2882fd764 -->
 
 # konspekt roadmap
 
@@ -68,6 +68,7 @@ Bring technical adopters from first contact to a running instance in their own r
 
 - init.mjs does not scaffold instance/authority/ tables
 - Let an adopter repository detect and apply konspekt kit updates at session open, on any agent tool
+- Make the kit upgrade keep every konspekt surface that changes behavior current, including merged and seed files
 - Make notifications portable
 
 **Shipped** — _resolved_
@@ -271,4 +272,4 @@ Let several participants — people and agents — propose into and review one s
 
 ---
 
-Generated from 9 goal(s) and 138 task-listing(s) over the instance graph.
+Generated from 9 goal(s) and 139 task-listing(s) over the instance graph.
