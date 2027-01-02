@@ -34,15 +34,18 @@ sit outside it.
     ├─ OPERATING.md                  # this project's operating policy (loop, triggers, binding)
     ├─ NOTES.md                      # human scratchpad (the `note:` convention)
     ├─ notify.yml                    # notify-component config seed (empty subscriptions)
+    ├─ kit.json                      # kit stamp: upstream, commit, components, file hashes
     ├─ lib/                          # installed tooling: every script the adopter runs
     │  ├─ conformance.mjs validate.mjs load-personas.mjs authority.mjs  # the checker closure
     │  ├─ binding-audit.mjs                                             # flags commits bound to no entity
     │  ├─ review-units.mjs                                              # derives changes/review-units.md from the forge
+    │  ├─ kit-upgrade.mjs                                               # applies upstream kit changes at session open
     │  └─ konspekt-notify.mjs                                           # the change notifier
     └─ spec/personas/<layer>/        # where the checker looks for a persona registry (optional; vendor with --vendor-persona)
     .claude/                         # Claude Code operating layer (paths fixed by Claude Code)
     ├─ settings.json                 # SessionStart + PreToolUse wiring (merged, never clobbered)
     ├─ hooks/
+    │  ├─ kit-upgrade.sh             # runs .konspekt/lib/kit-upgrade.mjs at session start
     │  ├─ load-mandatory-skills.sh   # injects the required skills + OPERATING.md + the binding ask
     │  ├─ require-binding.sh         # blocks edits until the conversation is bound to an entity
     │  └─ require-bound-push.sh      # runs the binding audit before a git push
@@ -58,7 +61,7 @@ sit outside it.
 executes — the conformance checker's full import closure
 (`conformance.mjs`, `validate.mjs`, `load-personas.mjs`, `authority.mjs`), the
 binding audit (`binding-audit.mjs`), the review-unit tool (`review-units.mjs`),
-and the change notifier
+the kit upgrade (`kit-upgrade.mjs`), and the change notifier
 (`konspekt-notify.mjs`) — is installed there, so nothing an
 adopter runs sits at the repo root or under `.github/`. `.github/` holds CI
 workflows only, because GitHub fixes that path; the workflows invoke the scripts
@@ -393,6 +396,59 @@ instance — no install, no files added to the target repo:
 
 Add `--json` for machine-readable output, `--slug-ok` for an instance that
 predates the 2026-07-19 filename migration, `--quiet` for counts only.
+
+## Keeping the kit current
+
+Every install (`--add`, or `--full` on a scaffold) writes
+`.konspekt/kit.json`. It records the repository and branch the kit follows
+(`--upstream` and `--channel`; by default
+`https://github.com/finos-labs/konspekt` and `main`), the konspekt commit the
+kit came from, the installed components, and a hash of each installed file.
+
+`.konspekt/lib/kit-upgrade.mjs` (installed by `conformance`) reads it at
+session open and keeps the kit current:
+
+1. It runs `git ls-remote` on the branch. If the branch head is the recorded
+   commit, it stops.
+2. Otherwise it brings a shallow, sparse copy of konspekt in
+   `~/.konspekt/cache/` (`$KONSPEKT_CACHE` overrides) to that head and
+   compares the installed files with it. A konspekt commit that changes no kit
+   file changes nothing here.
+3. If kit files changed, it reinstalls the installed components from that copy
+   and commits the result on the current branch as
+   `konspekt(kit): upgrade to <sha>`, signed off. It does not push.
+
+It leaves these alone:
+- **Local edits:** a committed kit file whose content differs from its
+  recorded hash is kept as it is, and the output names it.
+- **Seed files:** `OPERATING.md`, `project.md` and the AGENTS.md stanza are
+  never written. When their templates change upstream, the output and the
+  commit message say so, for you to merge.
+- **Uncommitted work:** if a kit file has uncommitted changes, a merge, rebase
+  or cherry-pick is in progress, or HEAD is detached, it reports the update and
+  changes nothing.
+
+It never stops a session from opening. Offline, or on any git failure, it ends
+with exit 0. Each network step has a timeout (`$KONSPEKT_KIT_TIMEOUT` seconds
+for the clone or fetch, default 60).
+
+**Who runs it.** The AGENTS.md stanza tells every agent to run it first at
+session open. Tools that run `.claude/settings.json` hooks (Claude Code, and
+Grok Build in a trusted folder) also run it from the `claude-code`
+component's SessionStart hook, `.claude/hooks/kit-upgrade.sh`. You can run it
+yourself:
+
+    node .konspekt/lib/kit-upgrade.mjs           # check and apply
+    node .konspekt/lib/kit-upgrade.mjs --check   # report only; exit 1 when behind
+
+**Turning it down.** Set `"mode": "check"` in `kit.json` to report without
+applying, or `"mode": "off"` to stop it. `KONSPEKT_KIT_UPGRADE=off` turns it
+off for one environment. The upgrade commit changes only kit paths, which the
+binding audit counts as bookkeeping, so it needs no changed-code row.
+
+**A repo installed before `kit.json` existed** has no stamp. Reinstall each
+installed component once from a konspekt clone with `--add <component>
+--force`; from then on the repo upgrades itself.
 
 ## Migrating an adopter instance to `ni:` references
 

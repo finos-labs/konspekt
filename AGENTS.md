@@ -42,6 +42,11 @@ Grok Build loads this file at session start. It does not deliver
 
 Before the first user-facing reply:
 
+0. If `.konspekt/lib/kit-upgrade.mjs` exists (in an adopter repository; the
+   konspekt repository has none), run `node .konspekt/lib/kit-upgrade.mjs`
+   and pass any output on to the human. It applies konspekt kit updates as one
+   commit, needs only Node and git, and never blocks the session
+   (`setup/README.md` § Keeping the kit current).
 1. Load the mandatory skills in §1.
 2. Read `.konspekt/OPERATING.md`.
 3. Read `.konspekt/instance/`.

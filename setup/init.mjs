@@ -21,6 +21,17 @@
  *       and files an installed component lists but lacks. Writes nothing.
  *       Exit 1 if anything has drifted or is missing.
  *
+ *   node setup/init.mjs --manifest-json <component>
+ *       Print a component's file list as JSON, with each source resolved to an
+ *       absolute path. Read by .konspekt/lib/kit-upgrade.mjs.
+ *
+ * Every install (--add, and --full on a scaffold) writes .konspekt/kit.json in
+ * the adopter: the upstream repository and channel the kit follows (--upstream,
+ * --channel; default https://github.com/finos-labs/konspekt, main), the
+ * konspekt commit this script ran from, the installed components, and a hash of
+ * each installed file. .konspekt/lib/kit-upgrade.mjs reads it to detect and
+ * apply upstream kit changes at session open (task-kit-self-upgrade).
+ *
  * Scaffolding creates a `.konspekt/` umbrella — a minimal konspekt instance
  * plus an operating envelope — and writes agent instruction files: the konspekt
  * stanza in AGENTS.md (the cross-tool standard) plus CLAUDE.md and GEMINI.md
@@ -48,7 +59,8 @@ import {
 } from "node:fs";
 import { dirname, join, basename, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { execSync } from "node:child_process";
+import { execSync, execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const TPL = join(HERE, "templates");
@@ -71,6 +83,11 @@ const opt = (f, d) => {
 };
 
 const root = process.cwd();
+
+// True when this script runs inside the konspekt repo itself (setup/ is at the
+// repo root, so HERE/.. is that root). konspekt is the SOURCE the components
+// project from, not an adopter of them.
+const isSelf = resolve(join(HERE, "..")) === resolve(root);
 
 if (has("--help") || has("-h")) {
   console.log(
@@ -107,6 +124,14 @@ if (has("--help") || has("-h")) {
       "  node setup/init.mjs --check [<component>]",
       "      Report drift between installed files and component templates,",
       "      and files an installed component lists but lacks.",
+      "",
+      "  node setup/init.mjs --manifest-json <component>",
+      "      Print a component's file list as JSON (sources as absolute paths).",
+      "",
+      "  --upstream URL / --channel BRANCH (with --add or --full) set the",
+      "  repository and branch recorded in .konspekt/kit.json, which",
+      "  .konspekt/lib/kit-upgrade.mjs follows. Defaults: the existing kit.json,",
+      "  else https://github.com/finos-labs/konspekt and main.",
       "",
       "  Targets resolve relative to the current directory, so run this from",
       "  the root of the repo you are installing into.",
@@ -372,6 +397,68 @@ function configureHooksPath(dir) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Kit stamp (.konspekt/kit.json; task-kit-self-upgrade)
+//
+// Records what the kit installed, so .konspekt/lib/kit-upgrade.mjs can tell an
+// upstream change (replace the file) from a local edit (keep it and report it).
+// A file's hash is over its text with CRLF folded to LF, so a checkout with
+// core.autocrlf=true does not read as an edit. The hash recorded for a file is
+// the hash of the template when the installed file matches it, else the hash
+// recorded before (the kit did not write the file this time), else none.
+// Merged and seed files are not recorded: the adopter owns their content. The
+// two scaffold templates whose later changes never reach an adopter by
+// themselves (OPERATING.md and the AGENTS.md stanza) are recorded too, so the
+// upgrader can say when they changed upstream.
+// ---------------------------------------------------------------------------
+
+const KIT_FILE = ".konspekt/kit.json";
+const DEFAULT_UPSTREAM = "https://github.com/finos-labs/konspekt";
+const textHash = (s) => createHash("sha256").update(s.replace(/\r\n/g, "\n")).digest("hex");
+const SEED_TEMPLATES = ["OPERATING.md", "AGENTS-stanza.md"];
+
+function writeKitStamp(ids) {
+  if (isSelf) return;
+  const p = join(root, KIT_FILE);
+  let prev = {};
+  if (existsSync(p)) { try { prev = JSON.parse(readFileSync(p, "utf8")); } catch { prev = {}; } }
+  const components = [...new Set([...(prev.components || []), ...ids])]
+    .filter((id) => existsSync(join(COMPONENTS, id, "manifest.yml")))
+    .sort();
+  const files = {};
+  for (const id of components) {
+    const m = loadComponent(id);
+    for (const f of m.files) {
+      if (f.seed || f.merge) continue;
+      const target = join(root, f.to);
+      if (!existsSync(target)) continue;
+      const src = readFileSync(join(m.dir, f.from), "utf8");
+      if (sameText(src, readFileSync(target, "utf8"))) files[f.to] = textHash(src);
+      else if (prev.files && prev.files[f.to]) files[f.to] = prev.files[f.to];
+    }
+  }
+  const templates = {};
+  for (const t of SEED_TEMPLATES) {
+    if (existsSync(join(TPL, t))) templates[t] = textHash(readFileSync(join(TPL, t), "utf8"));
+  }
+  let commit = null;
+  try {
+    commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: join(HERE, ".."), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null;
+  } catch { /* the kit is not a git checkout */ }
+  const stamp = {
+    upstream: opt("--upstream", null) || prev.upstream || DEFAULT_UPSTREAM,
+    channel: opt("--channel", null) || prev.channel || "main",
+    mode: prev.mode || "apply",
+    commit,
+    components,
+    files,
+    templates,
+  };
+  mkdirSync(dirname(p), { recursive: true });
+  writeFileSync(p, JSON.stringify(stamp, null, 2) + "\n");
+  console.log(`  ~ ${KIT_FILE} (kit stamp: ${commit ? commit.slice(0, 12) : "no commit"})`);
+}
+
 // A persona layer is vendorable when the standard ships it with a registry —
 // that is what the checker loads; the SPEC.md / AGENTS.md beside it are the
 // layer's operating docs the agent reads, carried along for completeness.
@@ -427,6 +514,25 @@ const vendorArgs = args.flatMap((a, i) =>
 // ---------------------------------------------------------------------------
 // --list
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// --manifest-json <component>: the component's files, for kit-upgrade.mjs
+// ---------------------------------------------------------------------------
+
+if (has("--manifest-json")) {
+  const id = opt("--manifest-json", null);
+  if (!id) { console.error("--manifest-json needs a component id."); process.exit(1); }
+  if (!existsSync(join(COMPONENTS, id, "manifest.yml"))) {
+    console.log(JSON.stringify({ id, missing: true }));
+    process.exit(0);
+  }
+  const m = loadComponent(id);
+  console.log(JSON.stringify({
+    id,
+    files: m.files.map((f) => ({ ...f, from: join(m.dir, f.from) })),
+  }));
+  process.exit(0);
+}
 
 if (has("--list")) {
   const ids = listComponents();
@@ -503,7 +609,7 @@ function printOperatingGaps(gaps) {
 // endings. A checkout with core.autocrlf=true has CRLF working files while the
 // templates are read as committed, so a byte comparison reported drift for
 // files whose content matched (task-init-check-line-endings).
-const sameText = (a, b) => a.replace(/\r\n/g, "\n") === b.replace(/\r\n/g, "\n");
+function sameText(a, b) { return a.replace(/\r\n/g, "\n") === b.replace(/\r\n/g, "\n"); }
 
 if (has("--check")) {
   const only = opt("--check", null);
@@ -513,7 +619,6 @@ if (has("--check")) {
   // project from, not an adopter of them, so a file marked
   // `sourceRepoKeepsOwn` is hand-maintained here and legitimately differs from
   // the adopter template — skip it to avoid a false drift.
-  const isSelf = resolve(join(HERE, "..")) === resolve(root);
   let drifted = 0;
   let missing = 0;
   let checked = 0;
@@ -627,6 +732,7 @@ if (has("--add")) {
     process.exit(1);
   }
   const { wrote, m } = installComponent(id, { force: has("--force") });
+  writeKitStamp([id]);
   const gaps = projectPolicyGaps();
   if (gaps.length) {
     console.log(`\nNote: ${INSTANCE}/project.md predates the seeded policy fields:`);
@@ -642,7 +748,7 @@ if (has("--add")) {
 
   if (has("--push")) {
     console.log("\nPushing...");
-    const paths = m.files.map((f) => f.to).join(" ");
+    const paths = [...m.files.map((f) => f.to), ...(isSelf ? [] : [KIT_FILE])].join(" ");
     try {
       execSync(`git add ${paths}`, { cwd: root, stdio: "inherit" });
       execSync(`git commit -m "install konspekt component: ${id}"`, { cwd: root, stdio: "inherit" });
@@ -883,6 +989,7 @@ if (full) {
   const comps = listComponents();
   console.log(`\nInstalling all components (--full): ${comps.join(", ")}\n`);
   for (const id of comps) installComponent(id, { quiet: true });
+  writeKitStamp(comps);
 }
 
 // --vendor-persona on a scaffold run copies the named layers' registries into
