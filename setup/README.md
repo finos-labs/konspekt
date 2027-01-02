@@ -411,22 +411,45 @@ session open and keeps the kit current:
 1. It runs `git ls-remote` on the branch. If the branch head is the recorded
    commit, it stops.
 2. Otherwise it brings a shallow, sparse copy of konspekt in
-   `~/.konspekt/cache/` (`$KONSPEKT_CACHE` overrides) to that head and
-   compares the installed files with it. A konspekt commit that changes no kit
-   file changes nothing here.
-3. If kit files changed, it reinstalls the installed components from that copy
-   and commits the result on the current branch as
-   `konspekt(kit): upgrade to <sha>`, signed off. It does not push.
+   `~/.konspekt/cache/` (`$KONSPEKT_CACHE` overrides) to that head, with LF
+   line endings.
+3. It decides the upgrade in a scratch copy of the committed kit files: it
+   runs that copy's `init.mjs` there (`--add <component> --force` for each
+   installed component, then `--sync-managed`) and compares the result with
+   `HEAD`. It writes the difference and commits it on the current branch as
+   `konspekt(kit): upgrade to <sha>`, signed off. It does not push. A konspekt
+   commit that changes no kit file changes nothing here, and the cache
+   remembers that, so the next session stops after step 1.
 
-It leaves these alone:
+**What it keeps current.**
+
+| Surface | How |
+|---|---|
+| Kit files (`.konspekt/lib/`, `.claude/hooks/`, `.claude/skills/`, `.githooks/`, `konspekt-*` workflows) | replaced; a file the kit no longer ships is removed |
+| `.claude/settings.json` | konspekt's hook entries, matched by the hook script they run, are replaced, so a changed matcher or timeout arrives; a retired konspekt hook is removed; your own hooks and settings stay |
+| The AGENTS.md stanza, and the pointer in CLAUDE.md, GEMINI.md and the other tool files | the block between `<!-- konspekt:begin stanza -->` (or `pointer`) and its end marker is replaced; the rest of the file stays |
+| `.konspekt/OPERATING.md` | each section between `<!-- konspekt:begin operating:<id> -->` markers is replaced, a new seed section is added, a dropped one removed; unmarked sections are your policy and stay |
+| `.gitattributes`, `.gitignore` | the block between `# konspekt:begin` and `# konspekt:end` is replaced; your other lines stay |
+| Vendored persona layers (`.konspekt/spec/personas/`) | replaced, like kit files |
+| Instance logs | a missing `checkpoints/checkpoints.md` or `transitions/transitions.md` is seeded; existing logs are never touched |
+| `project.md` | reported only: a field the seed has and the instance lacks is named in the output, because the value is your policy choice |
+
+To keep your own version of a konspekt-maintained OPERATING.md section, delete
+its two marker lines; the upgrade then leaves it alone and names it in its
+output when it differs from the seed. A repository scaffolded before the markers
+existed gets them in its first upgrade commit: a section whose text equals the
+seed's is marked, one that differs is left unmarked as your policy. The same
+sync runs by hand with `node setup/init.mjs --sync-managed`, and
+`init.mjs --check` fails on a missing git rule and notes stale managed text.
+
+**What it leaves alone.**
 - **Local edits:** a committed kit file whose content differs from its
-  recorded hash is kept as it is, and the output names it.
-- **Seed files:** `OPERATING.md`, `project.md` and the AGENTS.md stanza are
-  never written. When their templates change upstream, the output and the
-  commit message say so, for you to merge.
-- **Uncommitted work:** if a kit file has uncommitted changes, a merge, rebase
-  or cherry-pick is in progress, or HEAD is detached, it reports the update and
-  changes nothing.
+  recorded hash keeps that content, and the output names it. Text you add
+  inside konspekt markers is replaced at the next upgrade.
+- **Uncommitted work:** if a file the upgrade would write has uncommitted
+  changes, a merge, rebase or cherry-pick is in progress, or HEAD is detached,
+  it reports the update and changes nothing. Uncommitted changes to other files
+  do not stop it and stay out of the commit.
 
 It never stops a session from opening. Offline, or on any git failure, it ends
 with exit 0. Each network step has a timeout (`$KONSPEKT_KIT_TIMEOUT` seconds

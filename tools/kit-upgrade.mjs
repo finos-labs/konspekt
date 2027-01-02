@@ -2,40 +2,48 @@
 // konspekt kit upgrade — detect and apply upstream kit changes at session open
 //
 // An adopter gets the kit (the checker, the binding audit, hooks, skills,
-// workflows) from konspekt's setup/init.mjs. This script keeps that copy
-// current without anyone revendoring by hand (task-kit-self-upgrade). It needs
-// Node and git and nothing from any agent tool: AGENTS.md § Session open tells
-// every agent to run it, and a tool with session hooks may run it from one
+// workflows, and its parts of AGENTS.md, OPERATING.md, settings.json,
+// .gitattributes and .gitignore) from konspekt's setup/init.mjs. This script
+// keeps all of it current without anyone revendoring by hand
+// (task-kit-self-upgrade, task-kit-upgrade-covers-every-surface). It needs Node
+// and git and nothing from any agent tool: AGENTS.md § Session open tells every
+// agent to run it, and a tool with session hooks may run it from one
 // (.claude/hooks/kit-upgrade.sh for Claude Code and Grok Build).
 //
 // What it does, in order:
-//   1. Reads .konspekt/kit.json, written by init.mjs on every install: the
-//      upstream repository, its channel (a branch), the commit the kit came
-//      from, the installed components and a hash of each installed file.
-//   2. `git ls-remote` on the channel. When the head is the kit's commit, the
-//      kit is current and it stops.
+//   1. Reads .konspekt/kit.json, written by init.mjs: the upstream repository,
+//      its channel (a branch), the commit the kit came from, the installed
+//      components and a hash of each installed file.
+//   2. `git ls-remote` on the channel. When the head is the kit's commit (and
+//      the managed surfaces have been synced once), the kit is current.
 //   3. Brings a shallow, sparse copy of the upstream kit in a user-level cache
-//      ($KONSPEKT_CACHE, else ~/.konspekt/cache) to that head, and compares the
-//      installed files with it by content. A konspekt commit that changes no
-//      kit file changes nothing here.
-//   4. When kit files changed, reinstalls the installed components with the
-//      cached copy's own init.mjs and commits the result on the current branch,
-//      signed off, as "konspekt(kit): upgrade to <sha>". It does not push.
+//      ($KONSPEKT_CACHE, else ~/.konspekt/cache) to that head, with LF line
+//      endings whatever the local git config.
+//   4. Stages the committed (HEAD) versions of this repository's kit-related
+//      files in a scratch directory and runs the cached init.mjs there: each
+//      installed component with --add --force, then --sync-managed. The
+//      difference between the stage and HEAD is the upgrade. Deciding it in a
+//      scratch copy means init.mjs alone defines how each surface is updated,
+//      and uncommitted work in this repository plays no part in the decision.
+//   5. Writes that difference into this repository and commits it on the
+//      current branch, signed off, as "konspekt(kit): upgrade to <sha>". It
+//      does not push.
 //
-// What it leaves alone: a kit file whose content differs from the hash recorded
-// in kit.json was edited here, so it is restored after the reinstall and
-// reported. Seed files (OPERATING.md, project.md, the AGENTS.md stanza) are
-// never written; when their templates changed upstream, the commit message and
-// the output name them for a human to merge. When a kit file has uncommitted
-// changes, or a merge, rebase or cherry-pick is in progress, or HEAD is
-// detached, it reports the update and changes nothing.
+// What it leaves alone: a kit file whose committed content differs from the
+// hash recorded in kit.json was edited here, so it keeps that content and is
+// reported. Text outside the konspekt markers of a shared file is never changed
+// (setup/kit-surfaces.mjs). When a file the upgrade would write has
+// uncommitted changes, or a merge, rebase or cherry-pick is in progress, or HEAD
+// is detached, it reports the update and changes nothing.
 //
 // It never fails a session: every git or network failure ends the run with exit
 // 0, silently under --hook and --quiet. Each network step has a timeout
 // ($KONSPEKT_KIT_TIMEOUT seconds for the clone or fetch, default 60; ls-remote
-// 10). It does nothing in the konspekt repository itself, where the kit is
-// source. It is off when $KONSPEKT_KIT_UPGRADE is "off" or kit.json has
-// "mode": "off"; "mode": "check" reports and never applies.
+// 10). A repository whose kit was found current for an upstream head is not
+// staged again for that head (the cache remembers it). It does nothing in the
+// konspekt repository itself, where the kit is source. It is off when
+// $KONSPEKT_KIT_UPGRADE is "off" or kit.json has "mode": "off"; "mode":
+// "check" reports and never applies.
 //
 // Usage:
 //   node .konspekt/lib/kit-upgrade.mjs [--check] [--hook] [--quiet]
@@ -44,11 +52,13 @@
 //            additionalContext), and only when there is something to say
 //   --quiet  print nothing when the kit is current or the check was skipped
 
-import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, statSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import {
+  existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, statSync, readdirSync, mkdtempSync,
+} from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { homedir, tmpdir } from "node:os";
-import { join, dirname } from "node:path";
+import { join, dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const argv = process.argv.slice(2);
@@ -56,7 +66,6 @@ const CHECK = argv.includes("--check");
 const HOOK = argv.includes("--hook");
 const QUIET = HOOK || argv.includes("--quiet");
 const KIT_FILE = ".konspekt/kit.json";
-const SEED_TEMPLATES = { "OPERATING.md": ".konspekt/OPERATING.md", "AGENTS-stanza.md": "AGENTS.md (the konspekt stanza)" };
 const SPARSE = ["setup", "lib", "tools", ".claude", ".githooks", "spec/personas"];
 const FETCH_TIMEOUT = (Number(process.env.KONSPEKT_KIT_TIMEOUT) || 60) * 1000;
 const LS_TIMEOUT = Math.min(10000, FETCH_TIMEOUT);
@@ -70,7 +79,7 @@ const short = (sha) => (sha || "").slice(0, 12);
 
 function git(args, opts = {}) {
   return execFileSync("git", args, {
-    encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: GIT_ENV, ...opts,
+    encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: GIT_ENV, maxBuffer: 64 * 1024 * 1024, ...opts,
   }).trim();
 }
 
@@ -140,7 +149,7 @@ if (!head) {
   say([`konspekt kit: ${upstream} (${channel}) unreachable; check skipped.`]);
   done(0);
 }
-if (head === kit.commit) {
+if (head === kit.commit && kit.managed) {
   say([`konspekt kit: current (${short(head)}).`]);
   done(0);
 }
@@ -150,6 +159,26 @@ const cacheRoot = process.env.KONSPEKT_CACHE || join(homedir() || tmpdir(), ".ko
 const slug = upstream.replace(/^[a-z+]+:\/\//i, "").replace(/[^A-Za-z0-9._-]+/g, "_") + "@" + channel.replace(/[^A-Za-z0-9._-]+/g, "_");
 const cache = join(cacheRoot, slug);
 const lock = cache + ".lock";
+
+// What an earlier run found: repository root -> the upstream head and HEAD
+// commit it found the kit current for. A run for the same pair stops early.
+const checkedFile = join(cacheRoot, "checked.json");
+const headCommit = (() => { try { return git(["rev-parse", "HEAD"], { cwd: root }); } catch { return null; } })();
+const checkedKey = root.split(sep).join("/");
+function readChecked() { try { return JSON.parse(readFileSync(checkedFile, "utf8")); } catch { return {}; } }
+function markChecked() {
+  if (!headCommit) return;
+  const all = readChecked();
+  all[checkedKey] = { head, commit: headCommit };
+  try { mkdirSync(cacheRoot, { recursive: true }); writeFileSync(checkedFile, JSON.stringify(all, null, 2) + "\n"); } catch { /* best effort */ }
+}
+{
+  const c = readChecked()[checkedKey];
+  if (c && c.head === head && c.commit === headCommit && !CHECK) {
+    say([`konspekt kit: current (${short(kit.commit)}; upstream ${short(head)} changes nothing here).`]);
+    done(0);
+  }
+}
 
 function takeLock() {
   mkdirSync(cacheRoot, { recursive: true });
@@ -167,21 +196,27 @@ function takeLock() {
   }
 }
 
+// The cache is checked out with LF endings whatever core.autocrlf says, so the
+// files init.mjs copies from it are byte-identical to upstream's (a CRLF hook
+// script fails under bash).
 function freshClone() {
   rmSync(cache, { recursive: true, force: true });
-  git(["clone", "--quiet", "--depth", "1", "--branch", channel, "--single-branch",
-    "--filter=blob:none", "--sparse", upstream, cache], { timeout: FETCH_TIMEOUT });
+  git(["-c", "core.autocrlf=false", "-c", "core.eol=lf", "clone", "--quiet",
+    "--config", "core.autocrlf=false", "--config", "core.eol=lf",
+    "--depth", "1", "--branch", channel, "--single-branch", "--filter=blob:none", "--sparse", upstream, cache],
+  { timeout: FETCH_TIMEOUT });
   git(["-C", cache, "sparse-checkout", "set", ...SPARSE], { timeout: FETCH_TIMEOUT });
 }
 
 function syncCache() {
   if (existsSync(join(cache, ".git"))) {
     try {
+      if (git(["-C", cache, "config", "core.autocrlf"]) !== "false") throw new Error("older cache");
       if (git(["-C", cache, "rev-parse", "HEAD"]) === head) return;
       git(["-C", cache, "fetch", "--quiet", "--depth", "1", "origin", channel], { timeout: FETCH_TIMEOUT });
       git(["-C", cache, "reset", "--quiet", "--hard", "FETCH_HEAD"], { timeout: FETCH_TIMEOUT });
       return;
-    } catch { /* a damaged cache: clone again */ }
+    } catch { /* a damaged or older cache: clone again */ }
   }
   freshClone();
 }
@@ -197,18 +232,64 @@ try {
   done(0);
 }
 const cacheInit = join(cache, "setup", "init.mjs");
+let stage = null;
 
-try {
-  run();
-} finally {
-  rmSync(lock, { recursive: true, force: true });
+// ----- staging -----
+
+// HEAD paths the kit may read or write: everything under .konspekt/ except the
+// instance (of which init.mjs reads project.md and seeds missing logs), the
+// .claude/ hooks, skills and settings, git hooks, workflows, and the shared
+// files at the root.
+const ROOT_FILES = new Set([
+  "AGENTS.md", "CLAUDE.md", "GEMINI.md", ".gitattributes", ".gitignore",
+  ".github/copilot-instructions.md", ".windsurfrules", ".cursor/rules/konspekt.mdc",
+]);
+const INSTANCE_FILES = new Set([
+  ".konspekt/instance/project.md",
+  ".konspekt/instance/checkpoints/checkpoints.md",
+  ".konspekt/instance/transitions/transitions.md",
+]);
+function isKitPath(p) {
+  if (ROOT_FILES.has(p) || INSTANCE_FILES.has(p)) return true;
+  if (p.startsWith(".konspekt/")) return !p.startsWith(".konspekt/instance/");
+  return p.startsWith(".claude/hooks/") || p.startsWith(".claude/skills/") || p === ".claude/settings.json"
+    || p.startsWith(".githooks/") || p.startsWith(".github/workflows/");
 }
 
-// A file's content at HEAD, or null when it is not committed (or no git).
-function committed(rel) {
-  try {
-    return execFileSync("git", ["show", `HEAD:${rel}`], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], env: GIT_ENV, maxBuffer: 64 * 1024 * 1024 });
-  } catch { return null; }
+// { path -> committed text } for the kit paths at HEAD, read in one git call.
+function committedKitFiles() {
+  const names = git(["ls-tree", "-r", "-z", "--name-only", "HEAD"], { cwd: root }).split("\0").filter((p) => p && isKitPath(p));
+  const out = new Map();
+  if (!names.length) return out;
+  const r = spawnSync("git", ["cat-file", "--batch"], {
+    cwd: root, env: GIT_ENV, input: names.map((n) => `HEAD:${n}`).join("\n") + "\n", maxBuffer: 256 * 1024 * 1024,
+  });
+  if (r.status !== 0) throw new Error("git cat-file failed");
+  const buf = r.stdout;
+  let pos = 0;
+  for (const name of names) {
+    const nl = buf.indexOf(0x0a, pos);
+    const header = buf.slice(pos, nl).toString("utf8").split(" ");
+    pos = nl + 1;
+    if (header[1] !== "blob") continue; // a submodule or a missing entry
+    const size = Number(header[2]);
+    out.set(name, buf.slice(pos, pos + size).toString("utf8"));
+    pos += size + 1;
+  }
+  return out;
+}
+
+function walk(dir, base = dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, base, out);
+    else out.push(relative(base, p).split(sep).join("/"));
+  }
+  return out;
+}
+
+function initIn(dir, args) {
+  return execFileSync("node", [cacheInit, ...args], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: GIT_ENV });
 }
 
 function run() {
@@ -216,62 +297,80 @@ function run() {
     say([`konspekt kit: ${upstream} (${channel}) has no setup/init.mjs; check skipped.`]);
     return;
   }
+  if (!headCommit) { say(["konspekt kit: no commits yet; check skipped."]); return; }
 
-  // ----- 3. what would change -----
-  const plan = { update: [], add: [], kept: [], merged: [], gone: [], paths: [KIT_FILE] };
+  // ----- 3. the upgrade, decided in a scratch copy of HEAD -----
+  const before = committedKitFiles();
+  if (!before.has(".konspekt/instance/project.md")) {
+    say(["konspekt kit: .konspekt/instance/project.md is not committed; check skipped."]);
+    return;
+  }
+  stage = mkdtempSync(join(cacheRoot, "stage-"));
+  for (const [p, text] of before) {
+    mkdirSync(dirname(join(stage, p)), { recursive: true });
+    writeFileSync(join(stage, p), text);
+  }
+  const components = [];
+  const gone = [];
   for (const id of kit.components) {
     let manifest;
-    try {
-      manifest = JSON.parse(execFileSync("node", [cacheInit, "--manifest-json", id], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }));
-    } catch {
+    try { manifest = JSON.parse(initIn(stage, ["--manifest-json", id])); } catch {
       say([`konspekt kit: could not read component "${id}" from the upstream copy; check skipped.`]);
       return;
     }
-    if (manifest.missing) { plan.gone.push(id); continue; }
-    for (const f of manifest.files) {
-      plan.paths.push(f.to);
-      if (f.seed) continue;
-      if (f.merge) { plan.merged.push(f.to); continue; }
-      const target = join(root, f.to);
-      const src = readFileSync(f.from, "utf8");
-      if (!existsSync(target)) { plan.add.push(f.to); continue; }
-      // Classify by the committed content: an uncommitted edit is not a local
-      // customization, and the dirty check below stops the apply for it.
-      const cur = committed(f.to) ?? readFileSync(target, "utf8");
-      if (lf(cur) === lf(src)) continue;
-      const recorded = kit.files && kit.files[f.to];
-      if (recorded && recorded !== textHash(cur)) plan.kept.push({ to: f.to, text: cur });
-      else plan.update.push(f.to);
-    }
+    if (manifest.missing) gone.push(id); else components.push(id);
   }
-  const components = kit.components.filter((id) => !plan.gone.includes(id));
-  const seedNotes = [];
-  for (const [tpl, where] of Object.entries(SEED_TEMPLATES)) {
-    const p = join(cache, "setup", "templates", tpl);
-    if (!existsSync(p)) continue;
-    const recorded = kit.templates && kit.templates[tpl];
-    if (recorded && recorded !== textHash(readFileSync(p, "utf8"))) seedNotes.push(`${where}: its template setup/templates/${tpl} changed upstream`);
-  }
-  const keptLines = plan.kept.length
-    ? ["Kept, edited in this repo (upstream changed them too; merge by hand):", ...plan.kept.map((k) => `- ${k.to}`)]
-    : [];
-  const seedLines = seedNotes.length
-    ? [`Seed files are never overwritten; compare them with konspekt ${short(cachedHead)}:`, ...seedNotes.map((n) => `- ${n}`)]
-    : [];
-  const goneLines = plan.gone.length ? [`Components no longer upstream (left installed): ${plan.gone.join(", ")}`] : [];
-
-  const changes = plan.update.length + plan.add.length;
-  if (!changes && !seedNotes.length) {
-    say([`konspekt kit: current (${short(kit.commit)}; upstream ${short(cachedHead)} changed no kit file).`, ...keptLines]);
+  const notes = [];
+  try {
+    for (const id of components) initIn(stage, ["--add", id, "--force", "--no-git-config", "--upstream", upstream, "--channel", channel]);
+    const out = initIn(stage, ["--sync-managed", "--upstream", upstream, "--channel", channel]);
+    for (const l of out.split("\n")) if (/^NOTE\s/.test(l)) notes.push(l.replace(/^NOTE\s+/, ""));
+  } catch (e) {
+    say(["konspekt kit: the upstream installer failed in a scratch copy; nothing changed here.", String(e.stderr || e.message).trim()], { always: true });
     return;
   }
 
-  const summary = `${plan.update.length} file(s) to update, ${plan.add.length} to add`;
+  // Files edited here keep their committed content.
+  const kept = [];
+  for (const [p, recorded] of Object.entries(kit.files || {})) {
+    if (!before.has(p)) continue;
+    const mine = before.get(p);
+    if (textHash(mine) === recorded) continue;
+    const staged = existsSync(join(stage, p)) ? readFileSync(join(stage, p), "utf8") : null;
+    if (staged !== null && lf(staged) === lf(mine)) continue;
+    writeFileSync(join(stage, p), mine);
+    kept.push(p);
+  }
+
+  const after = new Set(walk(stage));
+  const add = [], update = [], remove = [];
+  for (const p of after) {
+    const text = readFileSync(join(stage, p), "utf8");
+    if (!before.has(p)) add.push(p);
+    else if (lf(before.get(p)) !== lf(text)) update.push(p);
+  }
+  for (const p of before.keys()) if (!after.has(p)) remove.push(p);
+  // A kit.json that changed only in its commit field is no upgrade on its own.
+  const updated = update.filter((p) => p !== KIT_FILE);
+  const real = [...add, ...updated, ...remove];
+  const managedFirst = !kit.managed;
+
+  const keptLines = kept.length ? ["Kept, edited in this repository (merge upstream's change by hand):", ...kept.map((k) => `- ${k}`)] : [];
+  const noteLines = notes.length ? ["Notes:", ...notes.map((n) => `- ${n}`)] : [];
+  const goneLines = gone.length ? [`Components no longer upstream (left installed): ${gone.join(", ")}`] : [];
+
+  if (!real.length && !managedFirst) {
+    say([`konspekt kit: current (${short(kit.commit)}; upstream ${short(cachedHead)} changes nothing here).`, ...keptLines]);
+    markChecked();
+    return;
+  }
+
+  const list = [...updated.map((p) => `- update ${p}`), ...add.map((p) => `- add ${p}`), ...remove.map((p) => `- remove ${p}`)];
+  const summary = `${updated.length} file(s) to update, ${add.length} to add, ${remove.length} to remove`;
   if (CHECK || mode === "check") {
     say([
       `konspekt kit: behind ${upstream} (${channel}) at ${short(cachedHead)}: ${summary}.`,
-      ...plan.update.map((p) => `- update ${p}`), ...plan.add.map((p) => `- add ${p}`),
-      ...keptLines, ...seedLines, ...goneLines,
+      ...list, ...keptLines, ...noteLines, ...goneLines,
       "Apply with:  node .konspekt/lib/kit-upgrade.mjs",
     ], { always: true });
     if (CHECK) process.exitCode = 1; // exit after the lock is released
@@ -286,57 +385,44 @@ function run() {
       "Resolve that, then run:  node .konspekt/lib/kit-upgrade.mjs",
     ], { always: true });
   };
-  try { repo(["rev-parse", "--git-dir"]); } catch { blocked("not a git checkout"); return; }
   try { repo(["symbolic-ref", "-q", "HEAD"]); } catch { blocked("HEAD is detached"); return; }
   for (const marker of ["MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply"]) {
     const p = repo(["rev-parse", "--git-path", marker]);
     if (existsSync(join(root, p)) || existsSync(p)) { blocked(`a ${marker.replace(/_HEAD$/, "").toLowerCase()} is in progress`); return; }
   }
-  const paths = [...new Set(plan.paths)];
-  const dirty = repo(["status", "--porcelain", "--untracked-files=no", "--", ...paths]);
+  const paths = [...add, ...update, ...remove];
+  const dirty = repo(["status", "--porcelain", "--", ...paths]);
   if (dirty) {
-    blocked(`kit files have uncommitted changes (${dirty.split("\n").map((l) => l.slice(3)).join(", ")})`);
+    blocked(`files it would write have uncommitted changes (${dirty.split("\n").map((l) => l.slice(3)).join(", ")})`);
     return;
   }
 
-  for (const id of components) {
-    try {
-      execFileSync("node", [cacheInit, "--add", id, "--force", "--upstream", upstream, "--channel", channel],
-        { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: GIT_ENV });
-    } catch (e) {
-      say([`konspekt kit: reinstalling "${id}" failed; the working tree may hold a partial upgrade.`, String(e.stderr || e.message).trim()], { always: true });
-      return;
-    }
+  for (const p of [...add, ...update]) {
+    mkdirSync(dirname(join(root, p)), { recursive: true });
+    writeFileSync(join(root, p), readFileSync(join(stage, p)));
   }
-  for (const k of plan.kept) writeFileSync(join(root, k.to), k.text);
-  // (k.text is the committed content, which the clean check made equal to the
-  // working file.)
-
-  const existing = paths.filter((p) => existsSync(join(root, p)));
+  for (const p of remove) rmSync(join(root, p), { force: true });
   try {
-    repo(["add", "--", ...existing]);
-    let staged = "";
-    try { repo(["diff", "--cached", "--quiet", "--", ...existing]); } catch { staged = "yes"; }
-    if (!staged) {
-      say([`konspekt kit: current (${short(cachedHead)}).`, ...keptLines]);
-      return;
-    }
-    const changed = repo(["diff", "--cached", "--name-status", "--", ...existing]).split("\n").filter(Boolean);
+    repo(["add", "-A", "--", ...paths]);
+    // New hook scripts get the execute bit in git (Windows cannot set it on
+    // disk).
+    const exec = add.filter((p) => /^\.githooks\/|^\.claude\/hooks\/.*\.sh$/.test(p));
+    if (exec.length) repo(["update-index", "--chmod=+x", "--", ...exec]);
     const msg = [
       `konspekt(kit): upgrade to ${short(cachedHead)}`,
       "",
       `Upstream ${upstream} (${channel}) at ${cachedHead}, applied by`,
       ".konspekt/lib/kit-upgrade.mjs (task-kit-self-upgrade in konspekt).",
       "",
-      ...changed.map((l) => { const [st, ...rest] = l.split("\t"); return `- ${st === "A" ? "add" : "update"} ${rest.join(" ")}`; }),
+      ...list,
+      ...(managedFirst ? ["- mark the konspekt parts of shared files for later upgrades"] : []),
       ...(keptLines.length ? ["", ...keptLines] : []),
-      ...(seedLines.length ? ["", ...seedLines] : []),
+      ...(noteLines.length ? ["", ...noteLines] : []),
       ...(goneLines.length ? ["", ...goneLines] : []),
     ].join("\n") + "\n";
-    const msgFile = join(cacheRoot, `${slug}.msg`);
+    const msgFile = join(stage, ".commit-message");
     writeFileSync(msgFile, msg);
-    repo(["commit", "-s", "-q", "-F", msgFile, "--", ...existing]);
-    rmSync(msgFile, { force: true });
+    repo(["commit", "-s", "-q", "-F", msgFile, "--", ...paths]);
   } catch (e) {
     say([
       "konspekt kit: the upgrade is in the working tree but the commit failed; review and commit it by hand.",
@@ -344,9 +430,18 @@ function run() {
     ], { always: true });
     return;
   }
+  markChecked();
   const sha = repo(["rev-parse", "--short=10", "HEAD"]);
   say([
-    `konspekt kit: upgraded to ${short(cachedHead)} in commit ${sha} (${plan.update.length} updated, ${plan.add.length} added; not pushed).`,
-    ...keptLines, ...seedLines, ...goneLines,
+    `konspekt kit: upgraded to ${short(cachedHead)} in commit ${sha} (${updated.length} updated, ${add.length} added, ${remove.length} removed; not pushed).`,
+    ...keptLines, ...noteLines, ...goneLines,
   ], { always: true });
+}
+
+// Last, so every declaration above is initialized before it runs.
+try {
+  run();
+} finally {
+  if (stage) rmSync(stage, { recursive: true, force: true });
+  rmSync(lock, { recursive: true, force: true });
 }
