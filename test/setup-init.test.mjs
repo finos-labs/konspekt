@@ -38,6 +38,7 @@ const EXPECTED = [
   "CLAUDE.md",
   "GEMINI.md",
   ".gitignore",
+  ".gitattributes",
 ];
 
 const failures = [];
@@ -48,6 +49,7 @@ const tmp4 = mkdtempSync(join(tmpdir(), "konspekt-missing-"));
 const tmp5 = mkdtempSync(join(tmpdir(), "konspekt-store-"));
 const tmp6 = mkdtempSync(join(tmpdir(), "konspekt-prepush-"));
 const tmp7 = mkdtempSync(join(tmpdir(), "konspekt-prepush-kept-"));
+const tmp8 = mkdtempSync(join(tmpdir(), "konspekt-rules-"));
 
 try {
   // First scaffold must succeed (exit 0).
@@ -382,7 +384,51 @@ ${opOut}`);
   } catch (e) {
     failures.push(`pre-push block threw: ${e.message}\n${e.stderr || e.stdout || ""}`);
   }
+
+  // Line-ending and ignore rules (task-setup-ships-line-ending-rules): the
+  // scaffold writes them, --check fails on a missing one, --sync-managed adds
+  // it back without touching the adopter's lines, and --add claude-code seeds a
+  // missing checkpoint log.
+  try {
+    execFileSync("node", [INIT, "--name", "Rules", "--goal", "g"], { cwd: tmp8, stdio: "pipe" });
+    const ga = readFileSync(join(tmp8, ".gitattributes"), "utf8");
+    const gi = readFileSync(join(tmp8, ".gitignore"), "utf8");
+    for (const rule of ["/.konspekt/instance/**/*.md text eol=lf", "/.claude/hooks/** text eol=lf", "/.githooks/** text eol=lf"]) {
+      if (!ga.includes(rule)) failures.push(`scaffold .gitattributes lacks "${rule}"`);
+    }
+    if (!/^\.claude\/\.binding\/$/m.test(gi)) failures.push("scaffold .gitignore lacks .claude/.binding/");
+    execFileSync("node", [INIT, "--add", "conformance"], { cwd: tmp8, stdio: "pipe" });
+    writeFileSync(join(tmp8, ".gitattributes"), "*.png binary\n" + ga.replace("/.claude/hooks/** text eol=lf\n", ""));
+    let failed = false, out = "";
+    try { out = execFileSync("node", [INIT, "--check"], { cwd: tmp8, stdio: "pipe", encoding: "utf8" }); }
+    catch (e) { failed = true; out = String(e.stdout || ""); }
+    if (!failed || !/RULE {3}\.gitattributes/.test(out) || !/\/\.claude\/hooks\/\*\* text eol=lf/.test(out)) {
+      failures.push(`--check did not fail on a missing .gitattributes rule:\n${out}`);
+    }
+    execFileSync("node", [INIT, "--sync-managed"], { cwd: tmp8, stdio: "pipe" });
+    const ga2 = readFileSync(join(tmp8, ".gitattributes"), "utf8");
+    if (!ga2.includes("/.claude/hooks/** text eol=lf") || !ga2.startsWith("*.png binary")) {
+      failures.push(`--sync-managed did not restore the rule and keep the adopter's line:\n${ga2}`);
+    }
+    try { execFileSync("node", [INIT, "--check"], { cwd: tmp8, stdio: "pipe" }); }
+    catch (e) { failures.push(`--check still fails after --sync-managed:\n${e.stdout || ""}`); }
+    rmSync(join(tmp8, ".konspekt", "instance", "checkpoints"), { recursive: true, force: true });
+    rmSync(join(tmp8, ".konspekt", "instance", "transitions"), { recursive: true, force: true });
+    execFileSync("node", [INIT, "--add", "claude-code"], { cwd: tmp8, stdio: "pipe" });
+    execFileSync("node", [INIT, "--sync-managed"], { cwd: tmp8, stdio: "pipe" });
+    if (!existsSync(join(tmp8, ".konspekt", "instance", "checkpoints", "checkpoints.md"))) {
+      failures.push("--add claude-code did not seed a missing checkpoints/checkpoints.md");
+    }
+    // An empty transition log on a populated instance fails the checker, so a
+    // missing one is never seeded on an existing instance.
+    if (existsSync(join(tmp8, ".konspekt", "instance", "transitions", "transitions.md"))) {
+      failures.push("an existing instance was given a transitions/transitions.md");
+    }
+  } catch (e) {
+    failures.push(`rules block threw: ${e.message}\n${e.stderr || e.stdout || ""}`);
+  }
 } finally {
+  rmSync(tmp8, { recursive: true, force: true });
   rmSync(tmp, { recursive: true, force: true });
   rmSync(tmp2, { recursive: true, force: true });
   rmSync(tmp3, { recursive: true, force: true });
@@ -397,4 +443,4 @@ if (failures.length) {
   for (const f of failures) console.error("  - " + f);
   process.exit(1);
 }
-console.log(`ok setup/init.mjs — scaffolds ${EXPECTED.length} files in place, refuses to clobber, vendors persona layers, reports missing policy fields, ships a working binding audit and pre-push hook, reports files missing from an installed component, and writes a store block only for --repo-url`);
+console.log(`ok setup/init.mjs — scaffolds ${EXPECTED.length} files in place, refuses to clobber, vendors persona layers, reports missing policy fields, ships a working binding audit and pre-push hook, reports files missing from an installed component, writes a store block only for --repo-url, and ships the line-ending and ignore rules`);

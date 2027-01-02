@@ -21,6 +21,13 @@
  *       and files an installed component lists but lacks. Writes nothing.
  *       Exit 1 if anything has drifted or is missing.
  *
+ *   node setup/init.mjs --sync-managed
+ *       Bring the surfaces an adopter shares with the kit up to date: the
+ *       AGENTS.md stanza and its pointers, the marked sections of OPERATING.md,
+ *       the konspekt blocks of .gitattributes and .gitignore, vendored persona
+ *       layers, and a missing checkpoint log (setup/kit-surfaces.mjs). Reports
+ *       project.md fields the seed has and the instance lacks.
+ *
  *   node setup/init.mjs --manifest-json <component>
  *       Print a component's file list as JSON, with each source resolved to an
  *       absolute path. Read by .konspekt/lib/kit-upgrade.mjs.
@@ -55,12 +62,16 @@
  * https://github.com/finos-labs/konspekt (spec/data-model, spec/architecture).
  */
 import {
-  existsSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, chmodSync,
+  existsSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, chmodSync, rmSync,
 } from "node:fs";
 import { dirname, join, basename, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execSync, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import {
+  mergeSettingsJson, hookKey, syncMarkedBlock, markOperating, syncOperating,
+  GIT_RULES, syncLineBlock, missingRules, projectFieldGaps,
+} from "./kit-surfaces.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const TPL = join(HERE, "templates");
@@ -124,6 +135,11 @@ if (has("--help") || has("-h")) {
       "  node setup/init.mjs --check [<component>]",
       "      Report drift between installed files and component templates,",
       "      and files an installed component lists but lacks.",
+      "",
+      "  node setup/init.mjs --sync-managed",
+      "      Update the konspekt parts of AGENTS.md, CLAUDE.md, GEMINI.md,",
+      "      OPERATING.md, .gitattributes and .gitignore, vendored persona",
+      "      layers and a missing checkpoint log; report missing project.md fields.",
       "",
       "  node setup/init.mjs --manifest-json <component>",
       "      Print a component's file list as JSON (sources as absolute paths).",
@@ -222,35 +238,6 @@ function parseManifest(text) {
   return m;
 }
 
-// Merge a component's settings.json into an adopter's existing one instead of
-// clobbering it. Claude Code fixes the .claude/settings.json path, so an
-// adopter may already have hooks of their own. This adds each of the
-// component's hook groups under its event, de-duped on the inner hook
-// `command` (so --force re-install is idempotent), and copies any other
-// top-level key only when absent — the adopter's own settings are never
-// overwritten. targetText is "" when no file exists yet.
-function mergeSettingsJson(targetText, sourceText) {
-  const target = targetText.trim() ? JSON.parse(targetText) : {};
-  const source = JSON.parse(sourceText);
-  target.hooks = target.hooks || {};
-  for (const [event, groups] of Object.entries(source.hooks || {})) {
-    const existing = target.hooks[event] || (target.hooks[event] = []);
-    const commands = new Set(
-      existing.flatMap((g) => (g.hooks || []).map((h) => h.command))
-    );
-    for (const g of groups) {
-      const cmds = (g.hooks || []).map((h) => h.command);
-      if (cmds.some((c) => commands.has(c))) continue; // already wired
-      existing.push(g);
-      for (const c of cmds) commands.add(c);
-    }
-  }
-  for (const k of Object.keys(source)) {
-    if (k !== "hooks" && !(k in target)) target[k] = source[k];
-  }
-  return JSON.stringify(target, null, 2) + "\n";
-}
-
 function listComponents() {
   if (!existsSync(COMPONENTS)) return [];
   return readdirSync(COMPONENTS)
@@ -332,7 +319,7 @@ function installComponent(id, { force = false, quiet = false } = {}) {
     const src = readFileSync(join(m.dir, f.from), "utf8");
     if (f.merge === "json") {
       const existed = existsSync(p);
-      writeFileSync(p, mergeSettingsJson(existed ? readFileSync(p, "utf8") : "", src));
+      writeFileSync(p, mergeSettingsJson(existed ? readFileSync(p, "utf8") : "", src, retiredHookKeys(m)));
       console.log(existed ? "  ~" : "  +", f.to, existed ? "(merged)" : "");
     } else {
       writeFileSync(p, src);
@@ -343,7 +330,11 @@ function installComponent(id, { force = false, quiet = false } = {}) {
     }
   }
   for (const [path, why] of skips) console.log("  =", path, `(${why})`);
-  if (m.gitHooksPath) configureHooksPath(m.gitHooksPath);
+  if (m.gitHooksPath && !has("--no-git-config")) configureHooksPath(m.gitHooksPath);
+  // The claude-code hooks read the checkpoint log; an instance scaffolded
+  // before it was seeded gets it here
+  // (task-setup-ships-line-ending-rules).
+  if (id === "claude-code") seedInstanceLogs();
 
   if (!writes.length) {
     console.log("\nNothing to do.");
@@ -397,6 +388,34 @@ function configureHooksPath(dir) {
   }
 }
 
+// Kit hook scripts an earlier install recorded in .konspekt/kit.json that this
+// component no longer ships: their settings.json entries are removed by the
+// merge (task-kit-upgrade-covers-every-surface).
+function retiredHookKeys(m) {
+  const prev = readKit();
+  const shipped = new Set(m.files.map((f) => f.to).filter((t) => t.startsWith(".claude/hooks/")).map(hookKey));
+  return new Set(Object.keys(prev.files || {}).filter((t) => t.startsWith(".claude/hooks/")).map(hookKey).filter((k) => !shipped.has(k)));
+}
+
+// Seed the checkpoint log a scaffold writes when it is missing. Never
+// overwrites: it is the instance's record. The transition log is NOT seeded
+// here: an empty transition log on an instance that already has entities makes
+// the checker require a birth transition for each (transition-missing), while
+// an absent log is read as not yet adopted.
+function seedInstanceLogs() {
+  if (!existsSync(join(root, INSTANCE))) return [];
+  const added = [];
+  for (const [rel, t] of [["checkpoints/checkpoints.md", "checkpoints.md"]]) {
+    const p = join(root, INSTANCE, rel);
+    if (existsSync(p)) continue;
+    mkdirSync(dirname(p), { recursive: true });
+    writeFileSync(p, readFileSync(join(TPL, t), "utf8").replaceAll("{{TS}}", new Date().toISOString().replace(/\.\d{3}Z$/, "Z")));
+    console.log("  +", `${INSTANCE}/${rel}`);
+    added.push(rel);
+  }
+  return added;
+}
+
 // ---------------------------------------------------------------------------
 // Kit stamp (.konspekt/kit.json; task-kit-self-upgrade)
 //
@@ -406,22 +425,45 @@ function configureHooksPath(dir) {
 // core.autocrlf=true does not read as an edit. The hash recorded for a file is
 // the hash of the template when the installed file matches it, else the hash
 // recorded before (the kit did not write the file this time), else none.
-// Merged and seed files are not recorded: the adopter owns their content. The
-// two scaffold templates whose later changes never reach an adopter by
-// themselves (OPERATING.md and the AGENTS.md stanza) are recorded too, so the
-// upgrader can say when they changed upstream.
+// Merged and seed files are not recorded: the adopter owns their content, and
+// the kit's part of a shared file is updated between markers instead
+// (setup/kit-surfaces.mjs). Vendored persona files are recorded like component
+// files.
 // ---------------------------------------------------------------------------
 
 const KIT_FILE = ".konspekt/kit.json";
 const DEFAULT_UPSTREAM = "https://github.com/finos-labs/konspekt";
 const textHash = (s) => createHash("sha256").update(s.replace(/\r\n/g, "\n")).digest("hex");
-const SEED_TEMPLATES = ["OPERATING.md", "AGENTS-stanza.md"];
 
-function writeKitStamp(ids) {
+function readKit() {
+  const p = join(root, KIT_FILE);
+  if (!existsSync(p)) return {};
+  try { return JSON.parse(readFileSync(p, "utf8")); } catch { return {}; }
+}
+
+// Vendored persona files in the adopter, with their sources in the standard.
+function personaFiles() {
+  const dir = join(root, ".konspekt/spec/personas");
+  if (!existsSync(dir)) return [];
+  const out = [];
+  for (const layer of readdirSync(dir)) {
+    if (!statSync(join(dir, layer)).isDirectory()) continue;
+    for (const name of readdirSync(join(dir, layer))) {
+      const src = join(SPEC_PERSONAS, layer, name);
+      if (existsSync(src) && statSync(src).isFile()) out.push({ to: `.konspekt/spec/personas/${layer}/${name}`, src });
+    }
+  }
+  return out;
+}
+
+// Records what the kit installed. Also removes files an earlier install
+// recorded that no installed component ships any more, when they are unedited
+// (content still matches the recorded hash); an edited one is kept and
+// reported. { managed: true } records that --sync-managed ran.
+function writeKitStamp(ids, { managed = false } = {}) {
   if (isSelf) return;
   const p = join(root, KIT_FILE);
-  let prev = {};
-  if (existsSync(p)) { try { prev = JSON.parse(readFileSync(p, "utf8")); } catch { prev = {}; } }
+  const prev = readKit();
   const components = [...new Set([...(prev.components || []), ...ids])]
     .filter((id) => existsSync(join(COMPONENTS, id, "manifest.yml")))
     .sort();
@@ -437,9 +479,23 @@ function writeKitStamp(ids) {
       else if (prev.files && prev.files[f.to]) files[f.to] = prev.files[f.to];
     }
   }
-  const templates = {};
-  for (const t of SEED_TEMPLATES) {
-    if (existsSync(join(TPL, t))) templates[t] = textHash(readFileSync(join(TPL, t), "utf8"));
+  const universe = new Set(components.flatMap((id) => loadComponent(id).files.map((f) => f.to)));
+  for (const { to, src } of personaFiles()) {
+    universe.add(to);
+    const text = readFileSync(src, "utf8");
+    if (sameText(text, readFileSync(join(root, to), "utf8"))) files[to] = textHash(text);
+    else if (prev.files && prev.files[to]) files[to] = prev.files[to];
+  }
+  for (const [to, hash] of Object.entries(prev.files || {})) {
+    if (universe.has(to) || to.startsWith(".konspekt/spec/personas/")) continue;
+    const t = join(root, to);
+    if (!existsSync(t)) continue;
+    if (textHash(readFileSync(t, "utf8")) === hash) {
+      rmSync(t, { force: true });
+      console.log("  -", to, "(no longer part of the kit)");
+    } else {
+      console.log("NOTE  ", to, "is no longer part of the kit but was edited here; kept");
+    }
   }
   let commit = null;
   try {
@@ -449,10 +505,10 @@ function writeKitStamp(ids) {
     upstream: opt("--upstream", null) || prev.upstream || DEFAULT_UPSTREAM,
     channel: opt("--channel", null) || prev.channel || "main",
     mode: prev.mode || "apply",
+    managed: managed || prev.managed || undefined,
     commit,
     components,
     files,
-    templates,
   };
   mkdirSync(dirname(p), { recursive: true });
   writeFileSync(p, JSON.stringify(stamp, null, 2) + "\n");
@@ -514,6 +570,85 @@ const vendorArgs = args.flatMap((a, i) =>
 // ---------------------------------------------------------------------------
 // --list
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Managed surfaces (setup/kit-surfaces.mjs; task-kit-upgrade-covers-every-surface)
+//
+// The files an adopter shares with the kit, each with its current text and the
+// text --sync-managed writes. Pure: reads, computes, writes nothing. --check
+// reports the ones that differ; --sync-managed writes them.
+// ---------------------------------------------------------------------------
+
+const STANZA_HEADING = "## konspekt project state";
+const POINTER_FILES = ["CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md", ".windsurfrules"];
+
+function managedSurfaces() {
+  const read = (rel) => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), "utf8") : null);
+  const tplText = (f) => readFileSync(join(TPL, f), "utf8");
+  const out = [];
+  const add = (rel, label, current, next, notes = []) => out.push({ rel, label, current, next, notes });
+
+  const agents = read("AGENTS.md");
+  add("AGENTS.md", "konspekt stanza", agents, syncMarkedBlock(agents, "stanza", tplText("AGENTS-stanza.md"), STANZA_HEADING));
+  for (const rel of POINTER_FILES) {
+    const cur = read(rel);
+    // A pointer file is the kit's only when it carries the stanza heading or
+    // its markers; any other file of that name is the adopter's.
+    if (cur === null || !(cur.includes(STANZA_HEADING) || cur.includes("konspekt:begin pointer"))) continue;
+    add(rel, "konspekt pointer", cur, syncMarkedBlock(cur, "pointer", tplText("POINTER-stanza.md"), STANZA_HEADING));
+  }
+  const cursor = read(".cursor/rules/konspekt.mdc");
+  if (cursor !== null) add(".cursor/rules/konspekt.mdc", "konspekt rule", cursor, tplText("cursor-rule.mdc"));
+
+  const op = read(".konspekt/OPERATING.md");
+  if (op === null) add(".konspekt/OPERATING.md", "operating policy", null, markOperating(tplText("OPERATING.md")));
+  else {
+    const r = syncOperating(op, tplText("OPERATING.md"));
+    add(".konspekt/OPERATING.md", "konspekt sections", op, r.text, r.notes);
+  }
+  for (const rel of Object.keys(GIT_RULES)) {
+    const cur = read(rel);
+    add(rel, "konspekt rules", cur, syncLineBlock(cur, GIT_RULES[rel]));
+  }
+  return out;
+}
+
+const changedSurface = (x) => x.current === null || x.current.replace(/\r\n/g, "\n") !== x.next.replace(/\r\n/g, "\n");
+
+// ---------------------------------------------------------------------------
+// --sync-managed
+// ---------------------------------------------------------------------------
+
+if (has("--sync-managed")) {
+  if (isSelf) { console.log("konspekt is the kit's source; --sync-managed does nothing here."); process.exit(0); }
+  if (!existsSync(join(root, INSTANCE))) {
+    console.error(`No konspekt instance at ${INSTANCE}/.`);
+    process.exit(1);
+  }
+  console.log(`Syncing the konspekt surfaces of ${root}\n`);
+  for (const x of managedSurfaces()) {
+    if (changedSurface(x)) {
+      mkdirSync(dirname(join(root, x.rel)), { recursive: true });
+      writeFileSync(join(root, x.rel), x.next);
+      console.log(x.current === null ? "  +" : "  ~", x.rel, `(${x.label})`);
+    }
+    for (const n of x.notes) console.log(`NOTE   ${x.rel}: ${n}`);
+  }
+  const personas = join(root, ".konspekt/spec/personas");
+  if (existsSync(personas)) {
+    for (const layer of readdirSync(personas)) {
+      if (statSync(join(personas, layer)).isDirectory() && existsSync(join(SPEC_PERSONAS, layer))) vendorPersona(layer, { quiet: true });
+    }
+  }
+  seedInstanceLogs();
+  const projectPath = join(root, INSTANCE, "project.md");
+  if (existsSync(projectPath)) {
+    const gaps = projectFieldGaps(readFileSync(projectPath, "utf8"), readFileSync(join(TPL, "project.md"), "utf8"));
+    if (gaps.length) console.log(`NOTE   ${INSTANCE}/project.md: lacks the seed's field(s) ${gaps.join(", ")}; these are policy choices, so add them by hand`);
+  }
+  writeKitStamp([], { managed: true });
+  process.exit(0);
+}
 
 // ---------------------------------------------------------------------------
 // --manifest-json <component>: the component's files, for kit-upgrade.mjs
@@ -695,6 +830,30 @@ if (has("--check")) {
   }
   if (!only) printOperatingGaps(operatingGaps());
 
+  // Git rules konspekt's files need (task-setup-ships-line-ending-rules): a
+  // missing one fails, like drift, because it breaks content hashes or hooks.
+  // Stale managed text is a note: --sync-managed brings it current.
+  let ruleGaps = 0;
+  if (!only && !isSelf && existsSync(join(root, INSTANCE))) {
+    for (const rel of Object.keys(GIT_RULES)) {
+      const p = join(root, rel);
+      for (const r of missingRules(existsSync(p) ? readFileSync(p, "utf8") : "", rel)) {
+        console.log(`RULE   ${rel}`);
+        console.log(`       lacks ${r}`);
+        ruleGaps++;
+      }
+    }
+    const stale = managedSurfaces().filter((x) => x.current !== null && changedSurface(x) && !Object.keys(GIT_RULES).includes(x.rel));
+    for (const x of stale) {
+      console.log(`NOTE   ${x.rel}`);
+      console.log(`       its ${x.label} differ from the kit; update with:  node setup/init.mjs --sync-managed`);
+    }
+  }
+  if (ruleGaps) {
+    console.log(`\n${ruleGaps} rule(s) missing. Add them with:  node setup/init.mjs --sync-managed`);
+    process.exit(1);
+  }
+
   if (!checked && !missing) {
     console.log("Nothing installed to check.");
     process.exit(gaps.length ? 1 : 0);
@@ -783,6 +942,8 @@ if (has("--vendor-persona") && existsSync(join(root, INSTANCE))) {
   }
   let total = 0;
   for (const layer of vendorArgs) total += vendorPersona(layer);
+  // Vendored persona files are kit files: record them when the repo has a stamp.
+  if (existsSync(join(root, KIT_FILE))) writeKitStamp([]);
   console.log(`\n${total} file(s) vendored. The checker now resolves: ${vendorArgs.join(", ")}.`);
   if (has("--push")) {
     console.log("\nPushing...");
@@ -905,7 +1066,7 @@ for (const layer of personas) {
     if (rel && !existsSync(join(root, rel))) put(rel, tpl(file));
   }
 }
-put(".konspekt/OPERATING.md", tpl("OPERATING.md"));
+put(".konspekt/OPERATING.md", markOperating(tpl("OPERATING.md")));
 put(".konspekt/NOTES.md", tpl("NOTES.md"));
 
 // Agent instruction files. AGENTS.md carries the konspekt stanza and is the
@@ -917,44 +1078,32 @@ const stanza = tpl("AGENTS-stanza.md");
 const pointer = tpl("POINTER-stanza.md");
 const MARKER = "## konspekt project state";
 
+// The stanza and pointers are written between konspekt markers
+// (setup/kit-surfaces.mjs), so --sync-managed can replace them later without
+// touching the rest of the file. A file that already has the stanza unmarked
+// gets it replaced and marked.
 const appendStanza = (rel, body, label) => {
   const p = join(root, rel);
-  if (existsSync(p)) {
-    const cur = readFileSync(p, "utf8");
-    if (cur.includes(MARKER)) {
-      console.log(`  = ${rel} already has a konspekt stanza (skipped)`);
-    } else {
-      writeFileSync(p, cur.replace(/\s*$/, "") + "\n\n" + body);
-      console.log(`  ~ ${rel} (appended ${label})`);
-    }
-  } else {
-    mkdirSync(dirname(p), { recursive: true });
-    writeFileSync(p, body);
-    console.log("  +", rel);
-  }
+  const id = label === "konspekt stanza" ? "stanza" : "pointer";
+  const cur = existsSync(p) ? readFileSync(p, "utf8") : null;
+  mkdirSync(dirname(p), { recursive: true });
+  writeFileSync(p, syncMarkedBlock(cur, id, body, MARKER));
+  console.log(cur === null ? "  +" : "  ~", rel, cur === null ? "" : `(${label})`);
 };
 
 appendStanza("AGENTS.md", stanza, "konspekt stanza");
 appendStanza("CLAUDE.md", pointer, "konspekt pointer");
 appendStanza("GEMINI.md", pointer, "konspekt pointer");
 
-// Generated views that write into .konspekt/ but are not part of the record.
-// The Konspektor viewer (extensions/konspektor) writes .konspekt/konspektor.html,
-// a pure function of the instance; committing it would version derived output.
-// Append-if-missing, like the stanzas: an existing .gitignore keeps its lines.
-const IGNORED = [".konspekt/konspektor.html"];
-{
-  const p = join(root, ".gitignore");
-  const cur = existsSync(p) ? readFileSync(p, "utf8") : "";
-  const have = new Set(cur.split(/\r?\n/).map((l) => l.trim()));
-  const missing = IGNORED.filter((l) => !have.has(l));
-  if (!missing.length) {
-    console.log("  = .gitignore already ignores konspekt generated views (skipped)");
-  } else {
-    const block = "# konspekt: generated views (not part of the record)\n" + missing.join("\n") + "\n";
-    writeFileSync(p, cur ? cur.replace(/\s*$/, "") + "\n\n" + block : block);
-    console.log(cur ? "  ~ .gitignore (appended konspekt generated views)" : "  + .gitignore");
-  }
+// The rules konspekt's files need: LF for instance markdown and hook scripts
+// (.gitattributes), and the generated Konspektor view and per-session binding
+// markers kept out of the record (.gitignore). Each is one marked block; the
+// adopter's other lines are kept (task-setup-ships-line-ending-rules).
+for (const rel of Object.keys(GIT_RULES)) {
+  const p = join(root, rel);
+  const cur = existsSync(p) ? readFileSync(p, "utf8") : null;
+  writeFileSync(p, syncLineBlock(cur, GIT_RULES[rel]));
+  console.log(cur === null ? "  +" : "  ~", rel, cur === null ? "" : "(konspekt rules)");
 }
 
 for (const t of tools) {
@@ -989,7 +1138,8 @@ if (full) {
   const comps = listComponents();
   console.log(`\nInstalling all components (--full): ${comps.join(", ")}\n`);
   for (const id of comps) installComponent(id, { quiet: true });
-  writeKitStamp(comps);
+  // A scaffold writes every shared surface marked, so they count as synced.
+  writeKitStamp(comps, { managed: true });
 }
 
 // --vendor-persona on a scaffold run copies the named layers' registries into
@@ -1003,6 +1153,7 @@ if (has("--vendor-persona")) {
   } else {
     console.log("");
     for (const layer of layers) vendorPersona(layer);
+    if (existsSync(join(root, KIT_FILE))) writeKitStamp([]);
   }
 }
 
@@ -1012,7 +1163,7 @@ console.log("  2. Review .konspekt/OPERATING.md \u2014 the operating policy you 
 if (full) {
   console.log("  3. Commit:  git add . && git commit -m 'adopt konspekt'");
 } else {
-  console.log("  3. Commit:  git add .konspekt AGENTS.md CLAUDE.md GEMINI.md .gitignore && git commit -m 'adopt konspekt'");
+  console.log("  3. Commit:  git add .konspekt AGENTS.md CLAUDE.md GEMINI.md .gitignore .gitattributes && git commit -m 'adopt konspekt'");
   const comps = listComponents();
   if (comps.length) {
     console.log(`  4. Optional add-ons: node setup/init.mjs --list  (${comps.join(", ")})`);
@@ -1030,7 +1181,7 @@ if (has("--push")) {
       const agentFiles = ["AGENTS.md", "CLAUDE.md", "GEMINI.md", ".gitignore",
         ".github/copilot-instructions.md", ".windsurfrules", ".cursor/rules/konspekt.mdc"]
         .filter((f) => existsSync(join(root, f)));
-      execSync(`git add .konspekt ${agentFiles.join(" ")}`, { cwd: root, stdio: "inherit" });
+      execSync(`git add .konspekt .gitattributes ${agentFiles.join(" ")}`, { cwd: root, stdio: "inherit" });
     }
     execSync('git commit -m "adopt konspekt project state"', { cwd: root, stdio: "inherit" });
     execSync("git push", { cwd: root, stdio: "inherit" });
