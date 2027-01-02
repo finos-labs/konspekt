@@ -1662,3 +1662,6 @@ proposing agent was not recorded.
 | node:task-review-excerpt-support | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
 | node:task-review-excerpt-support | status |  | open | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | claude |
 | edge:e-dec-genaiinterp-excerptsupport | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-kit-upgrade-covers-every-surface | review |  | proposed | 2027-01-02T17:15:12Z | ni:///sha-256;Cgm0VTvfbBraIbnYJIH1698126SYAFEOy3m13eYSpDg | claude |
+| node:task-kit-upgrade-covers-every-surface | status |  | open | 2027-01-02T17:15:12Z | ni:///sha-256;Cgm0VTvfbBraIbnYJIH1698126SYAFEOy3m13eYSpDg | claude |
+| edge:e-dec-adoption-kitupgradesurfaces | review |  | proposed | 2027-01-02T17:15:12Z | ni:///sha-256;Cgm0VTvfbBraIbnYJIH1698126SYAFEOy3m13eYSpDg | claude |

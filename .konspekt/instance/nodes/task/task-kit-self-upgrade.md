@@ -14,7 +14,7 @@ provenance:
   timestamp: 2027-01-02T16:39:09Z
   confidence: 0.75
 createdAt: 2027-01-02T16:39:09Z
-updatedAt: 2027-01-02T16:45:14Z
+updatedAt: 2027-01-02T17:15:12Z
 ```
 # Task: Let an adopter repository detect and apply konspekt kit updates at session open, on any agent tool
 
@@ -75,5 +75,11 @@ it leaves a dirty tree, local edits and seed files alone; it exits silently
 offline; the binding audit passes an upgrade commit without a row; AGENTS.md,
 the stanza and the setup README describe it; tests cover these cases; and
 `code_tracer` upgrades itself at its next session open.
+
+**Trust decision** (2027-01-02, source ni:///sha-256;Cgm0VTvfbBraIbnYJIH1698126SYAFEOy3m13eYSpDg): the
+upgrade runs code from upstream `main` in every adopter at session open, so
+anyone who can push to konspekt `main` can change adopters. Asked whether that
+trust level is acceptable, the human answered "yes". Per-repo `"mode": "check"`
+remains the way to review upgrades first.
 
 Decomposes [[goal-adoption]].
