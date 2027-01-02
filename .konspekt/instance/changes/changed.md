@@ -953,3 +953,11 @@ commit order; the channel was not live during that work.
 | task-setup-ships-line-ending-rules | 80a5aa6ccbf107d9a360c1a11369f82f0d081548 | setup/kit-surfaces.mjs | 2027-01-02T18:38:01Z |
 | task-setup-ships-line-ending-rules | 80a5aa6ccbf107d9a360c1a11369f82f0d081548 | setup/init.mjs | 2027-01-02T18:38:01Z |
 | task-setup-ships-line-ending-rules | 80a5aa6ccbf107d9a360c1a11369f82f0d081548 | test/setup-init.test.mjs | 2027-01-02T18:38:01Z |
+| task-kit-upgrade-covers-every-surface | 2eece7c5560ddd84b717f919cdf7b2b03fb94527 | setup/README.md | 2027-01-02T18:38:03Z |
+| task-kit-upgrade-covers-every-surface | 2eece7c5560ddd84b717f919cdf7b2b03fb94527 | setup/init.mjs | 2027-01-02T18:38:03Z |
+| task-kit-upgrade-covers-every-surface | 2eece7c5560ddd84b717f919cdf7b2b03fb94527 | test/kit-upgrade.test.mjs | 2027-01-02T18:38:03Z |
+| task-kit-upgrade-covers-every-surface | 2eece7c5560ddd84b717f919cdf7b2b03fb94527 | test/setup-init.test.mjs | 2027-01-02T18:38:03Z |
+| task-kit-upgrade-covers-every-surface | 2eece7c5560ddd84b717f919cdf7b2b03fb94527 | tools/kit-upgrade.mjs | 2027-01-02T18:38:03Z |
+| task-setup-ships-line-ending-rules | 2eece7c5560ddd84b717f919cdf7b2b03fb94527 | setup/init.mjs | 2027-01-02T18:38:03Z |
+| task-setup-ships-line-ending-rules | 2eece7c5560ddd84b717f919cdf7b2b03fb94527 | test/setup-init.test.mjs | 2027-01-02T18:38:03Z |
+| task-setup-ships-line-ending-rules | 2eece7c5560ddd84b717f919cdf7b2b03fb94527 | setup/README.md | 2027-01-02T18:38:03Z |
