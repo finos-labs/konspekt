@@ -938,3 +938,6 @@ commit order; the channel was not live during that work.
 | task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | test/kit-upgrade.test.mjs | 2027-01-02T16:55:51Z |
 | task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | tools/kit-upgrade.mjs | 2027-01-02T16:55:51Z |
 | task-kit-self-upgrade | e3671cff474bc62cbe91bfe48dcc9ee432e0358e | ROADMAP.md | 2027-01-02T17:13:09Z |
+| task-standards-crosswalk | 565192c0ec726e6658daa140774d158def0c8549 | README.md | 2027-01-02T17:24:15Z |
+| task-standards-crosswalk | 565192c0ec726e6658daa140774d158def0c8549 | ROADMAP.md | 2027-01-02T17:24:15Z |
+| task-standards-crosswalk | 565192c0ec726e6658daa140774d158def0c8549 | docs/standards-crosswalk.md | 2027-01-02T17:24:15Z |
