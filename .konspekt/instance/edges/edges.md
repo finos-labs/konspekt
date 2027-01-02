@@ -656,3 +656,9 @@ proposal.
 | e-men-genaiinterp-explanation | mentions | node:investigation-genai-interpretability | concept:concept-result-explanation |  | accepted |
 | e-men-genaiinterp-fit | mentions | node:investigation-genai-interpretability | concept:concept-result-fit |  | accepted |
 | e-not-genaiinterp-nodefinition | notes | node:investigation-genai-interpretability | noteworthy:nw-interpretability-no-canonical-definition |  | accepted |
+| e-dec-genaiinterp-crosswalk | decomposes | node:investigation-genai-interpretability | node:task-standards-crosswalk |  | accepted |
+| e-dec-genaiinterp-tracerecord | decomposes | node:investigation-genai-interpretability | node:task-result-trace-record |  | accepted |
+| e-dec-genaiinterp-rationaleorigin | decomposes | node:investigation-genai-interpretability | node:task-rationale-origin |  | accepted |
+| e-dec-genaiinterp-explanationtests | decomposes | node:investigation-genai-interpretability | node:task-explanation-tests |  | accepted |
+| e-dec-genaiinterp-acceptcriteria | decomposes | node:investigation-genai-interpretability | node:task-acceptance-criteria |  | accepted |
+| e-dec-genaiinterp-excerptsupport | decomposes | node:investigation-genai-interpretability | node:task-review-excerpt-support |  | accepted |
