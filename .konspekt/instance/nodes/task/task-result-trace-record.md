@@ -14,7 +14,7 @@ provenance:
   timestamp: 2027-01-02T17:02:00Z
   confidence: 0.8
 createdAt: 2027-01-02T17:03:07Z
-updatedAt: 2027-01-02T17:03:07Z
+updatedAt: 2027-01-02T17:49:25Z
 ```
 # Task: Optional record of what produced a result
 
@@ -25,7 +25,9 @@ their ranking scores, tool calls and settings. Serves
 **Requirements to meet.** OCC Bulletin 2026-54 section 2.14 (records sufficient to
 reconstruct a material decision, including inputs, outputs, context, retrieved
 sources, tool calls, approvals and overrides); EU AI Act Article 12 (automatic
-event logs) and Article 26 (log retention of at least six months).
+event logs) and Article 26 (logs kept for at least six months
+unless other law provides otherwise; financial institutions keep them as part of
+their documentation under EU financial services law).
 
 **Design constraints.** `spec/personas/engineer/SPEC.md` stores command text and
 deliberately excludes output. Prompts, sources and logs can hold sensitive data,
