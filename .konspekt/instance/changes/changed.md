@@ -961,3 +961,4 @@ commit order; the channel was not live during that work.
 | task-setup-ships-line-ending-rules | 2eece7c5560ddd84b717f919cdf7b2b03fb94527 | setup/init.mjs | 2027-01-02T18:38:03Z |
 | task-setup-ships-line-ending-rules | 2eece7c5560ddd84b717f919cdf7b2b03fb94527 | test/setup-init.test.mjs | 2027-01-02T18:38:03Z |
 | task-setup-ships-line-ending-rules | 2eece7c5560ddd84b717f919cdf7b2b03fb94527 | setup/README.md | 2027-01-02T18:38:03Z |
+| task-kit-upgrade-covers-every-surface | 82472f86df38318f2de90ac4d752f9dddb8c277b | ROADMAP.md | 2027-01-02T18:43:11Z |
