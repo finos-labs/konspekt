@@ -925,3 +925,4 @@ commit order; the channel was not live during that work.
 | task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | setup/templates/OPERATING.md | 2027-01-02T15:03:04Z |
 | task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | test/require-bound-push-hook.test.mjs | 2027-01-02T15:03:04Z |
 | task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | tools/binding-audit.mjs | 2027-01-02T15:03:04Z |
+| task-direct-push-warning | 1f06c989f7b41379c0d4c661cb1680c4e34f05b5 | ROADMAP.md | 2027-01-02T16:06:57Z |
