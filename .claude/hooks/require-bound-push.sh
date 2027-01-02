@@ -75,8 +75,64 @@ report="$(cd "$project_dir" && node "$audit" 2>&1)"
 status=$?
 set -e
 
+# Direct-push warning (task-direct-push-warning). When the push lands bound
+# commits on the remote's default branch outside a pull request, the review-unit
+# log lacks their `direct` rows until it is regenerated: a non-lethal binding
+# break (review-units --check tolerates it). Warn without blocking. The push
+# target is parsed from the command: `git push [opts] [remote] [refspec...]`,
+# remote defaulting to origin and, with no refspec, the current branch. Any
+# parse or git failure skips the warning.
+warn_direct_push() {
+  local cmd target remote src default bound msg
+  cmd="$(json_str_field command || true)"
+  [[ -z "$cmd" ]] && return 0
+  target="$(node -e '
+    const cmd = process.argv[1];
+    const m = /(?:^|[^\w./-])git((?:\s+-[-a-zA-Z]\S*(?:\s+[^-\s]\S*)?)*)\s+push(?![\w-])([^;&|\n]*)/.exec(cmd);
+    if (!m) process.exit(0);
+    const words = m[2].trim().split(/\s+/).filter(Boolean).map((w) => w.replace(/^["\x27]|["\x27]$/g, ""));
+    const valued = new Set(["-o", "--push-option", "--repo", "--receive-pack", "--exec"]);
+    const args = [];
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (w === "--all" || w === "--mirror" || w === "--tags" || w === "--delete" || w === "-d") process.exit(0);
+      if (valued.has(w)) { i++; continue; }
+      if (!w.startsWith("-")) args.push(w);
+    }
+    const remote = args[0] || "origin";
+    const specs = args.slice(1);
+    if (!specs.length) { console.log(`${remote} HEAD -`); process.exit(0); }
+    for (const s of specs) {
+      const [src, dst] = s.replace(/^\+/, "").split(":");
+      console.log(`${remote} ${src || "HEAD"} ${(dst ?? src).replace(/^refs\/heads\//, "")}`);
+    }
+  ' "$cmd" 2>/dev/null)" || return 0
+  [[ -z "$target" ]] && return 0
+  bound=""
+  while read -r remote src dst; do
+    [[ -z "$remote" ]] && continue
+    default="$(cd "$project_dir" && git symbolic-ref --quiet --short "refs/remotes/$remote/HEAD" 2>/dev/null)" || default=""
+    default="${default#"$remote"/}"
+    [[ -z "$default" ]] && default="main"
+    if [[ "$dst" == "-" ]]; then
+      dst="$(cd "$project_dir" && git rev-parse --abbrev-ref HEAD 2>/dev/null)" || continue
+    fi
+    [[ "$dst" == "$default" ]] || continue
+    (cd "$project_dir" && git rev-parse --verify --quiet "refs/remotes/$remote/$default" >/dev/null) || continue
+    bound+="$(cd "$project_dir" && node "$audit" --bound-between "$remote/$default" "$src" 2>/dev/null)"$'\n' || true
+  done <<<"$target"
+  bound="$(printf '%s' "$bound" | sed '/^$/d')"
+  [[ -z "$bound" ]] && return 0
+  msg="Direct push to the default branch with bound commits (task-direct-push-warning): "
+  msg+="the review-unit log will lack their \`direct\` rows until it is regenerated, a "
+  msg+="non-lethal binding break that review-units --check tolerates. After the push, run "
+  msg+="node tools/review-units.mjs (.konspekt/lib/review-units.mjs in an adopter) and commit "
+  msg+="the result. Bound commits: $bound"
+  printf '{"systemMessage":"%s"}\n' "$(json_escape "$msg")"
+}
+
 case "$status" in
-  0) exit 0 ;;
+  0) warn_direct_push; exit 0 ;;
   1)
     reason="Binding audit failed (OPERATING.md § Binding commits to the graph): this push "
     reason+="would leave work that is not bound to an entity, or bound before its entity "

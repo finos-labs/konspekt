@@ -12,6 +12,8 @@
 # Each pushed local sha is audited as --head. A deleted ref (all-zero local
 # sha) has nothing to audit. With no audit script or no node, the push goes
 # ahead with a notice; CI runs the same audit. `git push --no-verify` skips it.
+# A push to the remote's default branch that carries bound commits also prints
+# a warning on stderr and still goes ahead (task-direct-push-warning).
 set -uo pipefail
 
 root="$(git rev-parse --show-toplevel)"
@@ -29,7 +31,12 @@ if ! command -v node >/dev/null 2>&1; then
 fi
 
 zero="0000000000000000000000000000000000000000"
+remote="${1:-origin}"
+default="$(git symbolic-ref --quiet --short "refs/remotes/$remote/HEAD" 2>/dev/null)"
+default="${default#"$remote"/}"
+[[ -z "$default" ]] && default="main"
 failed=0
+bound=""
 while read -r local_ref local_sha remote_ref remote_sha; do
   [[ -z "${local_sha:-}" || "$local_sha" == "$zero" ]] && continue
   node "$audit" --head "$local_sha"
@@ -40,5 +47,27 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   elif [[ $status -ne 0 ]]; then
     echo "pre-push: the binding audit could not run for $local_ref (exit $status); pushing it anyway (CI runs the audit)." >&2
   fi
+  # Direct-push warning (task-direct-push-warning): bound commits landing on
+  # the default branch outside a pull request leave the review-unit log without
+  # their `direct` rows until it is regenerated. Warn; never block.
+  if [[ $status -eq 0 && "$remote_ref" == "refs/heads/$default" ]]; then
+    base="$remote_sha"
+    if [[ "$base" == "$zero" ]] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+      base="refs/remotes/$remote/$default"
+    fi
+    if git rev-parse --verify --quiet "$base" >/dev/null; then
+      bound+="$(node "$audit" --bound-between "$base" "$local_sha" 2>/dev/null)"$'\n'
+    fi
+  fi
 done
+bound="$(printf '%s' "$bound" | sed '/^$/d')"
+if [[ $failed -eq 0 && -n "$bound" ]]; then
+  {
+    echo "pre-push: warning — direct push to $default with bound commits (task-direct-push-warning):"
+    printf '%s\n' "$bound" | sed 's/^/  /'
+    echo "The review-unit log will lack their \`direct\` rows until it is regenerated, a non-lethal"
+    echo "binding break that review-units --check tolerates. After the push, run"
+    echo "node tools/review-units.mjs (.konspekt/lib/review-units.mjs in an adopter) and commit the result."
+  } >&2
+fi
 exit $failed

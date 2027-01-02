@@ -118,7 +118,10 @@ by the `conformance` component.
   by the conformance component; each clone enables it once with
   `git config core.hooksPath .githooks`) and, in Claude Code,
   `.claude/hooks/require-bound-push.sh` (installed by the claude-code
-  component).
+  component). When a push lands bound commits on the default branch outside a
+  pull request, both hooks allow it and warn that the review-unit log will lack
+  those commits' `direct` rows until `.konspekt/lib/review-units.mjs` is rerun
+  after the push.
 - **Exemptions.** A commit that is not graph-bound work is listed by SHA in the
   `allow` array of `.konspekt/binding-audit.json`
   (`{"baseline": "<sha>", "allow": ["<sha>"]}`); `baseline` moves the start of
