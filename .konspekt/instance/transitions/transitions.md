@@ -1617,3 +1617,9 @@ proposing agent was not recorded.
 | edge:e-dec-account-directpushwarning | review | proposed | accepted | 2027-01-02T16:06:51Z | ni:///sha-256;u4i_unA4ECU-m4uOLZ3eEu1hSqxIjxL7nsoyihY1THA | denisurusov |
 | node:task-setup-ships-line-ending-rules | review | proposed | accepted | 2027-01-02T16:14:49Z | ni:///sha-256;QcR7iX9ldGbNv5Z1Bqs01p-kqVOOsH_gmGayUdeyDSY | denisurusov |
 | edge:e-dec-port-lineendings | review | proposed | accepted | 2027-01-02T16:21:48Z | ni:///sha-256;D-7cEYZJQwGExunwbb8NBCuMSmX9dcWrH3g7AJFph0w | denisurusov |
+| node:investigation-genai-interpretability | review |  | accepted | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | denisurusov |
+| node:investigation-genai-interpretability | status |  | active | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | claude |
+| node:task-provenance-model-field | review |  | accepted | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | denisurusov |
+| node:task-provenance-model-field | status |  | open | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | claude |
+| edge:e-dec-account-genaiinterp | review |  | accepted | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | denisurusov |
+| edge:e-dec-genaiinterp-provmodel | review |  | proposed | 2027-01-02T15:23:22Z | ni:///sha-256;s7zzo_ZC0qZHqhi54y0r7HITcdY4YDsYH13xkpjRuug | claude |

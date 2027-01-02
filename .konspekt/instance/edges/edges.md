@@ -644,3 +644,5 @@ proposal.
 | e-dec-port-lineendings | decomposes | node:goal-portability | node:task-setup-ships-line-ending-rules |  | accepted |
 | e-dec-account-checktoleratesdirect | decomposes | node:goal-accountability | node:task-review-units-check-tolerates-direct |  | accepted |
 | e-dec-account-directpushwarning | decomposes | node:goal-accountability | node:task-direct-push-warning |  | accepted |
+| e-dec-account-genaiinterp | decomposes | node:goal-accountability | node:investigation-genai-interpretability |  | accepted |
+| e-dec-genaiinterp-provmodel | decomposes | node:investigation-genai-interpretability | node:task-provenance-model-field |  | proposed |
