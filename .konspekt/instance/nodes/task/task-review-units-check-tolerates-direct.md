@@ -2,7 +2,7 @@
 id: task-review-units-check-tolerates-direct
 type: task
 title: Let the review-unit check pass when the only difference is a missing direct row for a commit just pushed to main
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2027-01-02T00:02:38Z
   confidence: 0.8
 createdAt: 2027-01-02T00:02:38Z
-updatedAt: 2027-01-02T05:28:43Z
+updatedAt: 2027-01-02T14:59:06Z
 ```
 # Task: Let the review-unit check pass when the only difference is a missing direct row for a commit just pushed to main
 
