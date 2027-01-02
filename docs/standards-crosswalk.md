@@ -88,9 +88,9 @@ Applies to all three concepts.
 | Source | Requirement | Served by |
 |---|---|---|
 | EU AI Act, Art. 14 | Overseers can interpret, override and stop the system, and are aware of the tendency to over-rely on it. | `task-acceptance-criteria` |
-| EU AI Act, Art. 26(2) | Oversight is assigned to people with the competence, training and authority for it. | No task |
+| EU AI Act, Art. 26(2) | Oversight is assigned to people with the competence, training and authority for it. | None: this is for the institution to manage |
 | OCC 2026-54, 2.3 | Approval is more than nominal. Bulk approval can cause alert fatigue. Overrides are logged and reviewed. | `task-acceptance-criteria` |
-| PRA SS1/23, 4.4(c)(iii) | Overrides are analysed. | No task |
+| PRA SS1/23, 4.4(c)(iii) | Overrides are analysed. | `task-acceptance-criteria` |
 
 **Recorded by konspekt (2027-01-02):** only a principal with an accept grant can accept, and every
 change of review state is logged.

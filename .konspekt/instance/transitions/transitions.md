@@ -1667,3 +1667,4 @@ proposing agent was not recorded.
 | edge:e-dec-adoption-kitupgradesurfaces | review |  | proposed | 2027-01-02T17:15:12Z | ni:///sha-256;Cgm0VTvfbBraIbnYJIH1698126SYAFEOy3m13eYSpDg | claude |
 | node:task-kit-upgrade-covers-every-surface | review | proposed | accepted | 2027-01-02T17:19:45Z | ni:///sha-256;OdpSZiGVHR8xLhI7L-IZRKlyaY_gFR0a7EKhNFJgCqw | denisurusov |
 | edge:e-dec-adoption-kitupgradesurfaces | review | proposed | accepted | 2027-01-02T17:19:45Z | ni:///sha-256;OdpSZiGVHR8xLhI7L-IZRKlyaY_gFR0a7EKhNFJgCqw | denisurusov |
+| node:task-standards-crosswalk | status | open | resolved | 2027-01-02T17:49:25Z | ni:///sha-256;eURFJSeh5Uho3PQdRVofhFiNnSdTmmQsEmazRSaMJAk | denisurusov |

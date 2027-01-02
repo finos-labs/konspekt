@@ -3,7 +3,7 @@
      Check freshness with: node tools/roadmap.mjs --check
      This file is a pure function of .konspekt/instance/ (no timestamps baked in).
      Goals and tasks are graph nodes; the horizon is derived from node status/review.
-     contentHash: sha256:ec808cf2882fd764 -->
+     contentHash: sha256:b1747bbedbd5da4f -->
 
 # konspekt roadmap
 
@@ -27,7 +27,6 @@ Make the facts a responsibility question needs answerable with evidence. The law
 - Optional record of what produced a result
 - Reviewer guidance: check that the excerpt supports the atom
 - Report a one-line error, not a stack trace, when tools/review-units.mjs cannot read pull requests over REST
-- Map governance standards to the interpretability concepts
 
 **Later** — _proposed, not yet committed_
 
@@ -54,6 +53,7 @@ Make the facts a responsibility question needs answerable with evidence. The law
 - Let the review-unit check pass when a row is behind only because its PR has since merged
 - Report a one-line error, not a stack trace, when tools/review-units.mjs --api graphql cannot reach GraphQL
 - Let tools/review-units.mjs read pull requests over REST when GraphQL is unavailable
+- Map governance standards to the interpretability concepts
 - Web/mobile seed establishes the acting principal
 
 ## Get konspekt adopted by technical teams

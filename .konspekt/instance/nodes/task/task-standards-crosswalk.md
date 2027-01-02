@@ -2,7 +2,7 @@
 id: task-standards-crosswalk
 type: task
 title: Map governance standards to the interpretability concepts
-status: open
+status: resolved
 summary:
   origin: machine
   pinned: false
@@ -14,7 +14,7 @@ provenance:
   timestamp: 2027-01-02T17:02:00Z
   confidence: 0.8
 createdAt: 2027-01-02T17:03:07Z
-updatedAt: 2027-01-02T17:03:07Z
+updatedAt: 2027-01-02T17:49:25Z
 ```
 # Task: Map governance standards to the interpretability concepts
 
@@ -33,5 +33,9 @@ crosswalk needs it.
 
 **Limit.** Konspekt can supply evidence towards these standards. The table does
 not claim that using konspekt makes anyone compliant.
+
+**Resolved 2027-01-02.** The table is `docs/standards-crosswalk.md`, merged in pull
+request 152. GDPR, Singapore's guidance and ISO/IEC TS 6254 are listed there as not
+covered.
 
 Decomposes [[investigation-genai-interpretability]].
