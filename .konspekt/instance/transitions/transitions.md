@@ -1638,7 +1638,12 @@ proposing agent was not recorded.
 | edge:e-men-genaiinterp-explanation | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
 | edge:e-men-genaiinterp-fit | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
 | edge:e-not-genaiinterp-nodefinition | review |  | accepted | 2027-01-02T16:26:41Z | ni:///sha-256;jM4_PHGwfYUTknEInCtfcldkIl8K5mcyVMRR_wjcS5A | denisurusov |
+| node:task-kit-self-upgrade | review |  | proposed | 2027-01-02T16:39:09Z | ni:///sha-256;JAali7E4YbJSSnN2zYT3qU7PMqNazEA7Q0IsfOCafSg | claude |
+| node:task-kit-self-upgrade | status |  | open | 2027-01-02T16:39:09Z | ni:///sha-256;JAali7E4YbJSSnN2zYT3qU7PMqNazEA7Q0IsfOCafSg | claude |
+| edge:e-dec-adoption-kitselfupgrade | review |  | proposed | 2027-01-02T16:39:09Z | ni:///sha-256;JAali7E4YbJSSnN2zYT3qU7PMqNazEA7Q0IsfOCafSg | claude |
 | edge:e-dec-genaiinterp-provmodel | review | proposed | accepted | 2027-01-02T16:40:18Z | ni:///sha-256;2-DrLQ-5YdBJ1Mcn7O_-fXlO3r9J1EanYWHyBJjBShg | denisurusov |
+| node:task-kit-self-upgrade | review | proposed | accepted | 2027-01-02T16:45:14Z | ni:///sha-256;-OGIpHiofjQnMGvvF2r3RYnd5aVh99tviKkisiPk9EA | denisurusov |
+| edge:e-dec-adoption-kitselfupgrade | review | proposed | accepted | 2027-01-02T16:45:14Z | ni:///sha-256;-OGIpHiofjQnMGvvF2r3RYnd5aVh99tviKkisiPk9EA | denisurusov |
 | node:task-standards-crosswalk | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
 | node:task-standards-crosswalk | status |  | open | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | claude |
 | edge:e-dec-genaiinterp-crosswalk | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
@@ -1657,3 +1662,6 @@ proposing agent was not recorded.
 | node:task-review-excerpt-support | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
 | node:task-review-excerpt-support | status |  | open | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | claude |
 | edge:e-dec-genaiinterp-excerptsupport | review |  | accepted | 2027-01-02T17:03:07Z | ni:///sha-256;5DKWMwu3hjcLEESUcefM0lHfH_qTYMRjoBEwRroQDGE | denisurusov |
+| node:task-kit-upgrade-covers-every-surface | review |  | proposed | 2027-01-02T17:15:12Z | ni:///sha-256;Cgm0VTvfbBraIbnYJIH1698126SYAFEOy3m13eYSpDg | claude |
+| node:task-kit-upgrade-covers-every-surface | status |  | open | 2027-01-02T17:15:12Z | ni:///sha-256;Cgm0VTvfbBraIbnYJIH1698126SYAFEOy3m13eYSpDg | claude |
+| edge:e-dec-adoption-kitupgradesurfaces | review |  | proposed | 2027-01-02T17:15:12Z | ni:///sha-256;Cgm0VTvfbBraIbnYJIH1698126SYAFEOy3m13eYSpDg | claude |

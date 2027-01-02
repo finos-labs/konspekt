@@ -72,6 +72,12 @@ files:
   # and a full clone at run time, not at install.
   - from: ../../../tools/review-units.mjs
     to: .konspekt/lib/review-units.mjs
+  # The kit upgrade follows the upstream named in .konspekt/kit.json and
+  # reinstalls the kit when its files change there (task-kit-self-upgrade).
+  # Node built-ins and git only; AGENTS.md § Session open runs it, and the
+  # claude-code component's SessionStart hook runs it too.
+  - from: ../../../tools/kit-upgrade.mjs
+    to: .konspekt/lib/kit-upgrade.mjs
   # The git pre-push hook runs the binding audit on each pushed ref, so a work
   # commit does not reach the remote ahead of its changed-code row
   # (task-binding-prepush-gate). `mode` keeps it executable; `gitHooksPath`

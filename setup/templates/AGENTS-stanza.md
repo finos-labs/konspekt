@@ -4,7 +4,11 @@ This repo carries konspekt-format project state under `.konspekt/`. The data
 model and transport are defined by the konspekt standard
 (github.com/finos-labs/konspekt — `spec/data-model`, `spec/architecture`).
 
-- Session open: load `.claude/skills/empirical-epistemology/SKILL.md`,
+- Session open: if `.konspekt/lib/kit-upgrade.mjs` exists, first run
+  `node .konspekt/lib/kit-upgrade.mjs` and pass any output on to the human. It
+  applies konspekt kit updates as one commit and never blocks the session (see
+  konspekt's `setup/README.md` § Keeping the kit current). Then load
+  `.claude/skills/empirical-epistemology/SKILL.md`,
   `.claude/skills/ontology-perspective-discipline/SKILL.md`, and
   `.claude/skills/konspekt-atom-readiness/SKILL.md` when those files exist;
   read `.konspekt/OPERATING.md` and `.konspekt/instance/`; if

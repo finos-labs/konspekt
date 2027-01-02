@@ -44,6 +44,11 @@ files:
     to: .claude/hooks/require-binding.sh
   - from: ../../../.claude/hooks/require-bound-push.sh
     to: .claude/hooks/require-bound-push.sh
+  # SessionStart adapter for .konspekt/lib/kit-upgrade.mjs, which the
+  # conformance component ships (task-kit-self-upgrade). Without that script the
+  # hook does nothing.
+  - from: ../../../.claude/hooks/kit-upgrade.sh
+    to: .claude/hooks/kit-upgrade.sh
 
   # Mandatory at session start (injected by load-mandatory-skills.sh).
   - from: ../../../.claude/skills/claude-mandatory-read/SKILL.md

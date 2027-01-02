@@ -926,3 +926,15 @@ commit order; the channel was not live during that work.
 | task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | test/require-bound-push-hook.test.mjs | 2027-01-02T15:03:04Z |
 | task-direct-push-warning | f5488822271a00ab26a01aa7830b4515aae5b2ce | tools/binding-audit.mjs | 2027-01-02T15:03:04Z |
 | task-direct-push-warning | 1f06c989f7b41379c0d4c661cb1680c4e34f05b5 | ROADMAP.md | 2027-01-02T16:06:57Z |
+| task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | .claude/hooks/kit-upgrade.sh | 2027-01-02T16:55:51Z |
+| task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | .claude/settings.json | 2027-01-02T16:55:51Z |
+| task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | AGENTS.md | 2027-01-02T16:55:51Z |
+| task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | ROADMAP.md | 2027-01-02T16:55:51Z |
+| task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | setup/README.md | 2027-01-02T16:55:51Z |
+| task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | setup/components/claude-code/manifest.yml | 2027-01-02T16:55:51Z |
+| task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | setup/components/conformance/manifest.yml | 2027-01-02T16:55:51Z |
+| task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | setup/init.mjs | 2027-01-02T16:55:51Z |
+| task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | setup/templates/AGENTS-stanza.md | 2027-01-02T16:55:51Z |
+| task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | test/kit-upgrade.test.mjs | 2027-01-02T16:55:51Z |
+| task-kit-self-upgrade | b57db3869d052b324f4847d255c2ebf97bdee933 | tools/kit-upgrade.mjs | 2027-01-02T16:55:51Z |
+| task-kit-self-upgrade | e3671cff474bc62cbe91bfe48dcc9ee432e0358e | ROADMAP.md | 2027-01-02T17:13:09Z |
