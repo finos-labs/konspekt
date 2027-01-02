@@ -233,10 +233,13 @@ node tools/review-units.mjs --report  # print entity -> pull requests
 
 `--check` reads the forge as well, so unlike the roadmap check it is not a pure
 function of the repository: it reports stale when a pull request changed state
-since the last run. One change passes: a row still `open` whose pull request has
-since merged with a merge commit. The check lists such rows, and the next
-regeneration updates them, so that merge needs no log-only pull request
-(`nw-review-unit-check-tolerates-merged`).
+since the last run. Two changes pass. The first is a row still `open` whose pull
+request has since merged with a merge commit
+(`nw-review-unit-check-tolerates-merged`). The second is a missing `direct` row
+for a bound commit pushed to `main` outside any pull request: the tool derives
+that row from `origin/main`, so the push that lands the commit cannot carry it
+(`task-review-units-check-tolerates-direct`). The check lists both kinds of row,
+and the next regeneration updates them, so neither needs a log-only pull request.
 `.github/workflows/konspekt-review-units.yml` runs it on pushes to `main` that
 touch `changes/` and on demand, with no schedule, so a stale log is reported
 once and not again each day (`investigation-review-units-stale-after-merge`). It
